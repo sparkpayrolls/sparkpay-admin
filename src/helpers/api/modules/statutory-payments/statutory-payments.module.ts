@@ -30,6 +30,12 @@ export class StatutoryPaymentsModule extends BaseModule {
     );
   }
 
+  pay(id: string) {
+    return this.$post<ApiResponseWithMeta<StatutoryPayment>>(
+      `/payments/${id}/pay`
+    );
+  }
+
   updateStatutoryPayment(id: string, payload: UpdateStatutoryPaymentPayload) {
     return this.$put<ApiResponseWithMeta<StatutoryPayment>>(
       `/payments/${id}`,

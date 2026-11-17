@@ -81,26 +81,49 @@ export const useStatutoryPaymentsPageContext = () => {
       statutoryPayment.status === "pending" &&
       !statutoryPayment.transfer
     ) {
-      options.push({
-        label: "Initiate transfer",
-        onClick() {
-          $api.statutoryPayments
-            .initiateTransfer(statutoryPayment.id)
-            .then(() => {
-              snackbar({
-                open: true,
-                message: "Transfer initiated",
+      if (statutoryPayment.statutoryType === "pension") {
+        options.push({
+          label: "Pay",
+          onClick() {
+            $api.statutoryPayments
+              .pay(statutoryPayment.id)
+              .then(() => {
+                snackbar({
+                  open: true,
+                  message: "PayPen pension payment initiated",
+                });
+                refresh();
+              })
+              .catch((error) => {
+                snackbar({
+                  open: true,
+                  message: error.message,
+                });
               });
-              refresh();
-            })
-            .catch((error) => {
-              snackbar({
-                open: true,
-                message: error.message,
+          },
+        });
+      } else {
+        options.push({
+          label: "Initiate transfer",
+          onClick() {
+            $api.statutoryPayments
+              .initiateTransfer(statutoryPayment.id)
+              .then(() => {
+                snackbar({
+                  open: true,
+                  message: "Transfer initiated",
+                });
+                refresh();
+              })
+              .catch((error) => {
+                snackbar({
+                  open: true,
+                  message: error.message,
+                });
               });
-            });
-        },
-      });
+          },
+        });
+      }
     }
 
     if (statutoryPayment.transfer?.status === "successful") {
