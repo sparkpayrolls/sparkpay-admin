@@ -25,6 +25,13 @@ export type StatutoryPayment = {
     status: string;
   };
   receipts: string[];
+  meta?: {
+    paypen?: {
+      ppid?: string;
+      invoiceStatus?: string;
+      remittanceProcessed?: boolean;
+    };
+  };
 };
 
 export type UpdateStatutoryPaymentPayload = {

@@ -126,6 +126,36 @@ export const useStatutoryPaymentsPageContext = () => {
       }
     }
 
+    const paypen = statutoryPayment.meta?.paypen;
+    if (
+      statutoryPayment.statutoryType === "pension" &&
+      paypen?.ppid &&
+      !paypen.remittanceProcessed
+    ) {
+      options.push({
+        label: "Check PayPen status",
+        onClick() {
+          $api.statutoryPayments
+            .checkPayPenStatus(statutoryPayment.id)
+            .then((response) => {
+              const status =
+                response.data?.meta?.paypen?.invoiceStatus || paypen.invoiceStatus;
+              snackbar({
+                open: true,
+                message: `PayPen invoice status: ${status || "unknown"}`,
+              });
+              refresh();
+            })
+            .catch((error) => {
+              snackbar({
+                open: true,
+                message: error.message,
+              });
+            });
+        },
+      });
+    }
+
     if (statutoryPayment.transfer?.status === "successful") {
       options.push({
         label: "Resend payment schedules",
