@@ -1,7 +1,7 @@
 import NiceModal from "@ebay/nice-modal-react";
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
 import { $api } from "../../helpers/api/api";
-import { HttpError } from "../../helpers/api/modules/base/http.error";
+import { notifyError } from "../../helpers/errors/notify-error";
 import {
   DemoBooking,
   DemoBookingStatus,
@@ -30,7 +30,7 @@ export const useDemoBookingsPageContext = () => {
       setData(res.data);
       setCount(res.meta.total);
     } catch (e) {
-      snackbar({ open: true, message: "Could not load demo bookings" });
+      notifyError(e, "Demo bookings not loaded");
     } finally {
       setLoading(false);
     }
@@ -83,8 +83,11 @@ export const useDemoBookingsPageContext = () => {
         });
         load();
       })
-      .catch((e: HttpError) => {
-        snackbar({ open: true, message: e?.message || "Could not cancel" });
+      .catch((e) => {
+        notifyError(
+          e,
+          decline ? "Request not declined" : "Booking not cancelled"
+        );
       });
   };
 

@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { $api } from "../../../helpers/api/api";
+import { describeError } from "../../../helpers/errors/notify-error";
 import { GetBanksQuery, Bank } from "../../../helpers/api/modules/banks/types";
 import { ApiResponseWithMeta } from "../../../helpers/api/types";
 import { STATE } from "../../../helpers/constants";
@@ -54,11 +55,9 @@ export const getBanks = async (
 
     dispatch(commitBanks({ [JSON.stringify(query || {})]: response }));
   } catch (error) {
-    dispatch(
-      setBanksError(
-        error instanceof Error ? error.message : "Failed to fetch banks"
-      )
-    );
+    dispatch(setBanksError(describeError(error, "Banks not loaded").message));
+    // the page shows its own message and "Try again"
+    throw error;
   }
 };
 

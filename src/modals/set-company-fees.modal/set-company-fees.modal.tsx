@@ -18,6 +18,7 @@ import { FlexBox } from "../../components/flexbox/flexbox.component";
 import { AppTextField } from "../../components/text-field.component/text-field.component";
 import { $api } from "../../helpers/api/api";
 import { HttpError } from "../../helpers/api/modules/base/http.error";
+import { describeError } from "../../helpers/errors/notify-error";
 import {
   CompanyFeeChange,
   CompanyFees,
@@ -42,31 +43,8 @@ import {
 } from "./fees";
 import { SetCompanyFeesModalProps } from "./types";
 
-const LOAD_FAILED =
-  "We could not load the fees. Check your connection and try again.";
-const SAVE_FAILED =
-  "Something went wrong on our side. Try again in a few minutes.";
 const CONFLICT =
   "Someone else changed these fees after you opened this form. The new amounts are shown below. Check them and save again if you still need to.";
-const NO_ACCESS = "You do not have access to do this.";
-
-/** Safe wording for a failed save; never shows a raw server message. */
-const saveErrorMessage = (error: unknown) => {
-  if (error instanceof HttpError) {
-    if (error.status === 0) {
-      return "We could not reach SparkPay. Check your connection and try again.";
-    }
-    if (error.status === 401 || error.status === 403) {
-      return NO_ACCESS;
-    }
-    if (error.status === 404) {
-      return "We could not find this organization. It may have been deleted.";
-    }
-  }
-
-  return SAVE_FAILED;
-};
-
 export const SetCompanyFeesModal = NiceModal.create(
   (props: SetCompanyFeesModalProps) => {
     const [fees, setFees] = useState<CompanyFees | null>(null);
@@ -98,11 +76,7 @@ export const SetCompanyFeesModal = NiceModal.create(
 
         return data;
       } catch (error) {
-        setLoadError(
-          error instanceof HttpError && [401, 403].includes(error.status)
-            ? NO_ACCESS
-            : LOAD_FAILED
-        );
+        setLoadError(describeError(error, "Fees not loaded").message);
 
         return null;
       }
@@ -202,7 +176,8 @@ export const SetCompanyFeesModal = NiceModal.create(
             );
           }
         } else {
-          setFormError(saveErrorMessage(error));
+          const { title, message } = describeError(error, "Fees not saved");
+          setFormError(`${title}. ${message}`);
         }
       } finally {
         setIsSubmitting(false);

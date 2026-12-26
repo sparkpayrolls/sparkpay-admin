@@ -8,6 +8,7 @@ import {
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { StatutoryPayment } from "../../helpers/api/modules/statutory-payments";
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 
 // Mock receipts data - in real app, this would come from API
 const generateMockReceipts = (
@@ -23,9 +24,10 @@ const generateMockReceipts = (
 };
 
 const readFileAsBase64 = (file: File) => {
-  return new Promise<string>((resolve) => {
+  return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(file);
   });
 };
@@ -109,16 +111,9 @@ export const useManageStatutoryPaymentReceipts = (
         setUploadState((prev) => ({
           ...prev,
           isUploading: false,
-          error: error.message,
+          error: "We could not read this file. Try again, or use another one.",
         }));
-        snackbar({
-          open: true,
-          message: `Upload failed: ${error.message}`,
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "center",
-          },
-        });
+        notifyError(error, "Receipts not added");
       });
   }, []);
 
@@ -160,7 +155,8 @@ export const useManageStatutoryPaymentReceipts = (
           };
         }, Promise.resolve({} as Record<string, string>));
 
-      $api.statutoryPayments.updateStatutoryPayment(
+      // waits for the answer, so it never says "updated" when it was refused
+      await $api.statutoryPayments.updateStatutoryPayment(
         payload.statutoryPayment.id,
         {
           status: isCompleted ? "completed" : "processing",
@@ -184,14 +180,7 @@ export const useManageStatutoryPaymentReceipts = (
       setTimeout(modal.hide.bind(modal), 5);
       setTimeout(modal.remove.bind(modal), 200);
     } catch (error) {
-      snackbar({
-        open: true,
-        message: `Failed to update receipts: ${error}`,
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
-        },
-      });
+      notifyError(error, "Receipts not saved");
     } finally {
       setIsSaving(false);
     }

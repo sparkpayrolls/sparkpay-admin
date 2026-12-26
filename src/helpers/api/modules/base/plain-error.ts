@@ -1,20 +1,121 @@
 /**
- * Swaps technical text ("Request failed with status code 401") for words a
- * person can act on. Sentences our API wrote for people pass through.
+ * Turns any failed request into words a person can act on. Only wording listed
+ * here is ever shown: text we do not know is replaced, never passed through.
  */
-const TECHNICAL =
-  /status code|^network ?error|^timeout|failed to fetch|^load failed|econn|etimedout|enotfound|socket hang up|e11000|cast to |unexpected (token|end)|is not valid json|internal server error|^unauthorized$|^forbidden|^bad request$|^not found$|^cannot (get|post|put|patch|delete) |pipe down/i;
-
 export const ERROR_TEXT = {
   offline: "We could not reach SparkPay. Check your connection and try again.",
   unclear:
     "We did not get a clear answer, so this may have gone through. Refresh the page and check before you try again.",
-  session: "Your session has ended. Please log in again.",
+  unclearTitle: "Check before you try again",
+  session: "Your session has ended.",
+  sessionTitle: "Please log in again",
+  login: "The email or password is not correct.",
   access: "You do not have access to do this.",
   notFound: "We could not find this. It may have been removed.",
   throttled: "Please wait a minute and try again.",
+  timeout: "This is taking longer than usual. Please try again.",
+  validation: "Some details need fixing. Check the form and try again.",
   server: "Something went wrong on our side. Try again in a few minutes.",
   request: "We could not complete this. Check the details and try again.",
+  field: "Check this and try again.",
+};
+
+export type PlainError = {
+  message: string;
+  /** replaces the caller's title when "not done" would be wrong */
+  title?: string;
+};
+
+/**
+ * Requests that move money, or start something that does. One of them is a
+ * GET, and a crash half way may still have paid someone.
+ */
+const MONEY_ACTIONS = [
+  /\/retry-failed-transfers$/,
+  /\/update-details-and-retry-transfer$/,
+  /\/company-wallets\/(fund|debit)$/,
+  /\/payrolls\/(run|resume)$/,
+  /\/statutory\/payments\/[^/]+\/(pay|initiate-transfer)$/,
+];
+
+/** Sent as a change, but only look something up, so a second try is safe. */
+const LOOKUPS = /\/(payouts\/validate|check-paypen-status)$/;
+
+type Known = [RegExp, string | ((match: RegExpExecArray) => string)];
+
+/** Messages our API sends, matched whole and without regard to case. */
+const KNOWN_MESSAGES: Known[] = [
+  [
+    /^insufficient wallet balance$/i,
+    "The wallet balance is too low for this amount.",
+  ],
+  [
+    /^insufficient provider balance on .+$/i,
+    "Our payment account balance is too low. Top it up, then try again.",
+  ],
+  [/^company wallet not found$/i, "This company has no wallet yet."],
+  [
+    /^cannot (delete|pause|resume) an? [a-z-]+ payroll$/i,
+    "This payroll has changed since you opened it. Refresh the page and try again.",
+  ],
+  [
+    /^select at ?least one .*payroll/i,
+    "This payroll has changed since you opened it. Refresh the page and try again.",
+  ],
+  [
+    /^(payroll|statutory payment) not found$/i,
+    "We could not find this. It may have been removed.",
+  ],
+  [
+    /^only pending (statutory|pension) payments without a transfer can be (initiated|paid)$/i,
+    "This payment has already started. Refresh the page to see where it is.",
+  ],
+  [
+    /^company is missing pension id/i,
+    "This company has no pension ID. Add it to the company's pension settings, then try again.",
+  ],
+  [
+    /^employee (.+) is missing rsa pin/i,
+    ([, name]) =>
+      `${name} has no pension PIN. Add it to their profile, then try again.`,
+  ],
+  [
+    /^pfa "(.+)" is missing paypen code/i,
+    ([, name]) =>
+      `${name} is not set up for pension payments yet. Contact the product team.`,
+  ],
+  [
+    /^no pension beneficiaries to remit$/i,
+    "There is no one in this pension payment to pay.",
+  ],
+  [
+    /^statutory payment has no paypen ppid$/i,
+    "This payment has not been sent yet, so it has no status.",
+  ],
+  [/^invalid bank selected$/i, "Choose a bank from the list."],
+  [
+    /^(invalid (bank|account) details( provided)?|error resolving bank.*)$/i,
+    "We could not confirm these details. Check the bank and the account number.",
+  ],
+  [/^email already taken$/i, "This email already has an account."],
+  [
+    /^that time slot (was just taken|is not available)$/i,
+    "That time is no longer available. Choose another one.",
+  ],
+  [/^booking is cancelled$/i, "This booking was cancelled."],
+  [/^booking not found$/i, "We could not find this booking."],
+];
+
+const knownMessage = (raw: unknown) => {
+  if (typeof raw !== "string") return undefined;
+  const text = raw.trim();
+
+  for (const [pattern, words] of KNOWN_MESSAGES) {
+    const match = pattern.exec(text);
+    if (match) return typeof words === "string" ? words : words(match);
+  }
+
+  return undefined;
 };
 
 export const plainError = (details: {
@@ -22,22 +123,67 @@ export const plainError = (details: {
   status: number;
   message?: unknown;
   method?: string;
-}) => {
-  const { status, message, method = "get" } = details;
+  url?: string;
+  /** we gave up waiting, rather than losing the connection */
+  timedOut?: boolean;
+}): PlainError => {
+  const { status, message, method = "get", timedOut } = details;
+  const path = (details.url || "").split(/[?#]/)[0];
+  const isLogin = /login$/.test(path);
+  const isMoney = MONEY_ACTIONS.some((action) => action.test(path));
+  const isChange = isMoney ||
+    (method.toLowerCase() !== "get" && !isLogin && !LOOKUPS.test(path));
+  const noAnswer = status === 0 || [408, 502, 503, 504].includes(status);
 
-  if (status === 0 || [408, 502, 503, 504].includes(status)) {
-    // a change may have been saved before the answer was lost
-    if (method.toLowerCase() !== "get") return ERROR_TEXT.unclear;
-    return status === 0 ? ERROR_TEXT.offline : ERROR_TEXT.server;
+  // a change may have been saved before the answer was lost
+  if ((isChange && noAnswer) || (isMoney && status >= 500)) {
+    return { title: ERROR_TEXT.unclearTitle, message: ERROR_TEXT.unclear };
   }
-  if (status >= 500) return ERROR_TEXT.server;
-  if (status === 429) return ERROR_TEXT.throttled;
-  if (typeof message === "string" && message && !TECHNICAL.test(message)) {
-    return message;
+  if (timedOut || [408, 504].includes(status)) {
+    return { message: ERROR_TEXT.timeout };
   }
-  if (status === 401) return ERROR_TEXT.session;
-  if (status === 403) return ERROR_TEXT.access;
-  if (status === 404) return ERROR_TEXT.notFound;
+  if (status === 0) return { message: ERROR_TEXT.offline };
+  if (status >= 500) return { message: ERROR_TEXT.server };
+  if (status === 429) return { message: ERROR_TEXT.throttled };
+  // a right password without admin access is a 403, so it falls through
+  if (isLogin && status !== 403) return { message: ERROR_TEXT.login };
+  if (status === 401) {
+    return { title: ERROR_TEXT.sessionTitle, message: ERROR_TEXT.session };
+  }
+  if (status === 403) return { message: ERROR_TEXT.access };
 
-  return ERROR_TEXT.request;
+  const known = knownMessage(message);
+  if (known) return { message: known };
+  if (status === 404) return { message: ERROR_TEXT.notFound };
+  if (status === 422) return { message: ERROR_TEXT.validation };
+
+  return { message: ERROR_TEXT.request };
+};
+
+/** Checks written by the API's validator, matched anywhere in the text. */
+const FIELD_RULES: [RegExp, string][] = [
+  [/must be an email/i, "Enter a valid email address."],
+  [/must be a url|url address/i, "Enter a full link, starting with https://"],
+  [/should not be (empty|null or undefined)/i, "This is required."],
+  [/must be a (valid )?date|iso 8601/i, "Enter a valid date."],
+  [/must be a number|must be an integer/i, "Enter a number."],
+  [
+    /must not be (less|greater) than|must be a positive/i,
+    "Enter an amount in the allowed range.",
+  ],
+  [/must be longer than/i, "This is too short."],
+  [/must be shorter than/i, "This is too long."],
+];
+
+/** The API's message for each field, in words made for people. */
+export const plainFieldErrors = (errors: unknown): Record<string, string> => {
+  if (!errors || typeof errors !== "object") return {};
+
+  return Object.fromEntries(
+    Object.entries(errors as Record<string, unknown>).map(([field, raw]) => {
+      const rule = FIELD_RULES.find(([pattern]) => pattern.test(String(raw)));
+
+      return [field, knownMessage(raw) || rule?.[1] || ERROR_TEXT.field];
+    })
+  );
 };

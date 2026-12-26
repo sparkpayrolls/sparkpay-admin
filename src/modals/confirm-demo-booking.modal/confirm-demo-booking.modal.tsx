@@ -8,7 +8,7 @@ import { FlexBox } from "../../components/flexbox/flexbox.component";
 import { FormError } from "../../components/form-error.component/form-error.component";
 import { AppTextField } from "../../components/text-field.component/text-field.component";
 import { $api } from "../../helpers/api/api";
-import { HttpError } from "../../helpers/api/modules/base/http.error";
+import { describeError, Failure } from "../../helpers/errors/notify-error";
 import { ModalLayout } from "../../layouts/modal.layout/modal.layout";
 
 const validation = Yup.object().shape({
@@ -22,7 +22,7 @@ type ConfirmDemoBookingModalProps = { id: string; reference: string };
 export const ConfirmDemoBookingModal =
   NiceModal.create<ConfirmDemoBookingModalProps>(({ id, reference }) => {
     const modal = useModal();
-    const [error, setError] = useState("");
+    const [error, setError] = useState<Failure | null>(null);
 
     return (
       <ModalLayout title={`Confirm booking ${reference}`}>
@@ -31,16 +31,13 @@ export const ConfirmDemoBookingModal =
             initialValues={{ meetingLink: "" }}
             validationSchema={validation}
             onSubmit={async (values, helpers) => {
-              setError("");
+              setError(null);
               try {
                 await $api.demoBooking.confirm(id, values.meetingLink);
                 modal.resolve(true);
                 modal.hide();
               } catch (e) {
-                setError(
-                  (e as HttpError)?.message ||
-                    "Could not confirm the booking. Please try again."
-                );
+                setError(describeError(e, "Booking not confirmed"));
               } finally {
                 helpers.setSubmitting(false);
               }
@@ -57,7 +54,7 @@ export const ConfirmDemoBookingModal =
             }) => (
               <form onSubmit={handleSubmit}>
                 <FlexBox.Column gap={2.5}>
-                  <FormError error={error} onClick={() => setError("")} />
+                  <FormError error={error} onClick={() => setError(null)} />
 
                   <Typography color="text.secondary">
                     Paste the Google Meet (or other) link. The prospect will get

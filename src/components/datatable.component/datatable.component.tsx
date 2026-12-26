@@ -169,14 +169,14 @@ export const DataTable = (props: DataTableProps) => {
       </IF>
       <Snackbar
         open={shouldRefresh}
-        message="Error loading data"
+        message="This list did not load. Check your connection and try again."
         anchorOrigin={{
           vertical: "bottom",
           horizontal: "right",
         }}
         action={
           <Button color="secondary" size="small" onClick={refresh}>
-            Refresh
+            Try again
           </Button>
         }
       />

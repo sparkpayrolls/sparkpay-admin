@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { $api } from "../../helpers/api/api";
+import { describeError, notifyError } from "../../helpers/errors/notify-error";
 import { HttpError } from "../../helpers/api/modules/base/http.error";
 import { CompanyFeature } from "../../helpers/api/modules/company-features/types";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
@@ -33,7 +34,7 @@ export const useCompanyFeaturesPageContext = () => {
       setError(
         (e as HttpError)?.status === 404
           ? "We could not find this company."
-          : "We could not load the feature switches. Please try again."
+          : describeError(e, "Feature switches not loaded").message
       );
     } finally {
       setLoading(false);
@@ -59,8 +60,8 @@ export const useCompanyFeaturesPageContext = () => {
       showMessage(
         `${feature.feature} is now ${enabled ? "on" : "off"} for ${companyName}`
       );
-    } catch {
-      showMessage("We could not save that change. Please try again.");
+    } catch (e) {
+      notifyError(e, "Change not saved");
     } finally {
       setSaving(null);
     }

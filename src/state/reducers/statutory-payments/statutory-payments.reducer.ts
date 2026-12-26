@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { $api } from "../../../helpers/api/api";
+import { describeError } from "../../../helpers/errors/notify-error";
 import {
   GetStatutoryPaymentsQuery,
   StatutoryPayment,
@@ -65,13 +66,9 @@ export const getStatutoryPayments = async (
       commitStatutoryPayments({ [JSON.stringify(query || {})]: response })
     );
   } catch (error) {
-    dispatch(
-      setStatutoryPaymentsError(
-        error instanceof Error
-          ? error.message
-          : "Failed to fetch statutory payments"
-      )
-    );
+    dispatch(setStatutoryPaymentsError(describeError(error, "Statutory payments not loaded").message));
+    // the page shows its own message and "Try again"
+    throw error;
   }
 };
 

@@ -1,5 +1,6 @@
 import { DataTableHeadCell } from "../../components/datatable.component/types";
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 import {
   GetCompaniesQueryParams,
   GetCompaniesResponse,
@@ -37,6 +38,7 @@ export const useCompaniesPageContext = () => {
     $api.company
       .deleteCompanies(Array.isArray(company) ? company : [company])
       .then(() => refresh())
+      .catch((error) => notifyError(error, "Company not deleted"))
       .finally(() => {
         setLoading(false);
       });
