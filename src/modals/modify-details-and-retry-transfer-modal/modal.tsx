@@ -39,7 +39,7 @@ export const ModifyDetailsAndRetryTransferModal = NiceModal.create(
 
                 return (
                   <form onSubmit={handleSubmit}>
-                    <FlexBox.Column gap={4}>
+                    <FlexBox.Column gap={2.5}>
                       <AppTextField
                         name="accountNumber"
                         label="Account Number"

@@ -1,10 +1,10 @@
 import NiceModal from "@ebay/nice-modal-react";
 import { ModalLayout } from "../../layouts/modal.layout/modal.layout";
+import { PanelDetails } from "../../layouts/modal.layout/panel-details";
 import { FundCompanyWalletModalProps } from "./types";
 import { AppButton } from "../../components/button.component/button.component";
 import { AppTextField } from "../../components/text-field.component/text-field.component";
-import { FlexBox } from "../../components/flexbox/flexbox.component";
-import { Box, Typography, Paper, Divider, Alert } from "@mui/material";
+import { Typography, Alert } from "@mui/material";
 import { useState } from "react";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { $api } from "../../helpers/api/api";
@@ -63,70 +63,54 @@ export const FundCompanyWalletModal = NiceModal.create(
     return (
       <ModalLayout title="Fund Company Wallet">
         {(modal) => (
-          <Box sx={{ p: 3, minHeight: "60vh" }}>
-            {/* Company Information */}
-            <Paper sx={{ p: 3, mb: 3, bgcolor: "grey.50" }}>
-              <Typography variant="h6" gutterBottom>
-                Company Details
-              </Typography>
-              <Typography variant="body1" gutterBottom>
-                <strong>Company:</strong> {props.companyName}
-              </Typography>
-              <Typography variant="body1" gutterBottom>
-                <strong>Current Balance:</strong> ₦
-                {props.companyWalletBalance.toLocaleString()}
-              </Typography>
-            </Paper>
+          <>
+            <PanelDetails
+              items={[
+                ["Company", props.companyName],
+                [
+                  "Current Balance",
+                  `₦${props.companyWalletBalance.toLocaleString()}`,
+                ],
+              ]}
+            />
 
-            {/* Funding Form */}
-            <Paper sx={{ p: 3, mb: 3 }}>
-              <Typography variant="h6" gutterBottom>
-                Funding Amount
-              </Typography>
+            <AppTextField
+              fullWidth
+              label="Amount (₦)"
+              type="text"
+              value={amount}
+              onChange={handleAmountChange}
+              placeholder="Enter amount to fund"
+              error={!!error}
+              helperText={
+                "Enter the amount you want to add to the company wallet"
+              }
+              sx={{ mb: 3 }}
+              disabled={isSubmitting}
+            />
 
-              <AppTextField
-                fullWidth
-                label="Amount (₦)"
-                type="text"
-                value={amount}
-                onChange={handleAmountChange}
-                placeholder="Enter amount to fund"
-                error={!!error}
-                helperText={
-                  error ||
-                  "Enter the amount you want to add to the company wallet"
-                }
-                sx={{ mb: 3 }}
-                disabled={isSubmitting}
-              />
+            {error && (
+              <Alert severity="error" sx={{ mb: 3 }}>
+                {error}
+              </Alert>
+            )}
 
-              {error && (
-                <Alert severity="error" sx={{ mb: 3 }}>
-                  {error}
-                </Alert>
-              )}
-
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                New balance after funding: ₦
-                {(
-                  props.companyWalletBalance + (parseFloat(amount) || 0)
-                ).toLocaleString()}
-              </Typography>
-            </Paper>
-
-            {/* Action Buttons */}
-            <Divider sx={{ my: 3 }} />
-            <FlexBox gap={2} justifyContent="flex-end">
-              <AppButton
-                variant="contained"
-                onClick={() => handleSubmit(modal)}
-                disabled={!amount || parseFloat(amount) <= 0 || isSubmitting}
-                loading={isSubmitting}
-              >
-                Fund Wallet
-              </AppButton>
-            </FlexBox>
-          </Box>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              New balance after funding: ₦
+              {(
+                props.companyWalletBalance + (parseFloat(amount) || 0)
+              ).toLocaleString()}
+            </Typography>
+            <AppButton
+              fullWidth
+              variant="contained"
+              onClick={() => handleSubmit(modal)}
+              disabled={!amount || parseFloat(amount) <= 0 || isSubmitting}
+              loading={isSubmitting}
+            >
+              Fund Wallet
+            </AppButton>
+          </>
         )}
       </ModalLayout>
     );
