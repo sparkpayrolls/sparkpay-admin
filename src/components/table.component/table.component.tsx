@@ -24,7 +24,7 @@ AppTable.Toolbar = (props: PropsWithChildren<{}>) => {
 
 AppTable.Title = (props: PropsWithChildren<{}>) => {
   return (
-    <Typography variant="h6" component="h1">
+    <Typography variant="h6" component="h2">
       {props.children}
     </Typography>
   );

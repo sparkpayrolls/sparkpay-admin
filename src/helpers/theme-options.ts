@@ -52,6 +52,16 @@ export const themeOptions: ThemeOptions = {
   shape: { borderRadius: radius.control },
   spacing: 8,
   components: {
+    MuiButtonBase: {
+      styleOverrides: {
+        root: {
+          "&.Mui-focusVisible": {
+            outline: `2px solid ${colors.brand}`,
+            outlineOffset: 2,
+          },
+        },
+      },
+    },
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
