@@ -1,4 +1,3 @@
-import { DataTableHeadCell } from "../../components/datatable.component/types";
 import moment from "moment";
 import { ApiResponseWithMeta } from "../../helpers/api/types";
 import { usePageContextData } from "../../helpers/hooks/use-page-context-data.hook/use-page-context-data.hook";
@@ -50,8 +49,8 @@ export const useSignupInvitePageContext = () => {
             (item.meta?.company as string) || "--",
             (item.meta?.email as string) || "--",
             item.token,
-            item.isUsed ? "Yes" : "No",
-            item.isRevoked ? "Yes" : "No",
+            item.isUsed?.toString()?.toUpperCase(),
+            item.isRevoked?.toString()?.toUpperCase(),
             moment(item.createdAt).format("MMMM DD, YYYY"),
           ],
           moreOptions: [
@@ -74,13 +73,13 @@ export const useSignupInvitePageContext = () => {
       { label: "ID" },
       { label: "Firstname" },
       { label: "Lastname" },
-      { label: "Company", strong: true },
+      { label: "Company" },
       { label: "Email" },
       { label: "Token" },
       { label: "Used" },
       { label: "Revoked" },
       { label: "Date Created" },
-    ] as DataTableHeadCell[],
+    ],
     loading,
     params,
     shouldRefresh,

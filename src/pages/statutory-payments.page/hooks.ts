@@ -1,4 +1,3 @@
-import { DataTableHeadCell } from "../../components/datatable.component/types";
 import moment from "moment";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import {
@@ -17,7 +16,6 @@ import { notifyError } from "../../helpers/errors/notify-error";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import NiceModal from "@ebay/nice-modal-react";
 import { ManageStatutoryPaymentReceiptsModal } from "../../modals/manage-statutory-payment-receipts.modal/manage-statutory-payment-receipts.modal";
-import { StatusPill } from "../../components/status-pill.component/status-pill.component";
 
 export const useStatutoryPaymentsPageContext = () => {
   const {
@@ -75,7 +73,10 @@ export const useStatutoryPaymentsPageContext = () => {
       });
     }
 
-    if (statutoryPayment.status === "pending" && !statutoryPayment.transfer) {
+    if (
+      statutoryPayment.status === "pending" &&
+      !statutoryPayment.transfer
+    ) {
       if (statutoryPayment.statutoryType === "pension") {
         options.push({
           label: "Pay",
@@ -124,8 +125,7 @@ export const useStatutoryPaymentsPageContext = () => {
             .checkPayPenStatus(statutoryPayment.id)
             .then((response) => {
               const status =
-                response.data?.meta?.paypen?.invoiceStatus ||
-                paypen.invoiceStatus;
+                response.data?.meta?.paypen?.invoiceStatus || paypen.invoiceStatus;
               snackbar({
                 open: true,
                 message: `PayPen invoice status: ${status || "unknown"}`,
@@ -174,19 +174,19 @@ export const useStatutoryPaymentsPageContext = () => {
             .map((p) => `${p.year}/${p.proRateMonth}`)
             .join(", "),
         },
-        { label: <StatusPill status={item.status} /> },
+        { label: item.status },
         { label: item.transfer?.id },
-        { label: <StatusPill status={item.transfer?.status} /> },
+        { label: item.transfer?.status },
         { label: moment(item.createdAt).format("MMMM DD, YYYY") },
       ],
       moreOptions: getStatutoryPaymentOptions(item),
     };
   });
-  const headerRow: DataTableHeadCell[] = [
+  const headerRow = [
     { label: "ID" },
-    { label: "Company", strong: true },
+    { label: "Company" },
     { label: "Type" },
-    { label: "Amount", align: "right" },
+    { label: "Amount" },
     { label: "Periods" },
     { label: "Status" },
     { label: "Transfer ID" },

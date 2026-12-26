@@ -27,7 +27,6 @@ function _TransfersPage() {
   return (
     <DashboardLayout loading={loading}>
       <DataTable
-        loading={loading}
         count={count}
         data={data}
         headRow={headerRow}

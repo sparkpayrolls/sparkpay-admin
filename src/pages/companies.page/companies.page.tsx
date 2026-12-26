@@ -1,7 +1,7 @@
+import Avatar from "@mui/material/Avatar";
 import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
 import moment from "moment";
-import { Person } from "../../components/person.component/person.component";
 import { DataTable } from "../../components/datatable.component/datatable.component";
 import { Util } from "../../helpers/util/util";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
@@ -72,7 +72,18 @@ function _CompaniesPage() {
           ),
         },
         {
-          label: <Person name={name} avatar={item.owner.user?.avatar} />,
+          label: (
+            <Chip
+              avatar={
+                item.owner.user?.avatar ? (
+                  <Avatar src={item.owner.user.avatar} alt={name} />
+                ) : (
+                  <Avatar>{name.charAt(0).toUpperCase()}</Avatar>
+                )
+              }
+              label={name}
+            />
+          ),
         },
         {
           label: (
@@ -143,7 +154,6 @@ function _CompaniesPage() {
   return (
     <DashboardLayout loading={loading}>
       <DataTable
-        loading={loading}
         count={count}
         data={_data}
         headRow={headerRow}

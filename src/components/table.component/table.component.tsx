@@ -1,3 +1,4 @@
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import {
   Box,
   TableContainer,
@@ -6,31 +7,24 @@ import {
   Typography,
   TableCell,
   IconButton,
-  Menu,
-  MenuItem,
-  Paper,
+  Popover,
 } from "@mui/material";
 import { PropsWithChildren, useState } from "react";
 import { Util } from "../../helpers/util/util";
 import { AppButton } from "../button.component/button.component";
 import { TableMoreCellProps } from "./types";
-import { Icon } from "../icon.component/icon.component";
 
 export const AppTable = (props: PropsWithChildren<{}>) => {
-  return <Paper className="table__card">{props.children}</Paper>;
+  return <Box>{props.children}</Box>;
 };
 
 AppTable.Toolbar = (props: PropsWithChildren<{}>) => {
-  return (
-    <Toolbar className="table__toolbar" disableGutters>
-      {props.children}
-    </Toolbar>
-  );
+  return <Toolbar>{props.children}</Toolbar>;
 };
 
 AppTable.Title = (props: PropsWithChildren<{}>) => {
   return (
-    <Typography variant="h6" component="h2">
+    <Typography variant="h6" component="h1">
       {props.children}
     </Typography>
   );
@@ -48,15 +42,9 @@ const TableButton: typeof AppButton = (props) => {
 
 AppTable.Button = TableButton;
 
-AppTable.Container = (props: PropsWithChildren<{ label?: string }>) => {
+AppTable.Container = (props: PropsWithChildren<{}>) => {
   return (
-    <TableContainer
-      className="table__container"
-      // so the keyboard can scroll it
-      tabIndex={0}
-      role="region"
-      aria-label={props.label}
-    >
+    <TableContainer className="table__container">
       {props.children}
     </TableContainer>
   );
@@ -76,34 +64,39 @@ const TableMoreCell = (props: TableMoreCellProps) => {
   };
 
   return (
-    <TableCell padding="none" align="right" sx={{ pr: 1 }}>
-      <IconButton
-        onClick={handleClick}
-        aria-label="Row actions"
-        aria-haspopup="menu"
-      >
-        <Icon name="dots-vertical" className="table__icon" />
+    <TableCell padding="none" align="left">
+      <IconButton onClick={handleClick} aria-label="Row actions">
+        <MoreVertIcon className="table__icon" />
       </IconButton>
-      <Menu
+      <Popover
         open={!!anchorEl}
         anchorEl={anchorEl}
-        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
         onClose={handleClose}
-        PaperProps={{ sx: { minWidth: 180 } }}
+        PaperProps={{ className: "table__popover" }}
       >
-        {props.options.map((option) => (
-          <MenuItem
-            key={option.label}
-            onClick={() => {
-              handleClose();
-              option.onClick?.();
-            }}
-          >
-            {option.label}
-          </MenuItem>
-        ))}
-      </Menu>
+        <Box className="table__popover-content">
+          {props.options.map((option) => {
+            return (
+              <AppButton
+                onClick={(event) => {
+                  setAnchorEl(null);
+                  if (option.onClick) {
+                    option.onClick(event);
+                  }
+                }}
+                className="table__popover-item"
+                key={option.label}
+              >
+                {option.label}
+              </AppButton>
+            );
+          })}
+        </Box>
+      </Popover>
     </TableCell>
   );
 };

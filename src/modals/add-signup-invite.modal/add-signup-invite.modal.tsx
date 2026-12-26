@@ -34,7 +34,7 @@ export const AddSignupInviteModal = NiceModal.create(() => {
 
               return (
                 <form onSubmit={handleSubmit}>
-                  <FlexBox.Column gap={2.5}>
+                  <FlexBox.Column gap={4}>
                     <FormError error={error} onClick={clearError} />
 
                     <AppTextField

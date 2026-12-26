@@ -100,9 +100,7 @@ export const SetCompanyFeesModal = NiceModal.create(
       if (value !== null && !/^\d*\.?\d{0,2}$/.test(value)) {
         return;
       }
-      setInputs((current) =>
-        current ? { ...current, [key]: value } : current
-      );
+      setInputs((current) => (current ? { ...current, [key]: value } : current));
       setFieldErrors((current) => ({ ...current, [key]: undefined }));
       setFormError(null);
       setReviewing(false);
@@ -187,7 +185,7 @@ export const SetCompanyFeesModal = NiceModal.create(
     return (
       <ModalLayout title="Set fees">
         {(modal) => (
-          <Box>
+          <Box sx={{ p: 3, minHeight: "60vh" }}>
             <Typography variant="h6" gutterBottom>
               {props.companyName}
             </Typography>
@@ -208,7 +206,7 @@ export const SetCompanyFeesModal = NiceModal.create(
             )}
 
             {!fees && !loadError && (
-              <FlexBox display="flex" justifyContent="center" sx={{ p: 4 }}>
+              <FlexBox justifyContent="center" sx={{ p: 4 }}>
                 <CircularProgress aria-label="Loading fees" />
               </FlexBox>
             )}
@@ -220,7 +218,7 @@ export const SetCompanyFeesModal = NiceModal.create(
                   already created keep the fee they had.
                 </Alert>
 
-                <Paper variant="outlined" sx={{ p: 2.5, mb: 3 }}>
+                <Paper sx={{ p: 3, mb: 3 }}>
                   {FEE_KEYS.map((key) => {
                     const fee = fees.fees[key];
                     const isDefault = inputs[key] === null;
@@ -228,7 +226,6 @@ export const SetCompanyFeesModal = NiceModal.create(
                     return (
                       <Box key={key} sx={{ mb: 3 }}>
                         <FlexBox
-                          display="flex"
                           justifyContent="space-between"
                           alignItems="center"
                           sx={{ mb: 1 }}
@@ -247,9 +244,7 @@ export const SetCompanyFeesModal = NiceModal.create(
                           label={`${FEE_LABELS[key]} (₦)`}
                           type="text"
                           inputMode="decimal"
-                          value={
-                            isDefault ? `${fee.defaultAmount}` : inputs[key]
-                          }
+                          value={isDefault ? `${fee.defaultAmount}` : inputs[key]}
                           onChange={(e) => setInput(key, e.target.value)}
                           error={!!fieldErrors[key]}
                           helperText={
@@ -308,10 +303,7 @@ export const SetCompanyFeesModal = NiceModal.create(
                 )}
 
                 {reviewing && (
-                  <Paper
-                    variant="outlined"
-                    sx={{ p: 2.5, mb: 3, bgcolor: "grey.50" }}
-                  >
+                  <Paper sx={{ p: 3, mb: 3, bgcolor: "grey.50" }}>
                     <Typography variant="subtitle1" gutterBottom>
                       Check before saving
                     </Typography>
@@ -325,8 +317,8 @@ export const SetCompanyFeesModal = NiceModal.create(
                             .map((change) => FEE_LABELS[change.key])
                             .join(" and ")}{" "}
                           {largeChanges.length > 1 ? "are" : "is"} more than{" "}
-                          {LARGE_FEE_MULTIPLIER} times the default. Check for an
-                          extra zero.
+                          {LARGE_FEE_MULTIPLIER} times the default. Check for
+                          an extra zero.
                         </Alert>
                         <FormControlLabel
                           control={
@@ -344,12 +336,7 @@ export const SetCompanyFeesModal = NiceModal.create(
                   </Paper>
                 )}
 
-                <FlexBox
-                  display="flex"
-                  gap={1.5}
-                  justifyContent="flex-end"
-                  sx={{ mb: 3 }}
-                >
+                <FlexBox gap={2} justifyContent="flex-end" sx={{ mb: 3 }}>
                   {reviewing ? (
                     <>
                       <Button
@@ -387,8 +374,8 @@ export const SetCompanyFeesModal = NiceModal.create(
                 </Typography>
                 {history.length === 0 && (
                   <Typography variant="body2" color="text.secondary">
-                    No changes yet. This organization has always used the fees
-                    shown above.
+                    No changes yet. This organization has always used the
+                    fees shown above.
                   </Typography>
                 )}
                 {history.map((change) => {
@@ -397,24 +384,17 @@ export const SetCompanyFeesModal = NiceModal.create(
                     : "A SparkPay admin";
 
                   return (
-                    <Paper
-                      key={change.id}
-                      variant="outlined"
-                      sx={{ p: 2, mb: 2 }}
-                    >
+                    <Paper key={change.id} variant="outlined" sx={{ p: 2, mb: 2 }}>
                       <Typography variant="body2" color="text.secondary">
                         {who} on{" "}
-                        {moment(change.createdAt).format(
-                          "MMMM DD, YYYY, h:mm a"
-                        )}
+                        {moment(change.createdAt).format("MMMM DD, YYYY, h:mm a")}
                       </Typography>
                       {FEE_KEYS.filter(
                         (key) => change.before[key] !== change.after[key]
                       ).map((key) => (
                         <Typography key={key} variant="body2">
-                          {FEE_LABELS[key]}:{" "}
-                          {describeStored(change.before, key)} to{" "}
-                          {describeStored(change.after, key)}
+                          {FEE_LABELS[key]}: {describeStored(change.before, key)}{" "}
+                          to {describeStored(change.after, key)}
                         </Typography>
                       ))}
                       <Typography variant="body2" sx={{ mt: 1 }}>
