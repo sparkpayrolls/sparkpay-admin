@@ -14,6 +14,10 @@ export const colors = {
   line: "#E3E9F1",
   field: "#C5CFDD",
   hover: "#F7F9FD",
+  /** Hints, disabled text and the track of a switch. */
+  muted: "#64718A",
+  /** Behind an icon that sits on the brand color. */
+  onBrandTint: "rgba(255, 255, 255, 0.16)",
 };
 
 /** Text and background for each kind of status. */

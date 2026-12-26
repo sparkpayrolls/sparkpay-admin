@@ -1,4 +1,7 @@
+import { PropsWithChildren, useId, useState } from "react";
 import Box from "@mui/material/Box";
+import ButtonBase from "@mui/material/ButtonBase";
+import Collapse from "@mui/material/Collapse";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { Icon } from "../../components/icon.component/icon.component";
@@ -75,5 +78,34 @@ export const AnalyticsCard = (props: AnalyticsCardProps) => {
         </Typography>
       )}
     </Paper>
+  );
+};
+
+/** One country's figures, under a heading that opens and closes them. */
+export const CountrySection = (
+  props: PropsWithChildren<{ name: string; defaultOpen?: boolean }>
+) => {
+  const { name, defaultOpen = false, children } = props;
+  const [open, setOpen] = useState(defaultOpen);
+  const contentId = useId();
+
+  return (
+    <section>
+      <Typography variant="h3" component="h2">
+        <ButtonBase
+          className="analytics__country"
+          aria-expanded={open}
+          aria-controls={contentId}
+          onClick={() => setOpen(!open)}
+        >
+          {name}
+          <Icon name="chevron-down" />
+        </ButtonBase>
+      </Typography>
+
+      <Collapse in={open} id={contentId}>
+        <Box className="analytics__country-figures">{children}</Box>
+      </Collapse>
+    </section>
   );
 };

@@ -1,4 +1,9 @@
-import { createTheme, GlobalStyles, ThemeProvider } from "@mui/material";
+import {
+  createTheme,
+  GlobalStyles,
+  StyledEngineProvider,
+  ThemeProvider,
+} from "@mui/material";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
@@ -20,10 +25,13 @@ root.render(
   <React.StrictMode>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistStore(store)}>
-        <ThemeProvider theme={theme}>
-          <GlobalStyles styles={{ ":root": cssVariables }} />
-          <App />
-        </ThemeProvider>
+        {/* puts MUI's styles first, so App.css can adjust them */}
+        <StyledEngineProvider injectFirst>
+          <ThemeProvider theme={theme}>
+            <GlobalStyles styles={{ ":root": cssVariables }} />
+            <App />
+          </ThemeProvider>
+        </StyledEngineProvider>
       </PersistGate>
     </Provider>
   </React.StrictMode>
