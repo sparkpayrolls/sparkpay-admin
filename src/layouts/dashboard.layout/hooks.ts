@@ -1,36 +1,26 @@
+import { useMediaQuery } from "@mui/material";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
+import { getPageTitle } from "../../components/sidebar.component/menu-items";
 import { Util } from "../../helpers/util/util";
 import { DashboardLayoutProps } from "./types";
 
 export const useDashboardLayoutContext = (props: DashboardLayoutProps) => {
-  const { className, loading, ...divProps } = props;
-  const [side, setSide] = useState({
-    show: false,
-    remove: true,
-  });
-
-  const handleOpenSideClick = () => {
-    setSide({ show: false, remove: false });
-    setTimeout(setSide, 0, { show: true, remove: false });
-  };
-
-  const handleCloseSideClick = () => {
-    setSide({ show: false, remove: false });
-    setTimeout(setSide, 200, { show: false, remove: true });
-  };
-
-  const classNames = Util.classNames("dashboard-layout", className);
-  const sideClassNames = Util.classNames("dashboard-layout__side", {
-    "dashboard-layout__side--show": side.show,
-    "d-none": side.remove,
-  });
+  const { className, loading, children, ...divProps } = props;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  // the same width as in App.css
+  const isWide = useMediaQuery("(min-width: 1024px)", { noSsr: true });
 
   return {
-    classNames,
+    children,
+    classNames: Util.classNames("dashboard-layout", className),
     divProps,
+    isWide,
     loading,
-    sideClassNames,
-    handleCloseSideClick,
-    handleOpenSideClick,
+    menuOpen,
+    title: getPageTitle(pathname),
+    closeMenu: () => setMenuOpen(false),
+    openMenu: () => setMenuOpen(true),
   };
 };
