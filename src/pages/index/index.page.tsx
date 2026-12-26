@@ -1,12 +1,11 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
 import { Util } from "../../helpers/util/util";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { useIndexPageContext } from "./hooks";
-import { AnalyticsCard } from "./components";
+import { AnalyticsCard, CountrySection } from "./components";
 
 function _IndexPage() {
   const getDataRetrievalErrorHandler = (getData: () => unknown) => {
@@ -50,11 +49,11 @@ function _IndexPage() {
           };
 
           return (
-            <section key={country.id}>
-              <Typography variant="h3" component="h2" mb={1.75}>
-                {country.name}
-              </Typography>
-
+            <CountrySection
+              key={country.id}
+              name={country.name}
+              defaultOpen={country.name === "Nigeria"}
+            >
               <Box className="analytics__cards">
                 <AnalyticsCard
                   icon="cash"
@@ -116,7 +115,7 @@ function _IndexPage() {
                   {...monthly(revenue.amountTrend)}
                 />
               </Box>
-            </section>
+            </CountrySection>
           );
         })}
       </Box>
