@@ -1,0 +1,15 @@
+# Netlify build for the admin site (create-react-app, a single-page app).
+# Set REACT_APP_API_URL in the Netlify site's environment variables.
+
+[build]
+  command = "yarn build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Every path serves index.html so react-router handles it.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
