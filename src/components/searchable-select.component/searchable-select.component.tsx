@@ -7,9 +7,9 @@ import {
   Typography,
   InputAdornment,
 } from "@mui/material";
-import { Search as SearchIcon } from "@mui/icons-material";
 import styled from "@emotion/styled";
 import { themeOptions } from "../../helpers/theme-options";
+import { Icon } from "../icon.component/icon.component";
 
 const StyledSelect = styled(Select)({
   borderRadius: themeOptions.shape?.borderRadius ?? 0 / 2,
@@ -112,7 +112,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon fontSize="small" />
+                <Icon name="search" fontSize="small" />
               </InputAdornment>
             ),
           }}

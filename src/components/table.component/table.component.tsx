@@ -1,4 +1,3 @@
-import MoreVertIcon from "@mui/icons-material/MoreVert";
 import {
   Box,
   TableContainer,
@@ -13,6 +12,7 @@ import { PropsWithChildren, useState } from "react";
 import { Util } from "../../helpers/util/util";
 import { AppButton } from "../button.component/button.component";
 import { TableMoreCellProps } from "./types";
+import { Icon } from "../icon.component/icon.component";
 
 export const AppTable = (props: PropsWithChildren<{}>) => {
   return <Box>{props.children}</Box>;
@@ -65,8 +65,8 @@ const TableMoreCell = (props: TableMoreCellProps) => {
 
   return (
     <TableCell padding="none" align="left">
-      <IconButton onClick={handleClick}>
-        <MoreVertIcon className="table__icon" />
+      <IconButton onClick={handleClick} aria-label="Row actions">
+        <Icon name="dots-vertical" className="table__icon" />
       </IconButton>
       <Popover
         open={!!anchorEl}

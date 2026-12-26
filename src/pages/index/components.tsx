@@ -1,8 +1,6 @@
 import Box from "@mui/material/Box";
-import TrendingDownIcon from "@mui/icons-material/TrendingDown";
-import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import { IF } from "../../components/if.component/if.component";
+import { Icon } from "../../components/icon.component/icon.component";
 
 export const TrendingIcon = (props: { current: number; previous: number }) => {
   const { current, previous } = props;
@@ -16,7 +14,7 @@ export const TrendingIcon = (props: { current: number; previous: number }) => {
           color="error.main"
           p={0.5}
         >
-          <TrendingDownIcon />
+          <Icon name="trending-down" />
         </Box>
       </IF>
 
@@ -27,7 +25,7 @@ export const TrendingIcon = (props: { current: number; previous: number }) => {
           color="success.main"
           p={0.5}
         >
-          <TrendingUpIcon />
+          <Icon name="trending-up" />
         </Box>
       </IF>
 
@@ -38,7 +36,7 @@ export const TrendingIcon = (props: { current: number; previous: number }) => {
           color="success.main"
           p={0.5}
         >
-          <TrendingFlatIcon />
+          <Icon name="arrow-right" />
         </Box>
       </IF>
     </>

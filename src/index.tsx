@@ -1,5 +1,4 @@
-import { ThemeProvider } from "@emotion/react";
-import { createTheme } from "@mui/material";
+import { createTheme, GlobalStyles, ThemeProvider } from "@mui/material";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
@@ -7,6 +6,7 @@ import { persistStore } from "redux-persist";
 import { PersistGate } from "redux-persist/integration/react";
 import App from "./App";
 import { themeOptions } from "./helpers/theme-options";
+import { cssVariables } from "./helpers/tokens";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
 import { store } from "./state/store";
@@ -21,6 +21,7 @@ root.render(
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistStore(store)}>
         <ThemeProvider theme={theme}>
+          <GlobalStyles styles={{ ":root": cssVariables }} />
           <App />
         </ThemeProvider>
       </PersistGate>

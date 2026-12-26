@@ -19,14 +19,7 @@ import {
   Checkbox,
   FormControlLabel,
 } from "@mui/material";
-import {
-  CloudUpload as UploadIcon,
-  Delete as DeleteIcon,
-  Visibility as ViewIcon,
-  Description as PdfIcon,
-  //   Image as ImageIcon,
-  FileDownload as DownloadIcon,
-} from "@mui/icons-material";
+import { Icon } from "../../components/icon.component/icon.component";
 
 export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
   (payload: ManageStatutoryPaymentReceiptsModalProps) => {
@@ -103,7 +96,10 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
                 onChange={(e) => handleFileUpload(e.target.files)}
               />
 
-              <UploadIcon sx={{ fontSize: 48, color: "primary.main", mb: 2 }} />
+              <Icon
+                name="cloud-upload"
+                sx={{ fontSize: 48, color: "primary.main", mb: 2 }}
+              />
               <Typography variant="h6" gutterBottom>
                 Upload Receipts
               </Typography>
@@ -179,7 +175,11 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
                               }}
                             />
                           ) : (
-                            <PdfIcon sx={{ width: "100%", height: 150 }} />
+                            <Icon
+                              name="file-text"
+                              strokeWidth={1}
+                              sx={{ width: "100%", height: 150 }}
+                            />
                           )}
                         </Box>
 
@@ -192,25 +192,28 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
                             <IconButton
                               size="small"
                               onClick={() => openReceipt(receipt)}
+                              aria-label="View receipt"
                               color="primary"
                             >
-                              <ViewIcon />
+                              <Icon name="eye" />
                             </IconButton>
 
                             <IconButton
                               size="small"
                               onClick={() => window.open(receipt.url, "_blank")}
-                              color="secondary"
+                              color="primary"
+                              aria-label="Download receipt"
                             >
-                              <DownloadIcon />
+                              <Icon name="download" />
                             </IconButton>
 
                             <IconButton
                               size="small"
                               onClick={() => deleteReceipt(receipt.url)}
+                              aria-label="Delete receipt"
                               color="error"
                             >
-                              <DeleteIcon />
+                              <Icon name="trash" />
                             </IconButton>
                           </FlexBox>
                         </CardActions>

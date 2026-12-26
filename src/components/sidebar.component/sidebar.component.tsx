@@ -1,10 +1,3 @@
-import BusinessIcon from "@mui/icons-material/Business";
-import DashboardIcon from "@mui/icons-material/Dashboard";
-import GroupIcon from "@mui/icons-material/Group";
-import PaidIcon from "@mui/icons-material/Paid";
-import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
-import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
-import EventAvailableIcon from "@mui/icons-material/EventAvailable";
 import { Box, Typography } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import logo_blue from "../../assets/svgs/logo-blue.svg";
@@ -12,6 +5,7 @@ import { Util } from "../../helpers/util/util";
 import { useAppDispatch } from "../../state/hooks";
 import { logOut } from "../../state/reducers/user/user.reducer";
 import { AppButton } from "../button.component/button.component";
+import { Icon } from "../icon.component/icon.component";
 
 export const SideBar = () => {
   const dispatch = useAppDispatch();
@@ -32,7 +26,7 @@ export const SideBar = () => {
             to="/"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <DashboardIcon />
+            <Icon name="layout-dashboard" />
             <Typography component="span">Overview</Typography>
           </NavLink>
 
@@ -40,7 +34,7 @@ export const SideBar = () => {
             to="/payrolls"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <ReceiptLongIcon />
+            <Icon name="receipt-2" />
             <Typography component="span">Payrolls</Typography>
           </NavLink>
 
@@ -48,7 +42,7 @@ export const SideBar = () => {
             to="/payroll-employees"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <ReceiptLongIcon />
+            <Icon name="id-badge-2" />
             <Typography component="span">Payroll employees</Typography>
           </NavLink>
 
@@ -56,7 +50,7 @@ export const SideBar = () => {
             to="/transfers"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <PaidIcon />
+            <Icon name="arrows-exchange" />
             <Typography component="span">Transfers</Typography>
           </NavLink>
 
@@ -64,7 +58,7 @@ export const SideBar = () => {
             to="/users"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <GroupIcon />
+            <Icon name="users" />
             <Typography component="span">Users</Typography>
           </NavLink>
 
@@ -72,7 +66,7 @@ export const SideBar = () => {
             to="/invites"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <GroupIcon />
+            <Icon name="user-plus" />
             <Typography component="span">Signup Invites</Typography>
           </NavLink>
 
@@ -80,7 +74,7 @@ export const SideBar = () => {
             to="/companies"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <BusinessIcon />
+            <Icon name="building" />
             <Typography component="span">Companies</Typography>
           </NavLink>
 
@@ -88,7 +82,7 @@ export const SideBar = () => {
             to="/statutory-payments"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <PaidIcon />
+            <Icon name="building-bank" />
             <Typography component="span">Statutory Payments</Typography>
           </NavLink>
 
@@ -96,7 +90,7 @@ export const SideBar = () => {
             to="/demo-bookings"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <EventAvailableIcon />
+            <Icon name="calendar-event" />
             <Typography component="span">Demo Bookings</Typography>
           </NavLink>
         </section>
@@ -105,7 +99,7 @@ export const SideBar = () => {
       <Box className="sidebar__footer">
         <AppButton
           className="sidebar__logout-button"
-          startIcon={<PowerSettingsNewIcon />}
+          startIcon={<Icon name="logout" />}
           onClick={handleLogoutClick}
         >
           Logout
