@@ -1,0 +1,40 @@
+# CI for sparkpay-admin (G-05). Each check is its own job, so one failure
+# does not hide the others.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [staging, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded runs on a pull request, never on staging or master, so
+  # every merged commit keeps its result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: lint, command: yarn lint }
+          - { name: typecheck, command: yarn typecheck }
+          - { name: test, command: yarn test --watchAll=false }
+          - { name: build, command: yarn build }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: ${{ matrix.command }}
