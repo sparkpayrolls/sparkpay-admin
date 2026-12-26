@@ -18,8 +18,16 @@ import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout
 import { useCompanyFeaturesPageContext } from "./hooks";
 
 function _CompanyFeaturesPage() {
-  const { companyName, features, loading, saving, error, toggle, refresh } =
-    useCompanyFeaturesPageContext();
+  const {
+    companyId,
+    companyName,
+    features,
+    loading,
+    saving,
+    error,
+    toggle,
+    refresh,
+  } = useCompanyFeaturesPageContext();
 
   return (
     <DashboardLayout loading={loading}>
@@ -42,7 +50,15 @@ function _CompanyFeaturesPage() {
         >
           Every feature is off until you switch it on. A feature that is off is
           hidden from this company's employees and its pages return not found.
-          Changes apply within a minute.
+          Changes apply within a minute. Once SparkPay turns HR plans on, a
+          switch can close a module but only the organization's{" "}
+          <Link
+            to={`/companies/${companyId}/hr-plan`}
+            state={{ companyName }}
+          >
+            HR plan
+          </Link>{" "}
+          opens one.
         </Typography>
 
         {error ? (

@@ -104,6 +104,29 @@ const KNOWN_MESSAGES: Known[] = [
   ],
   [/^booking is cancelled$/i, "This booking was cancelled."],
   [/^booking not found$/i, "We could not find this booking."],
+  // HR plans (B-02): the API's own sentences, already written for people
+  [/^We could not find this (plan|organization|plan for this organization)\.$/i, ([text]) => text],
+  [/^A plan with this name already exists\. Choose another name\.$/i, ([text]) => text],
+  [/^This plan is archived\. Choose a plan that is still offered\.$/i, ([text]) => text],
+  [
+    /^This organization already has .{1,80} for some of these dates\. End it first, or start the new plan after it ends\.$/i,
+    ([text]) => text,
+  ],
+  [
+    /^This organization has \d+ Company Loans? still running\. Decide what happens to (it|them) before ending the plan, then confirm\.$/i,
+    ([text]) => text,
+  ],
+  [/^This plan has already ended\.$/i, ([text]) => text],
+  [
+    /^Someone else changed this plan after you opened it\. Check it and try again\.$/i,
+    ([text]) => text,
+  ],
+  [/^A plan cannot (start|end) in the past\. Choose (today|now) or later\.$/i, ([text]) => text],
+  [/^The end must be after the start\.$/i, ([text]) => text],
+  [
+    /^A plan can only end earlier than planned\. To extend it, give a new plan that starts when this one ends\.$/i,
+    ([text]) => text,
+  ],
 ];
 
 const knownMessage = (raw: unknown) => {

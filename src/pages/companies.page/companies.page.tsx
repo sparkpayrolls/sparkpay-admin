@@ -102,6 +102,14 @@ function _CompaniesPage() {
           },
         },
         {
+          label: "HR plan",
+          onClick() {
+            navigate(`/companies/${item.id}/hr-plan`, {
+              state: { companyName: item.name },
+            });
+          },
+        },
+        {
           label: "Delete Company",
           onClick() {
             deleteCompany(item.id);

@@ -8,6 +8,7 @@ export const menuItems: { to: string; label: string; icon: IconName }[] = [
   { to: "/users", label: "Users", icon: "users" },
   { to: "/invites", label: "Signup Invites", icon: "user-plus" },
   { to: "/companies", label: "Companies", icon: "building" },
+  { to: "/hr-plans", label: "HR plans", icon: "file-text" },
   {
     to: "/statutory-payments",
     label: "Statutory Payments",
