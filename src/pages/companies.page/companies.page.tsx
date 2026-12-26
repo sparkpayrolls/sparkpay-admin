@@ -10,6 +10,7 @@ import { useCompaniesPageContext } from "./hooks";
 import NiceModal from "@ebay/nice-modal-react";
 import { FundCompanyWalletModal } from "../../modals/fund-company-wallet.modal/fund-company-wallet.modal";
 import { DebitCompanyWalletModal } from "../../modals/debit-company-wallet.modal/debit-company-wallet.modal";
+import { useNavigate } from "react-router-dom";
 
 function _CompaniesPage() {
   const {
@@ -28,6 +29,7 @@ function _CompaniesPage() {
     loading,
     deleteCompany,
   } = useCompaniesPageContext();
+  const navigate = useNavigate();
 
   const _data = data.map((item) => {
     const name = `${item?.owner?.user?.firstname} ${item?.owner?.user?.lastname}`;
@@ -92,6 +94,14 @@ function _CompaniesPage() {
         },
       ],
       moreOptions: [
+        {
+          label: "Feature Switches",
+          onClick() {
+            navigate(`/companies/${item.id}/features`, {
+              state: { companyName: item.name },
+            });
+          },
+        },
         {
           label: "Delete Company",
           onClick() {
