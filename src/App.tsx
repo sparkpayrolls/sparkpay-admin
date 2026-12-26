@@ -18,6 +18,7 @@ import SignupInvitePage from "./pages/signup-invites.page/signup-invites.page";
 import NiceModal from "@ebay/nice-modal-react";
 import StatutoryPaymentsPage from "./pages/statutory-payments.page/statutory-payments.page";
 import DemoBookingsPage from "./pages/demo-bookings.page/demo-bookings.page";
+import CompanyFeaturesPage from "./pages/company-features.page/company-features.page";
 
 function App() {
   const { progress, SETUP_STEPS } = useAppContext();
@@ -45,6 +46,10 @@ function App() {
             <Route path="/transfers" element={<TransfersPage />} />
             <Route path="/users" element={<UsersPage />} />
             <Route path="/companies" element={<CompaniesPage />} />
+            <Route
+              path="/companies/:companyId/features"
+              element={<CompanyFeaturesPage />}
+            />
             <Route
               path="/payroll-employees"
               element={<PayrollTransfersPage />}
