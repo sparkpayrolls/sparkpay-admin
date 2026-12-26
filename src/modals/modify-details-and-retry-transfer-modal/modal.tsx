@@ -14,6 +14,7 @@ export const ModifyDetailsAndRetryTransferModal = NiceModal.create(
       banks,
       initialValues,
       accountName,
+      accountError,
       handleChangeWrapper,
       handleSubmit,
     } = useModifyDetailsAndRetryTransfer(payload);
@@ -32,10 +33,9 @@ export const ModifyDetailsAndRetryTransferModal = NiceModal.create(
                   handleSubmit,
                 } = props;
 
-                const loading = isSubmitting || !accountName;
+                const loading = isSubmitting || (!accountName && !accountError);
 
-                const shouldDisable =
-                  loading || accountName === "invalid account details";
+                const shouldDisable = loading || !!accountError;
 
                 return (
                   <form onSubmit={handleSubmit}>
@@ -47,8 +47,8 @@ export const ModifyDetailsAndRetryTransferModal = NiceModal.create(
                         value={values.accountNumber}
                         onChange={handleChangeWrapper(handleChange, props)}
                         onBlur={handleBlur}
-                        helperText={accountName}
-                        error={accountName === "invalid account details"}
+                        helperText={accountError || accountName}
+                        error={!!accountError}
                       />
 
                       <SearchableSelect

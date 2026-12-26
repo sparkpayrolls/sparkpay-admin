@@ -3,27 +3,31 @@ import { ModalLayout } from "../../layouts/modal.layout/modal.layout";
 import { PanelDetails } from "../../layouts/modal.layout/panel-details";
 import { DebitCompanyWalletModalProps } from "./types";
 import { AppButton } from "../../components/button.component/button.component";
+import { FormError } from "../../components/form-error.component/form-error.component";
 import { AppTextField } from "../../components/text-field.component/text-field.component";
-import { Typography, Alert } from "@mui/material";
+import { Typography, Box } from "@mui/material";
 import { useState } from "react";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { $api } from "../../helpers/api/api";
+import { describeError, Failure } from "../../helpers/errors/notify-error";
 
 export const DebitCompanyWalletModal = NiceModal.create(
   (props: DebitCompanyWalletModalProps) => {
     const [amount, setAmount] = useState<string>("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [failure, setFailure] = useState<Failure | null>(null);
     const debitAmount = parseFloat(amount) || 0;
 
     const handleSubmit = async (modal: any) => {
       if (!amount || debitAmount <= 0) {
-        setError("Please enter a valid amount greater than 0");
+        setError("Enter an amount greater than 0.");
         return;
       }
 
       setIsSubmitting(true);
       setError(null);
+      setFailure(null);
 
       try {
         await $api.companyWallet.debitCompanyWallet({
@@ -46,11 +50,7 @@ export const DebitCompanyWalletModal = NiceModal.create(
         setTimeout(modal.hide.bind(modal), 5);
         setTimeout(modal.remove.bind(modal), 200);
       } catch (submitError) {
-        setError(
-          submitError instanceof Error
-            ? submitError.message
-            : "Failed to debit wallet. Please try again."
-        );
+        setFailure(describeError(submitError, "Wallet not debited"));
       } finally {
         setIsSubmitting(false);
       }
@@ -61,6 +61,7 @@ export const DebitCompanyWalletModal = NiceModal.create(
       if (/^\d*\.?\d*$/.test(value) || value === "") {
         setAmount(value);
         setError(null);
+        setFailure(null);
       }
     };
 
@@ -87,17 +88,16 @@ export const DebitCompanyWalletModal = NiceModal.create(
               placeholder="Enter amount to debit"
               error={!!error}
               helperText={
+                error ||
                 "Enter the amount you want to remove from the company wallet"
               }
               sx={{ mb: 3 }}
               disabled={isSubmitting}
             />
 
-            {error && (
-              <Alert severity="error" sx={{ mb: 3 }}>
-                {error}
-              </Alert>
-            )}
+            <Box sx={{ mb: failure ? 3 : 0 }}>
+              <FormError error={failure} onClick={() => setFailure(null)} />
+            </Box>
 
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
               New balance after debit: ₦

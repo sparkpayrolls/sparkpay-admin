@@ -13,6 +13,7 @@ import {
   StatutoryPaymentsState,
 } from "../../state/reducers/statutory-payments/statutory-payments.reducer";
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import NiceModal from "@ebay/nice-modal-react";
 import { ManageStatutoryPaymentReceiptsModal } from "../../modals/manage-statutory-payment-receipts.modal/manage-statutory-payment-receipts.modal";
@@ -69,12 +70,7 @@ export const useStatutoryPaymentsPageContext = () => {
               });
               refresh();
             })
-            .catch((error) => {
-              snackbar({
-                open: true,
-                message: error.message,
-              });
-            });
+            .catch((error) => notifyError(error, "Transfer not retried"));
         },
       });
     }
@@ -93,12 +89,7 @@ export const useStatutoryPaymentsPageContext = () => {
                 });
                 refresh();
               })
-              .catch((error) => {
-                snackbar({
-                  open: true,
-                  message: error.message,
-                });
-              });
+              .catch((error) => notifyError(error, "Pension not paid"));
           },
         });
       } else {
@@ -114,12 +105,7 @@ export const useStatutoryPaymentsPageContext = () => {
                 });
                 refresh();
               })
-              .catch((error) => {
-                snackbar({
-                  open: true,
-                  message: error.message,
-                });
-              });
+              .catch((error) => notifyError(error, "Transfer not started"));
           },
         });
       }
@@ -146,12 +132,7 @@ export const useStatutoryPaymentsPageContext = () => {
               });
               refresh();
             })
-            .catch((error) => {
-              snackbar({
-                open: true,
-                message: error.message,
-              });
-            });
+            .catch((error) => notifyError(error, "Status not checked"));
         },
       });
     }
@@ -168,12 +149,7 @@ export const useStatutoryPaymentsPageContext = () => {
                 message: "Payment schedules resent successfully",
               });
             })
-            .catch((error) => {
-              snackbar({
-                open: true,
-                message: error.message,
-              });
-            });
+            .catch((error) => notifyError(error, "Schedules not sent"));
         },
       });
     }

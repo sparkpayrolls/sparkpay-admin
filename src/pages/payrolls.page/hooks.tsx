@@ -8,6 +8,7 @@ import { getPayrolls } from "../../state/reducers/payrolls/payroll.reducer";
 import { Company, Country, Payroll } from "../../types";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 import { StatusPill } from "../../components/status-pill.component/status-pill.component";
 
 export const usePayrollsPageContext = () => {
@@ -56,6 +57,7 @@ export const usePayrollsPageContext = () => {
     setLoading(true);
     $api.payroll
       .runPayroll(Array.isArray(payroll) ? payroll : [payroll])
+      .catch((error) => notifyError(error, "Payroll not run"))
       .finally(() => {
         setLoading(false);
       });
@@ -66,6 +68,7 @@ export const usePayrollsPageContext = () => {
     $api.payroll
       .deletePayroll(Array.isArray(payroll) ? payroll : [payroll])
       .then(() => refresh())
+      .catch((error) => notifyError(error, "Payroll not deleted"))
       .finally(() => {
         setLoading(false);
       });
@@ -76,6 +79,7 @@ export const usePayrollsPageContext = () => {
     $api.payroll
       .resumePayroll(Array.isArray(payroll) ? payroll : [payroll])
       .then(() => refresh())
+      .catch((error) => notifyError(error, "Payroll not resumed"))
       .finally(() => {
         setLoading(false);
       });

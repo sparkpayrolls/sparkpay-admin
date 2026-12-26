@@ -1,4 +1,4 @@
-import { SnackbarProps } from "@mui/material";
+import { SnackbarCloseReason, SnackbarProps } from "@mui/material";
 import {
   createSlice,
   PayloadAction,
@@ -29,8 +29,17 @@ export const { commitSnackbar } = SnackbarSlice.actions;
 let dispatch: AppDispatch | null = null;
 export const snackbar = (props: SnackbarProps) => {
   if (dispatch) {
-    props.onClose = () => snackbar({ open: false });
-    dispatch(commitSnackbar(props));
+    dispatch(
+      commitSnackbar({
+        // set every time, or the last message's time and button would stay
+        ...(props.open ? { autoHideDuration: 3000, action: undefined } : {}),
+        ...props,
+        // a click somewhere else must not hide a message before it is read
+        onClose: (_: unknown, reason: SnackbarCloseReason) => {
+          if (reason !== "clickaway") snackbar({ open: false });
+        },
+      })
+    );
   }
 };
 

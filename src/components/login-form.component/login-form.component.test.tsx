@@ -4,6 +4,7 @@ import Cookies from "js-cookie";
 import { Provider } from "react-redux";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { $api } from "../../helpers/api/api";
+import { HttpError } from "../../helpers/api/modules/base/http.error";
 import { AUTH_TOKEN } from "../../helpers/constants";
 import userReducer from "../../state/reducers/user/user.reducer";
 import { LoginForm } from "./login-form.component";
@@ -60,12 +61,17 @@ describe("LoginForm", () => {
   });
 
   it("shows the reason and stays signed out when login is refused", async () => {
-    login.mockRejectedValue(new Error("Invalid login details"));
+    login.mockRejectedValue(
+      new HttpError("The email or password is not correct.", 401, {})
+    );
     renderLogin("/login");
 
     signIn();
 
-    expect(await screen.findByText("Invalid login details")).toBeInTheDocument();
+    expect(await screen.findByText("Not logged in")).toBeInTheDocument();
+    expect(
+      screen.getByText("The email or password is not correct.")
+    ).toBeInTheDocument();
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Login" })).toBeEnabled()
     );

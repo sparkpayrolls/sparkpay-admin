@@ -12,7 +12,7 @@ function _IndexPage() {
     return () => {
       snackbar({
         open: true,
-        message: "Error loading data",
+        message: "Overview did not load. Check your connection and try again.",
         autoHideDuration: null,
         action: (
           <Button
@@ -23,7 +23,7 @@ function _IndexPage() {
               snackbar({ open: false, autoHideDuration: 3000 });
             }}
           >
-            Refresh
+            Try again
           </Button>
         ),
       });
