@@ -29,9 +29,9 @@ function _CompanyFeaturesPage() {
           Feature switches: {companyName}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          Every feature is off until you switch it on. A feature that is off
-          is hidden from this company's employees and its pages return not
-          found. Changes apply within a minute.
+          Every feature is off until you switch it on. A feature that is off is
+          hidden from this company's employees and its pages return not found.
+          Changes apply within a minute.
         </Typography>
 
         {error ? (
@@ -42,7 +42,7 @@ function _CompanyFeaturesPage() {
             {error}
           </Alert>
         ) : (
-          <Paper>
+          <Paper sx={{ overflowX: "auto" }}>
             <Table size="small">
               <TableHead>
                 <TableRow>

@@ -576,6 +576,138 @@ body {
   outline-offset: 2px;
 }
 
+/*****************
+** Date picker **
+******************/
+.date-field__open {
+  color: var(--icon-idle) !important;
+}
+
+.Mui-focused .date-field__open {
+  color: var(--link) !important;
+}
+
+.date-field__paper {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg) !important;
+}
+
+/*****************
+** File upload **
+******************/
+.file-drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 1.5rem;
+  border: 2px dashed var(--field);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  text-align: center;
+  cursor: pointer;
+}
+
+.file-drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-drop svg {
+  width: 32px;
+  height: 32px;
+  color: var(--icon-idle);
+}
+
+.file-drop b {
+  font-weight: 600;
+  color: var(--link);
+}
+
+.file-drop:hover,
+.file-drop--over {
+  border-color: var(--link);
+  background: var(--brand-wash);
+}
+
+.file-drop:hover svg,
+.file-drop--over svg {
+  color: var(--link);
+}
+
+.file-drop:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.file-drop small,
+.file-row small {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text);
+}
+
+.file-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.file-row > svg {
+  justify-self: center;
+  color: var(--icon-idle);
+}
+
+.file-row > img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--neutral-background);
+}
+
+.file-row p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.file-row__actions > * {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: 500 0.875rem/1.25rem var(--font-app);
+  color: var(--link);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.file-row__actions > *:hover {
+  text-decoration: underline;
+}
+
 /* Layouts */
 
 /***************

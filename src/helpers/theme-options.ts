@@ -1,4 +1,5 @@
 import { ThemeOptions } from "@mui/material";
+import type {} from "@mui/x-date-pickers/themeAugmentation";
 import tokens from "./design-tokens.json";
 
 export type ThemeMode = "light" | "dark";
@@ -149,6 +150,7 @@ export const themeOptions = (mode: ThemeMode): ThemeOptions => {
           // no lighter tint in dark, and no shadow on cards
           root: { backgroundImage: "none" },
           elevation1: {
+            backgroundColor: "transparent",
             boxShadow: "none",
             border: "1px solid var(--line-strong)",
           },
@@ -205,6 +207,56 @@ export const themeOptions = (mode: ThemeMode): ThemeOptions => {
           input: {
             "&::placeholder": { color: "var(--muted)", opacity: 1 },
           },
+        },
+      },
+      MuiSwitch: {
+        styleOverrides: {
+          track: { backgroundColor: "var(--muted)", opacity: 1 },
+          switchBase: {
+            color: "#ffffff",
+            "&.Mui-checked": { color: "#ffffff" },
+            "&.Mui-checked + .MuiSwitch-track": {
+              backgroundColor: "var(--brand)",
+              opacity: 1,
+            },
+          },
+          thumb: { border: "1px solid var(--field)" },
+        },
+      },
+      MuiPickersDay: {
+        styleOverrides: {
+          root: {
+            borderRadius: radius.small,
+            backgroundColor: "transparent",
+            color: "var(--heading)",
+            fontSize: "0.875rem",
+            fontVariantNumeric: "tabular-nums",
+            "&:hover": { backgroundColor: "var(--hover)" },
+            "&.Mui-selected, &.Mui-selected:hover, &.Mui-selected:focus": {
+              backgroundColor: "var(--brand)",
+              color: "var(--on-brand)",
+              fontWeight: 600,
+            },
+            "&.Mui-disabled": {
+              color: "var(--muted)",
+              textDecoration: "line-through",
+            },
+          },
+          today: {
+            color: "var(--link)",
+            fontWeight: 600,
+            "&:not(.Mui-selected)": { borderColor: "var(--link)" },
+          },
+        },
+      },
+      MuiLinearProgress: {
+        styleOverrides: {
+          root: {
+            height: 8,
+            borderRadius: radius.small,
+            backgroundColor: "var(--neutral-background)",
+          },
+          bar: { borderRadius: radius.small, backgroundColor: "var(--brand)" },
         },
       },
       MuiMenuItem: {
