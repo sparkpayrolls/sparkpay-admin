@@ -41,6 +41,8 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "gate": "yarn lint && yarn typecheck && CI=true yarn test --watchAll=false && CI=true yarn build",
+    "prepare": "git config core.hooksPath .githooks || true",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
