@@ -1,14 +1,12 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
 import { Util } from "../../helpers/util/util";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { useIndexPageContext } from "./hooks";
-import { TrendingIcon } from "./components";
-import { Icon } from "../../components/icon.component/icon.component";
+import { AnalyticsCard } from "./components";
 
 function _IndexPage() {
   const getDataRetrievalErrorHandler = (getData: () => unknown) => {
@@ -38,308 +36,89 @@ function _IndexPage() {
 
   return (
     <DashboardLayout loading={loading}>
-      <Box py={4}>
-        <Container>
-          <Box display="flex" flexDirection="column" gap={4}>
-            {data.map((point) => {
-              const currency = point.country.currencySymbol;
-              const {
-                currentAmount: payrollCurrent = 0,
-                previousAmount: payrollPrevious = 0,
-              } = getTrendDatesAndAmounts(point.payrolls.amountTrend);
-              const {
-                currentAmount: revenueCurrent = 0,
-                previousAmount: revenuePrevious = 0,
-              } = getTrendDatesAndAmounts(point.revenue.amountTrend);
-              const {
-                currentAmount: companyCurrent = 0,
-                previousAmount: companyPrevious = 0,
-              } = getTrendDatesAndAmounts(point.companies.trend);
-              const {
-                currentAmount: employeeCurrent = 0,
-                previousAmount: employeePrevious = 0,
-              } = getTrendDatesAndAmounts(point.employees.trend);
-              const {
-                currentAmount: userCurrent = 0,
-                previousAmount: userPrevious = 0,
-              } = getTrendDatesAndAmounts(point.users.trend);
+      <Box className="analytics">
+        {data.map((point) => {
+          const { country, payrolls, companies, employees, users, revenue } =
+            point;
+          const money = (amount: number) =>
+            `${country.currencySymbol} ${Util.shortenNumber(amount, 2)}`;
+          const monthly = (trend: Record<string, number>) => {
+            const { currentAmount = 0, previousAmount = 0 } =
+              getTrendDatesAndAmounts(trend);
 
-              return (
-                <Box key={point.country.id}>
-                  <Typography variant="h3" mb={3}>
-                    {point.country.name}
-                  </Typography>
+            return { value: currentAmount, previous: previousAmount };
+          };
 
-                  <Box display="flex" flexDirection="column" gap={2}>
-                    <Box display="flex" gap={1} flexWrap="wrap">
-                      <Box
-                        className="analytics-card analytics-card--dark"
-                        flexGrow={0.25}
-                      >
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="cash" />
-                        </Box>
+          return (
+            <section key={country.id}>
+              <Typography variant="h3" component="h2" mb={1.75}>
+                {country.name}
+              </Typography>
 
-                        <Typography
-                          variant="h4"
-                          component="p"
-                          className="analytics-card__title"
-                        >
-                          {currency}{" "}
-                          {Util.shortenNumber(point.payrolls.amount, 2)}
-                        </Typography>
+              <Box className="analytics__cards">
+                <AnalyticsCard
+                  icon="cash"
+                  label="Total amount processed"
+                  value={payrolls.amount}
+                  format={money}
+                  highlight
+                />
+                <AnalyticsCard
+                  icon="building"
+                  label="Total number of companies"
+                  value={companies.count}
+                />
+                <AnalyticsCard
+                  icon="id-badge-2"
+                  label="Total number of employees"
+                  value={employees.count}
+                />
+                <AnalyticsCard
+                  icon="users"
+                  label="Total number of users"
+                  value={users.count}
+                />
+                <AnalyticsCard
+                  icon="pig-money"
+                  label="Total revenue"
+                  value={revenue.amount}
+                  format={money}
+                  highlight
+                />
+              </Box>
 
-                        <Typography className="analytics-card__sub-title">
-                          Total amount processed
-                        </Typography>
-                      </Box>
-
-                      <Box className="analytics-card" flexGrow={0.25}>
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="building" />
-                        </Box>
-
-                        <Typography
-                          variant="h4"
-                          component="p"
-                          className="analytics-card__title"
-                        >
-                          {point.companies.count}
-                        </Typography>
-
-                        <Typography className="analytics-card__sub-title">
-                          Total number of companies
-                        </Typography>
-                      </Box>
-
-                      <Box className="analytics-card" flexGrow={0.25}>
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="id-badge-2" />
-                        </Box>
-
-                        <Typography
-                          variant="h4"
-                          component="p"
-                          className="analytics-card__title"
-                        >
-                          {point.employees.count}
-                        </Typography>
-
-                        <Typography className="analytics-card__sub-title">
-                          Total number of employees
-                        </Typography>
-                      </Box>
-
-                      <Box className="analytics-card" flexGrow={0.25}>
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="users" />
-                        </Box>
-
-                        <Typography
-                          variant="h4"
-                          component="p"
-                          className="analytics-card__title"
-                        >
-                          {point.users.count}
-                        </Typography>
-
-                        <Typography className="analytics-card__sub-title">
-                          Total number of users
-                        </Typography>
-                      </Box>
-
-                      <Box
-                        className="analytics-card analytics-card--dark"
-                        flexGrow={0.25}
-                      >
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="pig-money" />
-                        </Box>
-
-                        <Typography
-                          variant="h4"
-                          component="p"
-                          className="analytics-card__title"
-                        >
-                          {currency}{" "}
-                          {Util.shortenNumber(point.revenue.amount, 2)}
-                        </Typography>
-
-                        <Typography className="analytics-card__sub-title">
-                          Total revenue
-                        </Typography>
-                      </Box>
-                    </Box>
-
-                    <Box display="flex" gap={1} flexWrap="wrap">
-                      <Box className="analytics-card" flexGrow={0.25}>
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="cash" />
-                        </Box>
-
-                        <Box display="flex" gap={1}>
-                          <Typography
-                            variant="h4"
-                            component="p"
-                            className="analytics-card__title"
-                          >
-                            {currency} {Util.shortenNumber(payrollCurrent, 2)}
-                          </Typography>
-
-                          <TrendingIcon
-                            previous={payrollPrevious}
-                            current={payrollCurrent}
-                          />
-                        </Box>
-
-                        <Typography
-                          component="span"
-                          className="analytics-card__sub-title"
-                        >
-                          Payroll
-                        </Typography>
-
-                        <Typography component="p" variant="caption">
-                          {currency} {Util.shortenNumber(payrollPrevious, 2)}{" "}
-                          last month
-                        </Typography>
-                      </Box>
-
-                      <Box className="analytics-card" flexGrow={0.25}>
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="building" />
-                        </Box>
-
-                        <Box display="flex" gap={1}>
-                          <Typography
-                            variant="h4"
-                            component="p"
-                            className="analytics-card__title"
-                          >
-                            {companyCurrent}
-                          </Typography>
-
-                          <TrendingIcon
-                            previous={companyPrevious}
-                            current={companyCurrent}
-                          />
-                        </Box>
-
-                        <Typography
-                          component="span"
-                          className="analytics-card__sub-title"
-                        >
-                          Companies
-                        </Typography>
-
-                        <Typography component="p" variant="caption">
-                          {companyPrevious} last month
-                        </Typography>
-                      </Box>
-
-                      <Box className="analytics-card" flexGrow={0.25}>
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="id-badge-2" />
-                        </Box>
-
-                        <Box display="flex" gap={1}>
-                          <Typography
-                            variant="h4"
-                            component="p"
-                            className="analytics-card__title"
-                          >
-                            {employeeCurrent}
-                          </Typography>
-
-                          <TrendingIcon
-                            previous={employeePrevious}
-                            current={employeeCurrent}
-                          />
-                        </Box>
-
-                        <Typography
-                          component="span"
-                          className="analytics-card__sub-title"
-                        >
-                          Employees
-                        </Typography>
-
-                        <Typography component="p" variant="caption">
-                          {employeePrevious} last month
-                        </Typography>
-                      </Box>
-
-                      <Box className="analytics-card" flexGrow={0.25}>
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="users" />
-                        </Box>
-
-                        <Box display="flex" gap={1}>
-                          <Typography
-                            variant="h4"
-                            component="p"
-                            className="analytics-card__title"
-                          >
-                            {userCurrent}
-                          </Typography>
-
-                          <TrendingIcon
-                            previous={userPrevious}
-                            current={userCurrent}
-                          />
-                        </Box>
-
-                        <Typography
-                          component="span"
-                          className="analytics-card__sub-title"
-                        >
-                          Users
-                        </Typography>
-
-                        <Typography component="p" variant="caption">
-                          {userPrevious} last month
-                        </Typography>
-                      </Box>
-
-                      <Box className="analytics-card" flexGrow={0.25}>
-                        <Box className="analytics-card__icon" mb={1}>
-                          <Icon name="pig-money" />
-                        </Box>
-
-                        <Box display="flex" gap={1}>
-                          <Typography
-                            variant="h4"
-                            component="p"
-                            className="analytics-card__title"
-                          >
-                            {currency} {Util.shortenNumber(revenueCurrent, 2)}
-                          </Typography>
-
-                          <TrendingIcon
-                            previous={revenuePrevious}
-                            current={revenueCurrent}
-                          />
-                        </Box>
-
-                        <Typography
-                          component="span"
-                          className="analytics-card__sub-title"
-                        >
-                          Revenue
-                        </Typography>
-
-                        <Typography component="p" variant="caption">
-                          {currency} {Util.shortenNumber(revenuePrevious, 2)}{" "}
-                          last month
-                        </Typography>
-                      </Box>
-                    </Box>
-                  </Box>
-                </Box>
-              );
-            })}
-          </Box>
-        </Container>
+              <Box className="analytics__cards">
+                <AnalyticsCard
+                  icon="cash"
+                  label="Payroll"
+                  format={money}
+                  {...monthly(payrolls.amountTrend)}
+                />
+                <AnalyticsCard
+                  icon="building"
+                  label="Companies"
+                  {...monthly(companies.trend)}
+                />
+                <AnalyticsCard
+                  icon="id-badge-2"
+                  label="Employees"
+                  {...monthly(employees.trend)}
+                />
+                <AnalyticsCard
+                  icon="users"
+                  label="Users"
+                  {...monthly(users.trend)}
+                />
+                <AnalyticsCard
+                  icon="pig-money"
+                  label="Revenue"
+                  format={money}
+                  {...monthly(revenue.amountTrend)}
+                />
+              </Box>
+            </section>
+          );
+        })}
       </Box>
     </DashboardLayout>
   );

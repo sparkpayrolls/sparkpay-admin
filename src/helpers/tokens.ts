@@ -39,7 +39,11 @@ export const fontFamily =
 const kebab = (name: string) =>
   name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
-/** The colors as CSS variables: `brandDark` becomes `--brand-dark`. */
-export const cssVariables = Object.fromEntries(
-  Object.entries(colors).map(([name, value]) => [`--${kebab(name)}`, value])
-);
+/** The colors as CSS variables: `--brand-dark`, `--success-text` and so on. */
+export const cssVariables = Object.fromEntries([
+  ...Object.entries(colors).map(([name, value]) => [`--${kebab(name)}`, value]),
+  ...Object.entries(statusColors).flatMap(([name, { text, background }]) => [
+    [`--${name}-text`, text],
+    [`--${name}-background`, background],
+  ]),
+]);

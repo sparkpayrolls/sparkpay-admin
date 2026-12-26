@@ -1,44 +1,79 @@
 import Box from "@mui/material/Box";
-import { IF } from "../../components/if.component/if.component";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import { Icon } from "../../components/icon.component/icon.component";
+import { IconName } from "../../components/icon.component/icon-paths";
+import { Util } from "../../helpers/util/util";
+
+const trends: Record<string, { icon: IconName; label: string }> = {
+  up: { icon: "trending-up", label: "Up on last month" },
+  down: { icon: "trending-down", label: "Down on last month" },
+  flat: { icon: "arrow-right", label: "Same as last month" },
+};
 
 export const TrendingIcon = (props: { current: number; previous: number }) => {
   const { current, previous } = props;
+  const trend =
+    current > previous ? "up" : current < previous ? "down" : "flat";
+  const { icon, label } = trends[trend];
 
   return (
-    <>
-      <IF condition={current < previous}>
-        <Box
-          className="analytics-card__icon"
-          sx={{ background: "transparent" }}
-          color="error.main"
-          p={0.5}
-        >
-          <Icon name="trending-down" />
-        </Box>
-      </IF>
+    <Box
+      className={`analytics-card__trend analytics-card__trend--${trend}`}
+      role="img"
+      aria-label={label}
+    >
+      <Icon name={icon} strokeWidth={2.2} />
+    </Box>
+  );
+};
 
-      <IF condition={current > previous}>
-        <Box
-          className="analytics-card__icon"
-          sx={{ background: "transparent" }}
-          color="success.main"
-          p={0.5}
-        >
-          <Icon name="trending-up" />
-        </Box>
-      </IF>
+export type AnalyticsCardProps = {
+  icon: IconName;
+  label: string;
+  value: number;
+  /** Last month's figure. Adds the arrow and the "last month" line. */
+  previous?: number;
+  format?(value: number): string | number;
+  /** White on blue, for the main figures. */
+  highlight?: boolean;
+};
 
-      <IF condition={current === previous}>
-        <Box
-          className="analytics-card__icon"
-          sx={{ background: "transparent" }}
-          color="success.main"
-          p={0.5}
-        >
-          <Icon name="arrow-right" />
-        </Box>
-      </IF>
-    </>
+export const AnalyticsCard = (props: AnalyticsCardProps) => {
+  const {
+    icon,
+    label,
+    value,
+    previous,
+    format = (figure) => figure,
+    highlight = false,
+  } = props;
+
+  return (
+    <Paper
+      className={Util.classNames("analytics-card", {
+        "analytics-card--highlight": highlight,
+      })}
+    >
+      <Box className="analytics-card__icon">
+        <Icon name={icon} />
+      </Box>
+
+      <Box className="analytics-card__figure">
+        <Typography variant="h4" component="p" fontSize="inherit">
+          {format(value)}
+        </Typography>
+        {previous !== undefined && (
+          <TrendingIcon current={value} previous={previous} />
+        )}
+      </Box>
+
+      <Typography>{label}</Typography>
+      {previous !== undefined && (
+        <Typography variant="caption" component="p" color="text.secondary">
+          {format(previous)} last month
+        </Typography>
+      )}
+    </Paper>
   );
 };
