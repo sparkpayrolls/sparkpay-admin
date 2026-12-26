@@ -38,7 +38,7 @@ export const shadows = {
 export const radius = { control: 8, card: 12 };
 
 export const fontFamily =
-  '"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif';
+  'Karla, "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif';
 
 const kebab = (name: string) =>
   name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
