@@ -7,10 +7,8 @@ import {
   ListItemText,
   MenuItem,
   Select,
-  TextField,
 } from "@mui/material";
-import { LocalizationProvider, DesktopDatePicker } from "@mui/x-date-pickers";
-import { AdapterMoment } from "@mui/x-date-pickers/AdapterMoment";
+import { DateField } from "../../components/date-field.component/date-field.component";
 import { IF } from "../../components/if.component/if.component";
 import { userTransfersTableFilterContentContext } from "./hooks";
 import { TransferTableFilterContentProps } from "./types";
@@ -70,42 +68,28 @@ export const TransfersTableFilterContent = (
       </FormControl>
 
       <Box>
-        <LocalizationProvider dateAdapter={AdapterMoment}>
-          <IF condition={values.datePeriod === "specific-day"}>
-            <DesktopDatePicker
-              label="Pick Date"
-              inputFormat="MM/DD/yyyy"
-              value={values.date}
-              onChange={getCustomChangeHandler("date", transformDateValue)}
-              renderInput={(params) => (
-                <TextField sx={{ width: "100%" }} size="small" {...params} />
-              )}
+        <IF condition={values.datePeriod === "specific-day"}>
+          <DateField
+            label="Pick Date"
+            value={values.date}
+            onChange={getCustomChangeHandler("date", transformDateValue)}
+          />
+        </IF>
+
+        <IF condition={values.datePeriod === "custom-period"}>
+          <Box display="flex" flexDirection="column" gap={2}>
+            <DateField
+              label="Start Date"
+              value={values.startDate}
+              onChange={getCustomChangeHandler("startDate", transformDateValue)}
             />
-          </IF>
-
-          <IF condition={values.datePeriod === "custom-period"}>
-            <Box display="flex" gap={1}>
-              <DesktopDatePicker
-                label="Start Date"
-                inputFormat="MM/DD/yyyy"
-                value={values.startDate}
-                onChange={getCustomChangeHandler(
-                  "startDate",
-                  transformDateValue
-                )}
-                renderInput={(params) => <TextField size="small" {...params} />}
-              />
-
-              <DesktopDatePicker
-                label="End Date"
-                inputFormat="MM/DD/yyyy"
-                value={values.endDate}
-                onChange={getCustomChangeHandler("endDate", transformDateValue)}
-                renderInput={(params) => <TextField size="small" {...params} />}
-              />
-            </Box>
-          </IF>
-        </LocalizationProvider>
+            <DateField
+              label="End Date"
+              value={values.endDate}
+              onChange={getCustomChangeHandler("endDate", transformDateValue)}
+            />
+          </Box>
+        </IF>
       </Box>
 
       <Box display="flex" justifyContent="space-between" sx={{ mt: 4 }}>

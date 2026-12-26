@@ -71,7 +71,11 @@ export const ConfirmDemoBookingModal =
                     helperText={touched.meetingLink && errors.meetingLink}
                   />
 
-                  <AppButton type="submit" disabled={isSubmitting}>
+                  <AppButton
+                    type="submit"
+                    variant="contained"
+                    disabled={isSubmitting}
+                  >
                     {isSubmitting ? "Confirming…" : "Confirm & send invite"}
                   </AppButton>
                 </FlexBox.Column>
