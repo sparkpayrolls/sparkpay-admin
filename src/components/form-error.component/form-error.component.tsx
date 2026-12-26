@@ -1,6 +1,6 @@
+import CloseIcon from "@mui/icons-material/Close";
 import { Alert, AlertTitle, Collapse, IconButton } from "@mui/material";
 import { FormErrorProps } from "./types";
-import { Icon } from "../icon.component/icon.component";
 
 export const FormError = (props: FormErrorProps) => {
   const { error, onClick } = props;
@@ -15,7 +15,7 @@ export const FormError = (props: FormErrorProps) => {
             size="small"
             onClick={onClick}
           >
-            <Icon name="x" fontSize="inherit" />
+            <CloseIcon fontSize="inherit" />
           </IconButton>
         }
         severity="error"

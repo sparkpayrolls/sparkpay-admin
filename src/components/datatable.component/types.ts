@@ -7,22 +7,11 @@ export type DataTableTableCell =
       label: string | ReactNode;
     };
 
-export type DataTableHeadCell = {
-  label: string;
-  /** For amounts and counts. */
-  align?: "right";
-  /** The name people look for in the row. */
-  strong?: boolean;
-  /** For sentences, such as a failure reason. */
-  wrap?: boolean;
-};
-
 export type DataTableProps = {
   title?: string;
   refresh?(): unknown;
   filterContent?: React.ReactNode;
-  headRow: DataTableHeadCell[];
-  loading?: boolean;
+  headRow: DataTableTableCell[];
   data?: { cells: DataTableTableCell[]; moreOptions?: TableMoreCellOption[] }[];
   rowsPerPageOptions?: (
     | number

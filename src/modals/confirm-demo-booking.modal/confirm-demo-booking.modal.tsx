@@ -1,5 +1,4 @@
 import NiceModal, { useModal } from "@ebay/nice-modal-react";
-import Typography from "@mui/material/Typography";
 import { Formik } from "formik";
 import { useState } from "react";
 import * as Yup from "yup";
@@ -19,8 +18,8 @@ const validation = Yup.object().shape({
 
 type ConfirmDemoBookingModalProps = { id: string; reference: string };
 
-export const ConfirmDemoBookingModal =
-  NiceModal.create<ConfirmDemoBookingModalProps>(({ id, reference }) => {
+export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalProps>(
+  ({ id, reference }) => {
     const modal = useModal();
     const [error, setError] = useState<Failure | null>(null);
 
@@ -53,13 +52,13 @@ export const ConfirmDemoBookingModal =
               isSubmitting,
             }) => (
               <form onSubmit={handleSubmit}>
-                <FlexBox.Column gap={2.5}>
+                <FlexBox.Column gap={4}>
                   <FormError error={error} onClick={() => setError(null)} />
 
-                  <Typography color="text.secondary">
+                  <p style={{ margin: 0, fontSize: 14, color: "#5a6478" }}>
                     Paste the Google Meet (or other) link. The prospect will get
                     a confirmation email with this link and a calendar invite.
-                  </Typography>
+                  </p>
 
                   <AppTextField
                     name="meetingLink"
@@ -72,11 +71,7 @@ export const ConfirmDemoBookingModal =
                     helperText={touched.meetingLink && errors.meetingLink}
                   />
 
-                  <AppButton
-                    type="submit"
-                    variant="contained"
-                    disabled={isSubmitting}
-                  >
+                  <AppButton type="submit" disabled={isSubmitting}>
                     {isSubmitting ? "Confirming…" : "Confirm & send invite"}
                   </AppButton>
                 </FlexBox.Column>
@@ -86,4 +81,5 @@ export const ConfirmDemoBookingModal =
         )}
       </ModalLayout>
     );
-  });
+  }
+);

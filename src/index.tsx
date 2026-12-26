@@ -1,9 +1,5 @@
-import {
-  createTheme,
-  GlobalStyles,
-  StyledEngineProvider,
-  ThemeProvider,
-} from "@mui/material";
+import { ThemeProvider } from "@emotion/react";
+import { createTheme } from "@mui/material";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
@@ -11,7 +7,6 @@ import { persistStore } from "redux-persist";
 import { PersistGate } from "redux-persist/integration/react";
 import App from "./App";
 import { themeOptions } from "./helpers/theme-options";
-import { cssVariables } from "./helpers/tokens";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
 import { store } from "./state/store";
@@ -25,13 +20,9 @@ root.render(
   <React.StrictMode>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistStore(store)}>
-        {/* puts MUI's styles first, so App.css can adjust them */}
-        <StyledEngineProvider injectFirst>
-          <ThemeProvider theme={theme}>
-            <GlobalStyles styles={{ ":root": cssVariables }} />
-            <App />
-          </ThemeProvider>
-        </StyledEngineProvider>
+        <ThemeProvider theme={theme}>
+          <App />
+        </ThemeProvider>
       </PersistGate>
     </Provider>
   </React.StrictMode>

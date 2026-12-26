@@ -1,9 +1,9 @@
+import AddIcon from "@mui/icons-material/Add";
 import { DataTable } from "../../components/datatable.component/datatable.component";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
 import { useSignupInvitePageContext } from "./hooks";
 import { AppTable } from "../../components/table.component/table.component";
-import { Icon } from "../../components/icon.component/icon.component";
 
 function _SignupInvitePage() {
   const {
@@ -25,7 +25,6 @@ function _SignupInvitePage() {
   return (
     <DashboardLayout loading={loading}>
       <DataTable
-        loading={loading}
         count={count}
         rowsPerPage={params.limit || 10}
         page={params.page || 0}
@@ -42,7 +41,7 @@ function _SignupInvitePage() {
         toolBarContent={
           <AppTable.Button
             onClick={createInviteToken}
-            endIcon={<Icon name="plus" className="table__icon" />}
+            endIcon={<AddIcon className="table__icon" />}
           >
             Create Invite Token
           </AppTable.Button>

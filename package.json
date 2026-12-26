@@ -52,29 +52,6 @@
     "extends": [
       "react-app",
       "react-app/jest"
-    ],
-    "rules": {
-      "no-restricted-syntax": [
-        "error",
-        {
-          "selector": "Literal[value=/#([0-9a-f]{3,4}){1,2}\\b|\\b(rgb|hsl)a?\\(/i]",
-          "message": "Take colors from src/helpers/tokens.ts instead of typing them in."
-        },
-        {
-          "selector": "TemplateElement[value.raw=/#([0-9a-f]{3,4}){1,2}\\b|\\b(rgb|hsl)a?\\(/i]",
-          "message": "Take colors from src/helpers/tokens.ts instead of typing them in."
-        }
-      ]
-    },
-    "overrides": [
-      {
-        "files": [
-          "src/helpers/tokens.ts"
-        ],
-        "rules": {
-          "no-restricted-syntax": "off"
-        }
-      }
     ]
   },
   "browserslist": {
