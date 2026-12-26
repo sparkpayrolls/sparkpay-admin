@@ -1,0 +1,272 @@
+/* The tabs show in both looks, while the two are compared on staging */
+.look-tabs {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 8;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--wallet);
+  transform: translateX(-50%);
+}
+
+.look-tabs button {
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--on-brand);
+  font: 500 0.875rem/1.25rem var(--font-app);
+  cursor: pointer;
+}
+
+.look-tabs button[aria-pressed="true"] {
+  background: var(--brand);
+  font-weight: 700;
+}
+
+.look-tabs button:focus-visible {
+  outline: 2px solid var(--on-brand);
+  outline-offset: 2px;
+}
+
+/* phones: between the menu button and the profile */
+@media screen and (max-width: 1023px) {
+  .look-tabs {
+    left: 52px;
+    transform: none;
+  }
+
+  .look-tabs button {
+    padding: 6px 10px;
+  }
+}
+
+/* the login page has its logo at the top, so the tabs go to the bottom */
+body:has(.auth-layout) .look-tabs {
+  top: auto;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* V-16: figures first, like a well-kept payroll ledger. Blue marks the main
+   action; everything else is ink on the page. */
+[data-look="modern"] .MuiTypography-h3 {
+  font-weight: 700;
+}
+
+/* Menu */
+[data-look="modern"] .sidebar__nav-section {
+  gap: 4px;
+}
+
+[data-look="modern"] .sidebar__nav-section a {
+  gap: 0.875rem;
+  padding-inline: 0.75rem;
+  color: var(--text);
+}
+
+[data-look="modern"] .sidebar__nav-section a span {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-look="modern"] .sidebar__nav-section a svg {
+  color: var(--heading);
+}
+
+[data-look="modern"] .sidebar__nav-section a:hover {
+  background: transparent;
+  color: var(--heading);
+}
+
+[data-look="modern"] .sidebar__nav-section a.current {
+  background: var(--surface);
+  color: var(--heading);
+}
+
+[data-look="modern"] .sidebar__nav-section a.current span {
+  font-weight: 700;
+}
+
+[data-look="modern"] .sidebar__nav-section a.current svg {
+  color: var(--link);
+}
+
+[data-look="modern"] .sidebar__logout-button {
+  color: var(--heading);
+}
+
+/* Overview: a line of figures, the money first and largest */
+[data-look="modern"] .analytics-cards {
+  grid-template-columns: 2fr repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: end;
+}
+
+[data-look="modern"] .analytics-cards + .analytics-cards {
+  align-items: start;
+}
+
+[data-look="modern"] .analytics-card {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  background: transparent;
+}
+
+[data-look="modern"] .analytics-card__icon {
+  display: none;
+}
+
+[data-look="modern"] .analytics-card__sub-title {
+  order: -1;
+  font-size: 0.9375rem;
+}
+
+[data-look="modern"]
+  .analytics-cards:first-child
+  .analytics-card:first-child
+  .analytics-card__title {
+  font-size: 2.75rem;
+  line-height: 3rem;
+  letter-spacing: -0.02em;
+}
+
+[data-look="modern"] .analytics-country {
+  border-bottom: 2px solid var(--line-strong);
+}
+
+[data-look="modern"] .analytics-country[aria-expanded="true"] {
+  border-color: var(--heading);
+}
+
+@media screen and (max-width: 1199px) {
+  [data-look="modern"] .analytics-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  [data-look="modern"] .analytics-card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tables: the one strong line is under the headings */
+[data-look="modern"] .MuiTableCell-head {
+  padding-block: 0.625rem;
+  background: var(--surface);
+  border-bottom: 2px solid var(--heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+[data-look="modern"] .MuiTableCell-body {
+  border-bottom: 0;
+}
+
+[data-look="modern"] .MuiTableRow-root.MuiTableRow-hover:hover {
+  background: var(--canvas);
+}
+
+[data-look="modern"] td a,
+[data-look="modern"] th a {
+  color: var(--heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 4px;
+}
+
+/* Names read as names, not badges. A real photo stays. */
+[data-look="modern"] .MuiTableCell-body .MuiChip-root {
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--heading);
+}
+
+[data-look="modern"] .MuiTableCell-body .MuiChip-colorPrimary {
+  font-weight: 700;
+}
+
+[data-look="modern"] .MuiTableCell-body .MuiChip-label {
+  padding-inline: 0;
+}
+
+[data-look="modern"] .MuiTableCell-body .MuiAvatar-colorDefault {
+  display: none;
+}
+
+/* The picked filter is a state, not the main action */
+[data-look="modern"] .table__toolbar-tools .MuiButton-textPrimary {
+  color: var(--text);
+}
+
+[data-look="modern"] .table__toolbar-tools .MuiButton-containedPrimary {
+  background: var(--canvas);
+  color: var(--heading);
+  font-weight: 700;
+}
+
+/* A dot and a word. Only what needs a person gets a color on the word. */
+[data-look="modern"] .status-word {
+  --ring: transparent;
+}
+
+[data-look="modern"] .status-word--success {
+  --word: var(--heading);
+  --dot: var(--success-text);
+}
+
+/* Buttons and fields */
+[data-look="modern"] .MuiButton-outlinedPrimary {
+  border-color: var(--field);
+  color: var(--heading);
+}
+
+[data-look="modern"] .MuiButton-outlinedPrimary:hover {
+  border-color: var(--heading);
+  background: transparent;
+}
+
+[data-look="modern"] .MuiOutlinedInput-root {
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+[data-look="modern"]
+  .MuiOutlinedInput-root:not(.Mui-focused):not(.Mui-error)
+  .MuiOutlinedInput-notchedOutline {
+  border-color: var(--field);
+}
+
+[data-look="modern"] .modal-layout__title-section {
+  background: var(--surface);
+}
+
+[data-look="modern"] .MuiDrawer-paper .MuiOutlinedInput-root,
+[data-look="modern"] .MuiPopover-paper .MuiOutlinedInput-root {
+  background: transparent;
+}
+
+/* Login */
+[data-look="modern"][data-theme="light"] .auth-layout {
+  background: var(--brand-dark);
+}
+
+[data-look="modern"] .login-form__title {
+  margin-bottom: 1rem;
+  text-align: left;
+  text-transform: none;
+}
+
+[data-look="modern"] .fullscreen-loader__logo {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-look="modern"] * {
+    transition: none;
+  }
+}
