@@ -1,3 +1,4 @@
+import { DataTableHeadCell } from "../../components/datatable.component/types";
 import moment from "moment";
 import { ApiResponseWithMeta } from "../../helpers/api/types";
 import { useFormContext } from "../../helpers/hooks/use-form-context.hook/use-form-context.hook";
@@ -7,6 +8,7 @@ import { getPayrolls } from "../../state/reducers/payrolls/payroll.reducer";
 import { Company, Country, Payroll } from "../../types";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { $api } from "../../helpers/api/api";
+import { StatusPill } from "../../components/status-pill.component/status-pill.component";
 
 export const usePayrollsPageContext = () => {
   const initialParams = {
@@ -132,7 +134,7 @@ export const usePayrollsPageContext = () => {
             Util.currencyFormatMoneyNumber(currencySymbol, item.fee),
             Util.currencyFormatMoneyNumber(currencySymbol, wallet?.balance),
             Util.formatMoneyNumber(item.size, 0),
-            item.status,
+            <StatusPill status={item.status} />,
             moment(item.createdAt).format("MMMM DD, YYYY"),
             moment(item.payDate).format("MMMM DD, YYYY"),
           ],
@@ -142,15 +144,15 @@ export const usePayrollsPageContext = () => {
     filterFormContext,
     headRow: [
       { label: "ID" },
-      { label: "Company" },
-      { label: "Amount" },
-      { label: "Fee" },
-      { label: "Wallet Balance" },
-      { label: "Size" },
+      { label: "Company", strong: true },
+      { label: "Amount", align: "right" },
+      { label: "Fee", align: "right" },
+      { label: "Wallet Balance", align: "right" },
+      { label: "Size", align: "right" },
       { label: "Status" },
       { label: "Date Created" },
       { label: "Pay Date" },
-    ],
+    ] as DataTableHeadCell[],
     loading,
     params,
     shouldRefresh,

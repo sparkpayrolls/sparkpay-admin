@@ -1,7 +1,7 @@
-import Avatar from "@mui/material/Avatar";
 import Chip from "@mui/material/Chip";
 import Tooltip from "@mui/material/Tooltip";
 import moment from "moment";
+import { Person } from "../../components/person.component/person.component";
 import { DataTable } from "../../components/datatable.component/datatable.component";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
@@ -31,18 +31,7 @@ function _UsersPage() {
       cells: [
         { label: item.id },
         {
-          label: (
-            <Chip
-              avatar={
-                item.avatar ? (
-                  <Avatar src={item.avatar} alt={name} />
-                ) : (
-                  <Avatar>{name.charAt(0).toUpperCase()}</Avatar>
-                )
-              }
-              label={name}
-            />
-          ),
+          label: <Person name={name} avatar={item.avatar} />,
         },
         { label: item.email },
         { label: item.country.name },
@@ -74,6 +63,7 @@ function _UsersPage() {
   return (
     <DashboardLayout loading={loading}>
       <DataTable
+        loading={loading}
         count={count}
         data={_data}
         headRow={headerRow}

@@ -1,16 +1,11 @@
-import { Box, Button, Chip } from "@mui/material";
+import { Box, Button, Link } from "@mui/material";
 import { DataTable } from "../../components/datatable.component/datatable.component";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { DemoBooking } from "../../helpers/api/modules/demo-booking/types";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
 import { useDemoBookingsPageContext } from "./hooks";
-
-const STATUS_COLOR = {
-  PENDING: "warning",
-  CONFIRMED: "success",
-  CANCELLED: "default",
-} as const;
+import { StatusPill } from "../../components/status-pill.component/status-pill.component";
 
 const FILTERS: { label: string; value: "" | DemoBooking["status"] }[] = [
   { label: "All", value: "" },
@@ -54,38 +49,32 @@ function _DemoBookingsPage() {
       {
         label: (
           <Box>
-            <div style={{ fontWeight: 600 }}>{b.name}</div>
-            <div style={{ fontSize: 12, color: "#5a6478" }}>{b.email}</div>
+            <div style={{ fontWeight: 500, color: "var(--heading)" }}>
+              {b.name}
+            </div>
+            <div style={{ fontSize: 13 }}>{b.email}</div>
           </Box>
         ),
       },
       {
         label: (
           <Box>
-            <div>{b.companyName}</div>
+            <div style={{ color: "var(--heading)" }}>{b.companyName}</div>
             {b.employeeSize && (
-              <div style={{ fontSize: 12, color: "#5a6478" }}>
-                {b.employeeSize}
-              </div>
+              <div style={{ fontSize: 13 }}>{b.employeeSize}</div>
             )}
           </Box>
         ),
       },
       { label: formatWhen(b.startTime, b.timezone) },
       {
-        label: (
-          <Chip
-            size="small"
-            label={b.status}
-            color={STATUS_COLOR[b.status]}
-          />
-        ),
+        label: <StatusPill status={b.status} />,
       },
       {
         label: b.meetingLink ? (
-          <a href={b.meetingLink} target="_blank" rel="noreferrer">
+          <Link href={b.meetingLink} target="_blank" rel="noreferrer">
             Link
-          </a>
+          </Link>
         ) : (
           "—"
         ),
@@ -95,12 +84,12 @@ function _DemoBookingsPage() {
   }));
 
   const filterBar = (
-    <Box sx={{ display: "flex", gap: 1, mr: 2 }}>
+    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
       {FILTERS.map((f) => (
         <Button
           key={f.label}
-          size="small"
           variant={ctx.status === f.value ? "contained" : "text"}
+          aria-pressed={ctx.status === f.value}
           onClick={() => ctx.onFilterStatus(f.value)}
         >
           {f.label}
@@ -112,6 +101,7 @@ function _DemoBookingsPage() {
   return (
     <DashboardLayout loading={ctx.loading}>
       <DataTable
+        loading={ctx.loading}
         title={ctx.title}
         count={ctx.count}
         data={rows}

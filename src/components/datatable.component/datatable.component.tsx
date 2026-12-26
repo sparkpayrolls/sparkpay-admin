@@ -12,7 +12,7 @@ import {
 import { IF } from "../if.component/if.component";
 import { SearchField } from "../search-field.component";
 import { AppTable } from "../table.component/table.component";
-import { TableMoreCellOption } from "../table.component/types";
+import { Util } from "../../helpers/util/util";
 import { useDataTableContext } from "./hooks";
 import { DataTableProps } from "./types";
 import { Icon } from "../icon.component/icon.component";
@@ -23,6 +23,7 @@ export const DataTable = (props: DataTableProps) => {
     data = [],
     filterContent,
     headRow,
+    loading,
     rowsPerPage,
     rowsPerPageOptions = [10, 100, 1000, { value: -1, label: "All" }],
     shouldRefresh,
@@ -99,59 +100,59 @@ export const DataTable = (props: DataTableProps) => {
             </AppTable.Tools>
           </AppTable.Toolbar>
 
-          <AppTable.Container>
+          <AppTable.Container label={title}>
             <AppTable.Table>
               <TableHead>
                 <TableRow>
-                  {headRow.map((cell, i) => {
-                    const align = i >= headRow.length - 1 ? "right" : "left";
-                    const label = cell?.hasOwnProperty("label")
-                      ? (cell as any)["label"]
-                      : cell;
-
-                    return (
-                      <TableCell align={align} key={`${label}_${i}`}>
-                        {label}
-                      </TableCell>
-                    );
-                  })}
+                  {headRow.map(({ label, align }) => (
+                    <TableCell key={label} align={align}>
+                      {label}
+                    </TableCell>
+                  ))}
                   <TableCell padding="none"></TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {data.map((items, i) => {
-                  const { cells, moreOptions } = items;
+                {data.map(({ cells, moreOptions }, i) => (
+                  <TableRow key={`items_${i}`} hover>
+                    {cells.map((cell, j) => {
+                      const { align, strong, wrap } = headRow[j] || {};
+                      const label = cell?.hasOwnProperty("label")
+                        ? (cell as any)["label"]
+                        : cell;
 
-                  return (
-                    <TableRow key={`items_${i}`} hover>
-                      {cells.map((cell, i) => {
-                        const align = i >= cells.length - 1 ? "right" : "left";
-                        const label = cell?.hasOwnProperty("label")
-                          ? (cell as any)["label"]
-                          : cell;
-
-                        return (
-                          <TableCell
-                            key={`${label}__${i}`}
-                            component="th"
-                            scope="row"
-                            align={align}
-                          >
-                            {label}
-                          </TableCell>
-                        );
-                      })}
-                      <IF condition={!!moreOptions?.length}>
-                        <AppTable.MoreCell
-                          options={moreOptions as TableMoreCellOption[]}
-                        />
-                      </IF>
-                      <IF condition={!moreOptions?.length}>
-                        <TableCell padding="none"></TableCell>
-                      </IF>
-                    </TableRow>
-                  );
-                })}
+                      return (
+                        <TableCell
+                          key={`cell_${j}`}
+                          align={align}
+                          className={Util.classNames("table__cell", {
+                            "table__cell--strong": !!strong,
+                            "table__cell--wrap": !!wrap,
+                          })}
+                          {...(j === 0 && { component: "th", scope: "row" })}
+                        >
+                          {label}
+                        </TableCell>
+                      );
+                    })}
+                    {moreOptions?.length ? (
+                      <AppTable.MoreCell options={moreOptions} />
+                    ) : (
+                      <TableCell padding="none"></TableCell>
+                    )}
+                  </TableRow>
+                ))}
+                <IF condition={!data.length && !loading}>
+                  <TableRow>
+                    <TableCell
+                      colSpan={headRow.length + 1}
+                      align="center"
+                      sx={{ py: 6 }}
+                    >
+                      Nothing to show
+                    </TableCell>
+                  </TableRow>
+                </IF>
               </TableBody>
             </AppTable.Table>
           </AppTable.Container>

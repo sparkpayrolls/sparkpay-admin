@@ -24,6 +24,7 @@ function _PayrollsPage() {
   return (
     <DashboardLayout loading={loading}>
       <DataTable
+        loading={loading}
         count={count}
         rowsPerPage={params.limit || 10}
         page={params.page || 0}

@@ -1,3 +1,4 @@
+import { DataTableHeadCell } from "../../components/datatable.component/types";
 import moment from "moment";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { $api } from "../../helpers/api/api";
@@ -17,6 +18,7 @@ import { useAppDispatch } from "../../state/hooks";
 import { useAppSelector } from "../../state/hooks";
 import { getBanks } from "../../state/reducers/banks/banks.reducer";
 import { useEffect } from "react";
+import { StatusPill } from "../../components/status-pill.component/status-pill.component";
 
 export const useTrannsferPageContext = () => {
   const {
@@ -137,23 +139,23 @@ export const useTrannsferPageContext = () => {
         item.bank?.name,
         { label: `${amount}` },
         { label: item.reference },
-        { label: item.status },
+        { label: <StatusPill status={item.status} /> },
         { label: item.remark },
         { label: moment(item.createdAt).format("MMMM DD, YYYY") },
       ],
       moreOptions: getTransferOptions(item),
     };
   });
-  const headerRow = [
+  const headerRow: DataTableHeadCell[] = [
     { label: "Transfer ID" },
-    { label: "Employee Name" },
+    { label: "Employee Name", strong: true },
     { label: "Account Name" },
     { label: "Account Number" },
     { label: "Bank" },
-    { label: "Amount" },
+    { label: "Amount", align: "right" },
     { label: "Reference" },
     { label: "Status" },
-    { label: "Remark" },
+    { label: "Remark", wrap: true },
     { label: "Date Created" },
   ];
   const filterFormContext = useFormContext<GetTransfersQuery>({
