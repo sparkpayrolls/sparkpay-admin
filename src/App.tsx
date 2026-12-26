@@ -18,6 +18,7 @@ import SignupInvitePage from "./pages/signup-invites.page/signup-invites.page";
 import NiceModal from "@ebay/nice-modal-react";
 import StatutoryPaymentsPage from "./pages/statutory-payments.page/statutory-payments.page";
 import DemoBookingsPage from "./pages/demo-bookings.page/demo-bookings.page";
+import HrRequestsPage from "./pages/hr-requests.page/hr-requests.page";
 import CompanyFeaturesPage from "./pages/company-features.page/company-features.page";
 
 function App() {
@@ -61,6 +62,7 @@ function App() {
               element={<StatutoryPaymentsPage />}
             />
             <Route path="/demo-bookings" element={<DemoBookingsPage />} />
+            <Route path="/hr-requests" element={<HrRequestsPage />} />
             <Route path="*" element={<IndexPage />} />
           </Routes>
         </BrowserRouter>

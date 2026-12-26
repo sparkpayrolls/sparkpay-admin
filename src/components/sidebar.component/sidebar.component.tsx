@@ -10,6 +10,7 @@ import { ReactComponent as SignupInvitesIcon } from "../../assets/icons/signup-i
 import { ReactComponent as CompaniesIcon } from "../../assets/icons/companies.svg";
 import { ReactComponent as StatutoryPaymentsIcon } from "../../assets/icons/statutory-payments.svg";
 import { ReactComponent as DemoBookingsIcon } from "../../assets/icons/demo-bookings.svg";
+import { ReactComponent as HrRequestsIcon } from "../../assets/icons/hr-requests.svg";
 import { ReactComponent as Logo } from "../../assets/svgs/logo-text.svg";
 import { NavIcon } from "../../look/nav-icon.component";
 import { Util } from "../../helpers/util/util";
@@ -102,6 +103,14 @@ export const SideBar = () => {
           >
             <NavIcon name="demoBookings" legacy={DemoBookingsIcon} />
             <Typography component="span">Demo Bookings</Typography>
+          </NavLink>
+
+          <NavLink
+            to="/hr-requests"
+            className={({ isActive: current }) => Util.classNames({ current })}
+          >
+            <NavIcon name="hrRequests" legacy={HrRequestsIcon} />
+            <Typography component="span">HR Requests</Typography>
           </NavLink>
         </section>
       </nav>
