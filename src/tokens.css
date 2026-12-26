@@ -1,0 +1,179 @@
+/* The design system's colors, sizes and fonts, from design-system/ in
+   sparkpay-planning. Change them there first: design-tokens.test.ts keeps this
+   file the same as helpers/design-tokens.json. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --surface: #ffffff;
+  --canvas: #f7f9fb;
+  --surface-raised: #ffffff;
+  --hover: #f1f5f9;
+  --brand: #1d4ed8;
+  --brand-dark: #1e40af;
+  --on-brand: #ffffff;
+  --link: #1d4ed8;
+  --brand-wash: #eff6ff;
+  --title: #0e347e;
+  --heading: #0b2253;
+  --text: #5c6884;
+  --muted: #677389;
+  --icon-idle: #b9c8d4;
+  --line: #eaedf4;
+  --line-strong: #dde5ee;
+  --field: #d7dce0;
+  --success-text: #15803d;
+  --success-bright: #27be63;
+  --success-icon: #1aa551;
+  --success-background: #eafbf1;
+  --warning-text: #a8520a;
+  --warning-background: #fdf2e7;
+  --error-text: #ca1b1b;
+  --error-background: #fce9e9;
+  --error-solid: #ca1b1b;
+  --neutral-text: #525c74;
+  --neutral-background: #eef0f3;
+  --wallet: #130f26;
+  --focus: #1d4ed8;
+  --overlay: #0d0f114d;
+  --chart-line: #1d4ed8;
+  --chart-1: #67dde4;
+  --chart-2: #ffd04d;
+  --chart-3: #8273d9;
+  --chart-4: #f3a358;
+  --shadow-raised: 0px 2px 8px rgba(205, 217, 229, 0.52);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #101522;
+  --canvas: #1a2033;
+  --surface-raised: #212941;
+  --hover: #232b44;
+  --brand: #2a5cec;
+  --brand-dark: #2450d3;
+  --on-brand: #ffffff;
+  --link: #8fb1ff;
+  --brand-wash: #1b2a55;
+  --title: #dbe5ff;
+  --heading: #eef2fb;
+  --text: #a9b4cc;
+  --muted: #8f9bb5;
+  --icon-idle: #6b7898;
+  --line: #262e47;
+  --line-strong: #2e3753;
+  --field: #66718f;
+  --success-text: #4ade80;
+  --success-bright: #4ade80;
+  --success-icon: #1aa551;
+  --success-background: #12301f;
+  --warning-text: #fbb65c;
+  --warning-background: #38260f;
+  --error-text: #ff9490;
+  --error-background: #3d1a1f;
+  --error-solid: #c92a2a;
+  --neutral-text: #b4bdd2;
+  --neutral-background: #2a3350;
+  --wallet: #0a0817;
+  --focus: #8fb1ff;
+  --overlay: #00000099;
+  --chart-line: #8fb1ff;
+  --chart-1: #67dde4;
+  --chart-2: #ffd04d;
+  --chart-3: #9a8cf0;
+  --chart-4: #f3a358;
+  --shadow-raised: 0px 8px 24px rgba(0, 0, 0, 0.45);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --font-app: "Karla", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/Karla-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/Karla-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/Karla-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/Karla-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/WorkSans-naira-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+20A6, U+20B5, U+1E62-1E63;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/WorkSans-naira-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+20A6, U+20B5, U+1E62-1E63;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/WorkSans-naira-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+20A6, U+20B5, U+1E62-1E63;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/WorkSans-naira-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+20A6, U+20B5, U+1E62-1E63;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/WorkSans-yoruba-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+1EB8-1EB9, U+1ECC-1ECD;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/WorkSans-yoruba-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+1EB8-1EB9, U+1ECC-1ECD;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/WorkSans-yoruba-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+1EB8-1EB9, U+1ECC-1ECD;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("./assets/fonts/WorkSans-yoruba-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+1EB8-1EB9, U+1ECC-1ECD;
+}

@@ -55,7 +55,7 @@ function _CompanyFeaturesPage() {
             {error}
           </Alert>
         ) : (
-          <Paper>
+          <Paper sx={{ overflowX: "auto" }}>
             <Table size="small">
               <TableHead>
                 <TableRow>

@@ -15,34 +15,19 @@ export const TrendingIcon = (props: { current: number; previous: number }) => {
   return (
     <>
       <IF condition={current < previous}>
-        <Box
-          className="analytics-card__icon"
-          sx={{ background: "transparent" }}
-          color="error.main"
-          p={0.5}
-        >
+        <Box className="analytics-card__trend" color="error.main">
           <TrendingDownIcon />
         </Box>
       </IF>
 
       <IF condition={current > previous}>
-        <Box
-          className="analytics-card__icon"
-          sx={{ background: "transparent" }}
-          color="success.main"
-          p={0.5}
-        >
+        <Box className="analytics-card__trend" color="success.main">
           <TrendingUpIcon />
         </Box>
       </IF>
 
       <IF condition={current === previous}>
-        <Box
-          className="analytics-card__icon"
-          sx={{ background: "transparent" }}
-          color="success.main"
-          p={0.5}
-        >
+        <Box className="analytics-card__trend" color="success.main">
           <TrendingFlatIcon />
         </Box>
       </IF>
@@ -60,7 +45,7 @@ export const CountrySection = (
 
   return (
     <section>
-      <Typography variant="h3" component="h2">
+      <Typography variant="h5" component="h2">
         <ButtonBase
           className="analytics-country"
           aria-expanded={open}
