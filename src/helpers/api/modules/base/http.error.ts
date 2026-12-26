@@ -1,5 +1,6 @@
 import { AxiosError } from "axios";
 import { ErrorApiResponse } from "../../types";
+import { plainError } from "./plain-error";
 
 export class HttpError extends Error {
   public isHttpException = true;
@@ -15,9 +16,15 @@ export class HttpError extends Error {
 
   static parse(error: AxiosError<ErrorApiResponse> | Error) {
     if (error instanceof AxiosError) {
+      const status = error.response?.status || 0;
+
       return new HttpError(
-        error?.response?.data?.message || error.message,
-        error?.response?.status || 0,
+        plainError({
+          status,
+          message: error.response?.data?.message,
+          method: error.config?.method,
+        }),
+        status,
         error?.response?.data?.errors || {}
       );
     }
