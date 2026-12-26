@@ -11,6 +11,7 @@ import NiceModal from "@ebay/nice-modal-react";
 import { FundCompanyWalletModal } from "../../modals/fund-company-wallet.modal/fund-company-wallet.modal";
 import { DebitCompanyWalletModal } from "../../modals/debit-company-wallet.modal/debit-company-wallet.modal";
 import { useNavigate } from "react-router-dom";
+import { SetCompanyFeesModal } from "../../modals/set-company-fees.modal/set-company-fees.modal";
 
 function _CompaniesPage() {
   const {
@@ -61,6 +62,15 @@ function _CompaniesPage() {
         { label: Util.formatMoneyNumber(item.payrollBurden, 0) },
         { label: Util.formatMoneyNumber(item.wallet?.balance, 0) },
         { label: Util.formatMoneyNumber(item.processedPayrollCount, 0) },
+        {
+          label: (
+            <Chip
+              size="small"
+              label={item.customFees ? "Custom" : "Default"}
+              color={item.customFees ? "primary" : "default"}
+            />
+          ),
+        },
         {
           label: (
             <Chip
@@ -125,6 +135,15 @@ function _CompaniesPage() {
               companyId: item.id,
               companyName: item.name,
               companyWalletBalance: item.wallet?.balance,
+            }).then(refresh);
+          },
+        },
+        {
+          label: "Set fees",
+          onClick() {
+            NiceModal.show(SetCompanyFeesModal, {
+              companyId: item.id,
+              companyName: item.name,
             }).then(refresh);
           },
         },
