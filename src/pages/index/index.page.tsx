@@ -1,11 +1,6 @@
-import BadgeIcon from "@mui/icons-material/Badge";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import BusinessIcon from "@mui/icons-material/Business";
 import Container from "@mui/material/Container";
-import GroupIcon from "@mui/icons-material/Group";
-import PaymentsIcon from "@mui/icons-material/Payments";
-import SavingsIcon from "@mui/icons-material/Savings";
 import Typography from "@mui/material/Typography";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
@@ -13,6 +8,7 @@ import { Util } from "../../helpers/util/util";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { useIndexPageContext } from "./hooks";
 import { TrendingIcon } from "./components";
+import { Icon } from "../../components/icon.component/icon.component";
 
 function _IndexPage() {
   const getDataRetrievalErrorHandler = (getData: () => unknown) => {
@@ -81,7 +77,7 @@ function _IndexPage() {
                         flexGrow={0.25}
                       >
                         <Box className="analytics-card__icon" mb={1}>
-                          <PaymentsIcon />
+                          <Icon name="cash" />
                         </Box>
 
                         <Typography
@@ -100,7 +96,7 @@ function _IndexPage() {
 
                       <Box className="analytics-card" flexGrow={0.25}>
                         <Box className="analytics-card__icon" mb={1}>
-                          <BusinessIcon />
+                          <Icon name="building" />
                         </Box>
 
                         <Typography
@@ -118,7 +114,7 @@ function _IndexPage() {
 
                       <Box className="analytics-card" flexGrow={0.25}>
                         <Box className="analytics-card__icon" mb={1}>
-                          <BadgeIcon />
+                          <Icon name="id-badge-2" />
                         </Box>
 
                         <Typography
@@ -136,7 +132,7 @@ function _IndexPage() {
 
                       <Box className="analytics-card" flexGrow={0.25}>
                         <Box className="analytics-card__icon" mb={1}>
-                          <GroupIcon />
+                          <Icon name="users" />
                         </Box>
 
                         <Typography
@@ -157,7 +153,7 @@ function _IndexPage() {
                         flexGrow={0.25}
                       >
                         <Box className="analytics-card__icon" mb={1}>
-                          <SavingsIcon />
+                          <Icon name="pig-money" />
                         </Box>
 
                         <Typography
@@ -178,7 +174,7 @@ function _IndexPage() {
                     <Box display="flex" gap={1} flexWrap="wrap">
                       <Box className="analytics-card" flexGrow={0.25}>
                         <Box className="analytics-card__icon" mb={1}>
-                          <PaymentsIcon />
+                          <Icon name="cash" />
                         </Box>
 
                         <Box display="flex" gap={1}>
@@ -211,7 +207,7 @@ function _IndexPage() {
 
                       <Box className="analytics-card" flexGrow={0.25}>
                         <Box className="analytics-card__icon" mb={1}>
-                          <BusinessIcon />
+                          <Icon name="building" />
                         </Box>
 
                         <Box display="flex" gap={1}>
@@ -243,7 +239,7 @@ function _IndexPage() {
 
                       <Box className="analytics-card" flexGrow={0.25}>
                         <Box className="analytics-card__icon" mb={1}>
-                          <BadgeIcon />
+                          <Icon name="id-badge-2" />
                         </Box>
 
                         <Box display="flex" gap={1}>
@@ -275,7 +271,7 @@ function _IndexPage() {
 
                       <Box className="analytics-card" flexGrow={0.25}>
                         <Box className="analytics-card__icon" mb={1}>
-                          <GroupIcon />
+                          <Icon name="users" />
                         </Box>
 
                         <Box display="flex" gap={1}>
@@ -307,7 +303,7 @@ function _IndexPage() {
 
                       <Box className="analytics-card" flexGrow={0.25}>
                         <Box className="analytics-card__icon" mb={1}>
-                          <SavingsIcon />
+                          <Icon name="pig-money" />
                         </Box>
 
                         <Box display="flex" gap={1}>

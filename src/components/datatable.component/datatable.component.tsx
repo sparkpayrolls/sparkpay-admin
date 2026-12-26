@@ -1,5 +1,3 @@
-import RefreshIcon from "@mui/icons-material/Refresh";
-import TuneIcon from "@mui/icons-material/Tune";
 import {
   Box,
   Button,
@@ -17,6 +15,7 @@ import { AppTable } from "../table.component/table.component";
 import { TableMoreCellOption } from "../table.component/types";
 import { useDataTableContext } from "./hooks";
 import { DataTableProps } from "./types";
+import { Icon } from "../icon.component/icon.component";
 
 export const DataTable = (props: DataTableProps) => {
   const {
@@ -64,7 +63,7 @@ export const DataTable = (props: DataTableProps) => {
               <IF condition={!!refresh}>
                 <AppTable.Button
                   onClick={refresh}
-                  endIcon={<RefreshIcon className="table__icon" />}
+                  endIcon={<Icon name="refresh" className="table__icon" />}
                 >
                   Refresh
                 </AppTable.Button>
@@ -73,7 +72,12 @@ export const DataTable = (props: DataTableProps) => {
               <IF condition={!!filterContent}>
                 <AppTable.Button
                   onClick={showFilterPopover}
-                  endIcon={<TuneIcon className="table__icon" />}
+                  endIcon={
+                    <Icon
+                      name="adjustments-horizontal"
+                      className="table__icon"
+                    />
+                  }
                 >
                   Filter
                 </AppTable.Button>

@@ -1,8 +1,8 @@
 import { useModal } from "@ebay/nice-modal-react";
-import CloseIcon from "@mui/icons-material/Close";
 import Drawer from "@mui/material/Drawer";
 import { Util } from "../../helpers/util/util";
 import { IModalLayout } from "./types";
+import { Icon } from "../../components/icon.component/icon.component";
 
 export const ModalLayout = (props: IModalLayout) => {
   const modal = useModal();
@@ -27,7 +27,7 @@ export const ModalLayout = (props: IModalLayout) => {
             type="button"
             onClick={modal.hide}
           >
-            <CloseIcon className="table__icon" />
+            <Icon name="x" className="table__icon" />
           </button>
         </div>
 
