@@ -1,3 +1,5 @@
+import RefreshIcon from "@mui/icons-material/Refresh";
+import TuneIcon from "@mui/icons-material/Tune";
 import {
   Box,
   Button,
@@ -12,10 +14,9 @@ import {
 import { IF } from "../if.component/if.component";
 import { SearchField } from "../search-field.component";
 import { AppTable } from "../table.component/table.component";
-import { Util } from "../../helpers/util/util";
+import { TableMoreCellOption } from "../table.component/types";
 import { useDataTableContext } from "./hooks";
 import { DataTableProps } from "./types";
-import { Icon } from "../icon.component/icon.component";
 
 export const DataTable = (props: DataTableProps) => {
   const {
@@ -23,7 +24,6 @@ export const DataTable = (props: DataTableProps) => {
     data = [],
     filterContent,
     headRow,
-    loading,
     rowsPerPage,
     rowsPerPageOptions = [10, 100, 1000, { value: -1, label: "All" }],
     shouldRefresh,
@@ -64,7 +64,7 @@ export const DataTable = (props: DataTableProps) => {
               <IF condition={!!refresh}>
                 <AppTable.Button
                   onClick={refresh}
-                  endIcon={<Icon name="refresh" className="table__icon" />}
+                  endIcon={<RefreshIcon className="table__icon" />}
                 >
                   Refresh
                 </AppTable.Button>
@@ -73,12 +73,7 @@ export const DataTable = (props: DataTableProps) => {
               <IF condition={!!filterContent}>
                 <AppTable.Button
                   onClick={showFilterPopover}
-                  endIcon={
-                    <Icon
-                      name="adjustments-horizontal"
-                      className="table__icon"
-                    />
-                  }
+                  endIcon={<TuneIcon className="table__icon" />}
                 >
                   Filter
                 </AppTable.Button>
@@ -100,59 +95,59 @@ export const DataTable = (props: DataTableProps) => {
             </AppTable.Tools>
           </AppTable.Toolbar>
 
-          <AppTable.Container label={title}>
+          <AppTable.Container>
             <AppTable.Table>
               <TableHead>
                 <TableRow>
-                  {headRow.map(({ label, align }) => (
-                    <TableCell key={label} align={align}>
-                      {label}
-                    </TableCell>
-                  ))}
+                  {headRow.map((cell, i) => {
+                    const align = i >= headRow.length - 1 ? "right" : "left";
+                    const label = cell?.hasOwnProperty("label")
+                      ? (cell as any)["label"]
+                      : cell;
+
+                    return (
+                      <TableCell align={align} key={`${label}_${i}`}>
+                        {label}
+                      </TableCell>
+                    );
+                  })}
                   <TableCell padding="none"></TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {data.map(({ cells, moreOptions }, i) => (
-                  <TableRow key={`items_${i}`} hover>
-                    {cells.map((cell, j) => {
-                      const { align, strong, wrap } = headRow[j] || {};
-                      const label = cell?.hasOwnProperty("label")
-                        ? (cell as any)["label"]
-                        : cell;
+                {data.map((items, i) => {
+                  const { cells, moreOptions } = items;
 
-                      return (
-                        <TableCell
-                          key={`cell_${j}`}
-                          align={align}
-                          className={Util.classNames("table__cell", {
-                            "table__cell--strong": !!strong,
-                            "table__cell--wrap": !!wrap,
-                          })}
-                          {...(j === 0 && { component: "th", scope: "row" })}
-                        >
-                          {label}
-                        </TableCell>
-                      );
-                    })}
-                    {moreOptions?.length ? (
-                      <AppTable.MoreCell options={moreOptions} />
-                    ) : (
-                      <TableCell padding="none"></TableCell>
-                    )}
-                  </TableRow>
-                ))}
-                <IF condition={!data.length && !loading}>
-                  <TableRow>
-                    <TableCell
-                      colSpan={headRow.length + 1}
-                      align="center"
-                      sx={{ py: 6 }}
-                    >
-                      Nothing to show
-                    </TableCell>
-                  </TableRow>
-                </IF>
+                  return (
+                    <TableRow key={`items_${i}`} hover>
+                      {cells.map((cell, i) => {
+                        const align = i >= cells.length - 1 ? "right" : "left";
+                        const label = cell?.hasOwnProperty("label")
+                          ? (cell as any)["label"]
+                          : cell;
+
+                        return (
+                          <TableCell
+                            key={`${label}__${i}`}
+                            component="th"
+                            scope="row"
+                            align={align}
+                          >
+                            {label}
+                          </TableCell>
+                        );
+                      })}
+                      <IF condition={!!moreOptions?.length}>
+                        <AppTable.MoreCell
+                          options={moreOptions as TableMoreCellOption[]}
+                        />
+                      </IF>
+                      <IF condition={!moreOptions?.length}>
+                        <TableCell padding="none"></TableCell>
+                      </IF>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </AppTable.Table>
           </AppTable.Container>

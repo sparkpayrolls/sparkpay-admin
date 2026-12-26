@@ -1,4 +1,3 @@
-import { DataTableHeadCell } from "../../components/datatable.component/types";
 import moment from "moment";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { $api } from "../../helpers/api/api";
@@ -12,7 +11,6 @@ import { useFormContext } from "../../helpers/hooks/use-form-context.hook/use-fo
 import { usePageContextData } from "../../helpers/hooks/use-page-context-data.hook/use-page-context-data.hook";
 import { Util } from "../../helpers/util/util";
 import { getPayrollEmployees } from "../../state/reducers/payroll-employees/payroll-employee.reducer";
-import { StatusPill } from "../../components/status-pill.component/status-pill.component";
 
 export const usePayrollTransfersPageContext = () => {
   const {
@@ -95,7 +93,7 @@ export const usePayrollTransfersPageContext = () => {
                 item.netSalary
               )}`,
             },
-            { label: <StatusPill status={item.payoutStatus} /> },
+            { label: item.payoutStatus },
             { label: item.transfer },
             { label: item.remark },
             { label: moment(item.createdAt).format("MMMM DD, YYYY") },
@@ -106,15 +104,15 @@ export const usePayrollTransfersPageContext = () => {
       }) || [],
     filterFormContext,
     headRow: [
-      { label: "Name", strong: true },
+      { label: "Name" },
       { label: "Company" },
-      { label: "Amount", align: "right" },
+      { label: "Amount" },
       { label: "Status" },
       { label: "Transfer ID" },
-      { label: "Remark", wrap: true },
+      { label: "Remark" },
       { label: "Date Created" },
       { label: "Pay Date" },
-    ] as DataTableHeadCell[],
+    ],
     loading,
     params,
     shouldRefresh,

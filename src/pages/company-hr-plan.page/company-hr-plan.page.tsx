@@ -13,7 +13,6 @@ import Typography from "@mui/material/Typography";
 import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { Icon } from "../../components/icon.component/icon.component";
 import { $api } from "../../helpers/api/api";
 import { HttpError } from "../../helpers/api/modules/base/http.error";
 import {
@@ -89,13 +88,8 @@ export function CompanyHrPlanView() {
 
   return (
     <DashboardLayout loading={loading}>
-      <Box className="company-hr-plan">
-        <Button
-          component={Link}
-          to="/companies"
-          startIcon={<Icon name="chevron-left" />}
-          sx={{ mb: 1, pl: 1 }}
-        >
+      <Box sx={{ p: 2 }}>
+        <Button component={Link} to="/companies" sx={{ mb: 2 }}>
           Back to companies
         </Button>
         <Box

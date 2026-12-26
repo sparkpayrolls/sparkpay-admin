@@ -1,11 +1,11 @@
 import NiceModal from "@ebay/nice-modal-react";
 import { ModalLayout } from "../../layouts/modal.layout/modal.layout";
-import { PanelDetails } from "../../layouts/modal.layout/panel-details";
 import { DebitCompanyWalletModalProps } from "./types";
 import { AppButton } from "../../components/button.component/button.component";
 import { FormError } from "../../components/form-error.component/form-error.component";
 import { AppTextField } from "../../components/text-field.component/text-field.component";
-import { Typography, Box } from "@mui/material";
+import { FlexBox } from "../../components/flexbox/flexbox.component";
+import { Box, Typography, Paper, Divider, Alert } from "@mui/material";
 import { useState } from "react";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { $api } from "../../helpers/api/api";
@@ -68,51 +68,69 @@ export const DebitCompanyWalletModal = NiceModal.create(
     return (
       <ModalLayout title="Debit Company Wallet">
         {(modal) => (
-          <>
-            <PanelDetails
-              items={[
-                ["Company", props.companyName],
-                [
-                  "Current Balance",
-                  `₦${props.companyWalletBalance.toLocaleString()}`,
-                ],
-              ]}
-            />
+          <Box sx={{ p: 3, minHeight: "60vh" }}>
+            <Paper sx={{ p: 3, mb: 3, bgcolor: "grey.50" }}>
+              <Typography variant="h6" gutterBottom>
+                Company Details
+              </Typography>
+              <Typography variant="body1" gutterBottom>
+                <strong>Company:</strong> {props.companyName}
+              </Typography>
+              <Typography variant="body1" gutterBottom>
+                <strong>Current Balance:</strong> ₦
+                {props.companyWalletBalance.toLocaleString()}
+              </Typography>
+            </Paper>
 
-            <AppTextField
-              fullWidth
-              label="Amount (₦)"
-              type="text"
-              value={amount}
-              onChange={handleAmountChange}
-              placeholder="Enter amount to debit"
-              error={!!error}
-              helperText={
-                error ||
-                "Enter the amount you want to remove from the company wallet"
-              }
-              sx={{ mb: 3 }}
-              disabled={isSubmitting}
-            />
+            <Paper sx={{ p: 3, mb: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                Debit Amount
+              </Typography>
 
-            <Box sx={{ mb: failure ? 3 : 0 }}>
-              <FormError error={failure} onClick={() => setFailure(null)} />
-            </Box>
+              <AppTextField
+                fullWidth
+                label="Amount (₦)"
+                type="text"
+                value={amount}
+                onChange={handleAmountChange}
+                placeholder="Enter amount to debit"
+                error={!!error}
+                helperText={
+                  error ||
+                  "Enter the amount you want to remove from the company wallet"
+                }
+                sx={{ mb: 3 }}
+                disabled={isSubmitting}
+              />
 
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-              New balance after debit: ₦
-              {(props.companyWalletBalance - debitAmount).toLocaleString()}
-            </Typography>
-            <AppButton
-              fullWidth
-              variant="contained"
-              onClick={() => handleSubmit(modal)}
-              disabled={!amount || debitAmount <= 0 || isSubmitting}
-              loading={isSubmitting}
-            >
-              Debit Wallet
-            </AppButton>
-          </>
+              <Box sx={{ mb: failure ? 3 : 0 }}>
+                <FormError error={failure} onClick={() => setFailure(null)} />
+              </Box>
+
+              {error && (
+                <Alert severity="error" sx={{ mb: 3 }}>
+                  {error}
+                </Alert>
+              )}
+
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                New balance after debit: ₦
+                {(props.companyWalletBalance - debitAmount).toLocaleString()}
+              </Typography>
+            </Paper>
+
+            <Divider sx={{ my: 3 }} />
+            <FlexBox gap={2} justifyContent="flex-end">
+              <AppButton
+                variant="contained"
+                onClick={() => handleSubmit(modal)}
+                disabled={!amount || debitAmount <= 0 || isSubmitting}
+                loading={isSubmitting}
+              >
+                Debit Wallet
+              </AppButton>
+            </FlexBox>
+          </Box>
         )}
       </ModalLayout>
     );

@@ -1,4 +1,3 @@
-import { DataTableHeadCell } from "../../components/datatable.component/types";
 import { $api } from "../../helpers/api/api";
 import { notifyError } from "../../helpers/errors/notify-error";
 import {
@@ -47,18 +46,18 @@ export const useCompaniesPageContext = () => {
   const { data, meta } = users[key] || {};
   const count = meta?.total || 0;
   const title = `${Util.formatMoneyNumber(count, 0)} Companies`;
-  const headerRow: DataTableHeadCell[] = [
-    { label: "Name", strong: true },
-    { label: "Country", align: "right" },
-    { label: "Email" },
-    { label: "Employee Count", align: "right" },
-    { label: "Payroll Burden", align: "right" },
-    { label: "Wallet Balance", align: "right" },
-    { label: "Payroll Count", align: "right" },
-    { label: "Fees" },
-    { label: "Owner" },
-    { label: "Owner Email" },
-    { label: "Date Created" },
+  const headerRow = [
+    "Name",
+    "Country",
+    "Email",
+    "Employee\xa0Count",
+    "Payroll\xa0Burden",
+    "Wallet\xa0Balance",
+    "Payroll\xa0Count",
+    "Fees",
+    "Owner",
+    "Owner\xa0Email",
+    "Date\xa0Created",
   ];
 
   return {

@@ -51,7 +51,7 @@ export function HrPlansView() {
 
   return (
     <DashboardLayout loading={loading}>
-      <Box className="hr-plans">
+      <Box sx={{ p: 2 }}>
         <Box
           sx={{
             display: "flex",

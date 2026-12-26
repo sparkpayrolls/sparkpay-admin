@@ -9,14 +9,10 @@ export const AuthLayout = (props: AuthLayoutProps) => {
   return (
     <div {...props} className={classNames}>
       <div className="auth-layout__header">
-        <img
-          src={logo_white}
-          className="auth-layout__logo"
-          alt="SparkPay logo"
-        />
+        <img src={logo_white} className="auth-layout__logo" alt="logo" />
       </div>
 
-      <main className="auth-layout__main">{props.children}</main>
+      <div>{props.children}</div>
     </div>
   );
 };

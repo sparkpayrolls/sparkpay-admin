@@ -1,5 +1,5 @@
 export type TableMoreCellOption = {
-  onClick?(): void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
   label: string;
 };
 

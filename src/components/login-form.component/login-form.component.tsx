@@ -29,7 +29,7 @@ export const LoginForm = () => {
         autoComplete="off"
         className="login-form__form"
       >
-        <Typography className="login-form__title" variant="h4" component="h1">
+        <Typography className="login-form__title" variant="h5" component="h1">
           Login
         </Typography>
 
@@ -41,7 +41,6 @@ export const LoginForm = () => {
           value={values.username}
           onChange={handleChange}
           placeholder="Email"
-          inputProps={{ "aria-label": "Email" }}
           disabled={isSubmitting}
           required
         />
@@ -53,7 +52,6 @@ export const LoginForm = () => {
           type="password"
           disabled={isSubmitting}
           placeholder="Password"
-          inputProps={{ "aria-label": "Password" }}
           required
         />
 
