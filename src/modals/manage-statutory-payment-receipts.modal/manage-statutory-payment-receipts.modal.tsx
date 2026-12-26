@@ -15,11 +15,12 @@ import {
   Grid,
   Card,
   CardActions,
-  Divider,
   Checkbox,
   FormControlLabel,
 } from "@mui/material";
 import { Icon } from "../../components/icon.component/icon.component";
+import { StatusPill } from "../../components/status-pill.component/status-pill.component";
+import { PanelDetails } from "../../layouts/modal.layout/panel-details";
 
 export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
   (payload: ManageStatutoryPaymentReceiptsModalProps) => {
@@ -40,22 +41,34 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
     return (
       <ModalLayout title="Manage Statutory Payment Receipts">
         {(modal) => (
-          <Box sx={{ p: 3, minHeight: "100vh" }}>
+          <Box>
             {/* Statutory Payment Info */}
-            <Paper sx={{ p: 2, mb: 3, bgcolor: "grey.50" }}>
-              <Typography variant="h6" gutterBottom>
-                {payload.statutoryPayment.statutoryType} payment
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Amount: ₦{" "}
-                {payload.statutoryPayment.totalAmount?.toLocaleString()}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Company: {payload.statutoryPayment.company.name}
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
-                Status: {payload.statutoryPayment.status}
-              </Typography>
+            <PanelDetails
+              items={[
+                [
+                  "Payment",
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "inline-block",
+                      "&::first-letter": { textTransform: "uppercase" },
+                    }}
+                  >
+                    {payload.statutoryPayment.statutoryType} payment
+                  </Box>,
+                ],
+                [
+                  "Amount",
+                  `₦ ${payload.statutoryPayment.totalAmount?.toLocaleString()}`,
+                ],
+                ["Company", payload.statutoryPayment.company.name],
+                [
+                  "Status",
+                  <StatusPill status={payload.statutoryPayment.status} />,
+                ],
+              ]}
+            />
+            <Box sx={{ mb: 2 }}>
               <FormControlLabel
                 control={
                   <Checkbox
@@ -67,20 +80,31 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
                 }
                 label="Mark as completed"
               />
-            </Paper>
+            </Box>
 
             {/* Upload Section */}
             <Paper
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  document.getElementById("file-upload")?.click();
+                }
+              }}
+              elevation={0}
               sx={{
                 p: 3,
                 mb: 3,
                 border: "2px dashed",
                 borderColor: "primary.main",
-                bgcolor: "primary.50",
+                bgcolor: "var(--brand-tint)",
                 textAlign: "center",
                 cursor: "pointer",
-                "&:hover": {
-                  bgcolor: "primary.100",
+                "&:hover": { borderColor: "primary.dark" },
+                "&:focus-visible": {
+                  outline: "2px solid var(--brand)",
+                  outlineOffset: 2,
                 },
               }}
               onDragOver={handleDragOver}
@@ -140,7 +164,10 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
               </Typography>
 
               <IF condition={receipts.length === 0}>
-                <Paper sx={{ p: 4, textAlign: "center", bgcolor: "grey.50" }}>
+                <Paper
+                  elevation={0}
+                  sx={{ p: 4, textAlign: "center", bgcolor: "grey.50" }}
+                >
                   <Typography variant="body1" color="text.secondary">
                     No receipts uploaded yet
                   </Typography>
@@ -185,6 +212,7 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
 
                         <CardActions sx={{ p: 2, pt: 0 }}>
                           <FlexBox
+                            display="flex"
                             gap={1}
                             justifyContent="space-between"
                             width="100%"
@@ -224,18 +252,15 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
               </IF>
             </Box>
 
-            {/* Action Buttons */}
-            <Divider sx={{ my: 3 }} />
-            <FlexBox gap={10} justifyContent="flex-end">
-              <AppButton
-                variant="contained"
-                onClick={handleSaveChanges}
-                disabled={uploadState.isUploading || isSaving}
-                loading={uploadState.isUploading || isSaving}
-              >
-                Save Changes
-              </AppButton>
-            </FlexBox>
+            <AppButton
+              fullWidth
+              variant="contained"
+              onClick={handleSaveChanges}
+              disabled={uploadState.isUploading || isSaving}
+              loading={uploadState.isUploading || isSaving}
+            >
+              Save Changes
+            </AppButton>
           </Box>
         )}
       </ModalLayout>

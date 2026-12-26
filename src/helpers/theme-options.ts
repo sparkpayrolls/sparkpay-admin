@@ -12,6 +12,7 @@ const softAlert = (tone: { text: string; background: string }) => ({
   color: tone.text,
   backgroundColor: tone.background,
   "& .MuiAlert-icon": { color: tone.text },
+  "& .MuiAlert-action": { whiteSpace: "nowrap" },
 });
 
 export const themeOptions: ThemeOptions = {

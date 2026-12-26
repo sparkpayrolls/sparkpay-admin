@@ -84,6 +84,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
     <StyledSelect
       label={label}
       placeholder={placeholder}
+      SelectDisplayProps={{ "aria-label": label }}
       name={name}
       value={value || ""}
       onChange={handleSelectChange}

@@ -1,4 +1,5 @@
 import NiceModal, { useModal } from "@ebay/nice-modal-react";
+import Typography from "@mui/material/Typography";
 import { Formik } from "formik";
 import { useState } from "react";
 import * as Yup from "yup";
@@ -18,8 +19,8 @@ const validation = Yup.object().shape({
 
 type ConfirmDemoBookingModalProps = { id: string; reference: string };
 
-export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalProps>(
-  ({ id, reference }) => {
+export const ConfirmDemoBookingModal =
+  NiceModal.create<ConfirmDemoBookingModalProps>(({ id, reference }) => {
     const modal = useModal();
     const [error, setError] = useState("");
 
@@ -55,13 +56,13 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
               isSubmitting,
             }) => (
               <form onSubmit={handleSubmit}>
-                <FlexBox.Column gap={4}>
+                <FlexBox.Column gap={2.5}>
                   <FormError error={error} onClick={() => setError("")} />
 
-                  <p style={{ margin: 0, fontSize: 14, color: "#5a6478" }}>
+                  <Typography color="text.secondary">
                     Paste the Google Meet (or other) link. The prospect will get
                     a confirmation email with this link and a calendar invite.
-                  </p>
+                  </Typography>
 
                   <AppTextField
                     name="meetingLink"
@@ -74,7 +75,11 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
                     helperText={touched.meetingLink && errors.meetingLink}
                   />
 
-                  <AppButton type="submit" disabled={isSubmitting}>
+                  <AppButton
+                    type="submit"
+                    variant="contained"
+                    disabled={isSubmitting}
+                  >
                     {isSubmitting ? "Confirming…" : "Confirm & send invite"}
                   </AppButton>
                 </FlexBox.Column>
@@ -84,5 +89,4 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
         )}
       </ModalLayout>
     );
-  }
-);
+  });
