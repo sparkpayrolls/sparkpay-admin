@@ -51,6 +51,11 @@ export const sparkIcons = {
     soft: "M3.4 11h17.4l-1.4 10.4H2z",
     line: "M8.4 16.2l2.4 2.2 4.2-4.6",
   },
+  hrRequests: {
+    solid:
+      "M8.8 6.6l.7-3.8h7.4l-.7 3.8h5.4l-.9 5H2.6l.9-5zm2.4 0h2.7l.3-1.7h-2.7z",
+    soft: "M2.4 13.4h7.8l-.3 1.9h3.4l.3-1.9h7.2L19.6 20.6H1.8z",
+  },
 } as const;
 
 export type SparkIconName = keyof typeof sparkIcons;
