@@ -69,7 +69,7 @@ export const DebitCompanyWalletModal = NiceModal.create(
       <ModalLayout title="Debit Company Wallet">
         {(modal) => (
           <Box sx={{ p: 3, minHeight: "60vh" }}>
-            <Paper sx={{ p: 3, mb: 3, bgcolor: "grey.50" }}>
+            <Paper sx={{ p: 3, mb: 3, bgcolor: "var(--canvas)" }}>
               <Typography variant="h6" gutterBottom>
                 Company Details
               </Typography>

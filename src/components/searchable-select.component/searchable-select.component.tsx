@@ -9,14 +9,14 @@ import {
 } from "@mui/material";
 import { Search as SearchIcon } from "@mui/icons-material";
 import styled from "@emotion/styled";
-import { themeOptions } from "../../helpers/theme-options";
+import { radius } from "../../helpers/theme-options";
 
 const StyledSelect = styled(Select)({
-  borderRadius: themeOptions.shape?.borderRadius ?? 0 / 2,
+  borderRadius: radius.small,
 });
 
 const StyledMenuItem = styled(MenuItem)({
-  borderRadius: themeOptions.shape?.borderRadius ?? 0 / 2,
+  borderRadius: radius.small,
 });
 
 interface SearchableSelectProps {

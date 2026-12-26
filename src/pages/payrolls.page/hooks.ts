@@ -136,7 +136,7 @@ export const usePayrollsPageContext = () => {
             Util.currencyFormatMoneyNumber(currencySymbol, item.fee),
             Util.currencyFormatMoneyNumber(currencySymbol, wallet?.balance),
             Util.formatMoneyNumber(item.size, 0),
-            item.status,
+            { label: item.status, isStatus: true },
             moment(item.createdAt).format("MMMM DD, YYYY"),
             moment(item.payDate).format("MMMM DD, YYYY"),
           ],

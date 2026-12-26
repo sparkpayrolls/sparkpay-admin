@@ -18,8 +18,8 @@ const validation = Yup.object().shape({
 
 type ConfirmDemoBookingModalProps = { id: string; reference: string };
 
-export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalProps>(
-  ({ id, reference }) => {
+export const ConfirmDemoBookingModal =
+  NiceModal.create<ConfirmDemoBookingModalProps>(({ id, reference }) => {
     const modal = useModal();
     const [error, setError] = useState<Failure | null>(null);
 
@@ -55,7 +55,7 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
                 <FlexBox.Column gap={4}>
                   <FormError error={error} onClick={() => setError(null)} />
 
-                  <p style={{ margin: 0, fontSize: 14, color: "#5a6478" }}>
+                  <p style={{ margin: 0, fontSize: 14, color: "var(--text)" }}>
                     Paste the Google Meet (or other) link. The prospect will get
                     a confirmation email with this link and a calendar invite.
                   </p>
@@ -81,5 +81,4 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
         )}
       </ModalLayout>
     );
-  }
-);
+  });

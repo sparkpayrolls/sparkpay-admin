@@ -1,16 +1,10 @@
-import { Box, Button, Chip } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import { DataTable } from "../../components/datatable.component/datatable.component";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { DemoBooking } from "../../helpers/api/modules/demo-booking/types";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
 import { useDemoBookingsPageContext } from "./hooks";
-
-const STATUS_COLOR = {
-  PENDING: "warning",
-  CONFIRMED: "success",
-  CANCELLED: "default",
-} as const;
 
 const FILTERS: { label: string; value: "" | DemoBooking["status"] }[] = [
   { label: "All", value: "" },
@@ -55,7 +49,7 @@ function _DemoBookingsPage() {
         label: (
           <Box>
             <div style={{ fontWeight: 600 }}>{b.name}</div>
-            <div style={{ fontSize: 12, color: "#5a6478" }}>{b.email}</div>
+            <div style={{ fontSize: 12, color: "var(--text)" }}>{b.email}</div>
           </Box>
         ),
       },
@@ -64,7 +58,7 @@ function _DemoBookingsPage() {
           <Box>
             <div>{b.companyName}</div>
             {b.employeeSize && (
-              <div style={{ fontSize: 12, color: "#5a6478" }}>
+              <div style={{ fontSize: 12, color: "var(--text)" }}>
                 {b.employeeSize}
               </div>
             )}
@@ -73,13 +67,8 @@ function _DemoBookingsPage() {
       },
       { label: formatWhen(b.startTime, b.timezone) },
       {
-        label: (
-          <Chip
-            size="small"
-            label={b.status}
-            color={STATUS_COLOR[b.status]}
-          />
-        ),
+        label: b.status,
+        isStatus: true,
       },
       {
         label: b.meetingLink ? (
@@ -95,7 +84,7 @@ function _DemoBookingsPage() {
   }));
 
   const filterBar = (
-    <Box sx={{ display: "flex", gap: 1, mr: 2 }}>
+    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
       {FILTERS.map((f) => (
         <Button
           key={f.label}
