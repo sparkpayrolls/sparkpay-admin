@@ -24,7 +24,7 @@ export const themeOptions: ThemeOptions = {
     text: {
       primary: colors.heading,
       secondary: colors.text,
-      disabled: "#64718A",
+      disabled: colors.muted,
     },
     error: { main: error.text },
     warning: { main: warning.text },
@@ -96,7 +96,7 @@ export const themeOptions: ThemeOptions = {
           },
         },
         input: {
-          "&::placeholder": { color: "#64718A", opacity: 1 },
+          "&::placeholder": { color: colors.muted, opacity: 1 },
           // phones zoom in on a field with smaller text
           "@media (max-width: 600px)": { fontSize: "1rem" },
         },
@@ -204,7 +204,7 @@ export const themeOptions: ThemeOptions = {
       },
     },
     MuiSwitch: {
-      styleOverrides: { track: { backgroundColor: "#64718A" } },
+      styleOverrides: { track: { backgroundColor: colors.muted } },
     },
   },
 };
