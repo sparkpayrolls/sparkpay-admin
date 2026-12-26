@@ -14,6 +14,7 @@ import { AdapterMoment } from "@mui/x-date-pickers/AdapterMoment";
 import { IF } from "../../components/if.component/if.component";
 import { PayrollEmployeeTableFilterContentProps } from "./types";
 import moment from "moment";
+import { getStatusLabel } from "../../components/status-pill.component/status";
 
 export const PayrollEmployeeTableFilterContent = (
   props: PayrollEmployeeTableFilterContentProps
@@ -26,7 +27,7 @@ export const PayrollEmployeeTableFilterContent = (
   } = props;
   const statusItems = statuses?.map((status) => ({
     value: status,
-    label: status,
+    label: getStatusLabel(status),
     checked: values.status.includes(status),
   })) || [
     {

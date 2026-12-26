@@ -1,3 +1,4 @@
+import { DataTableHeadCell } from "../../components/datatable.component/types";
 import {
   GetUsersQueryParams,
   GetUsersResponse,
@@ -32,12 +33,12 @@ export const useUserPageContext = () => {
   const { data, meta } = users[key] || {};
   const count = meta?.total || 0;
   const title = `${Util.formatMoneyNumber(count, 0)} Users`;
-  const headerRow = [
+  const headerRow: DataTableHeadCell[] = [
     { label: "ID" },
-    { label: "Name" },
+    { label: "Name", strong: true },
     { label: "Email" },
     { label: "Country" },
-    { label: "Company Count" },
+    { label: "Company Count", align: "right" },
     { label: "Date Created" },
   ];
 

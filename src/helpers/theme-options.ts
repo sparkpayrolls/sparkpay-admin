@@ -125,7 +125,9 @@ export const themeOptions: ThemeOptions = {
       styleOverrides: {
         root: {
           minHeight: 44,
-          "&:hover": { backgroundColor: colors.brandTint },
+          "@media (min-width: 600px)": { minHeight: 44 },
+          "&:hover, &.Mui-focusVisible": { backgroundColor: colors.brandTint },
+          "&.Mui-focusVisible": { outlineOffset: -2 },
         },
       },
     },

@@ -6,7 +6,9 @@ import {
   Typography,
   TableCell,
   IconButton,
-  Popover,
+  Menu,
+  MenuItem,
+  Paper,
 } from "@mui/material";
 import { PropsWithChildren, useState } from "react";
 import { Util } from "../../helpers/util/util";
@@ -15,11 +17,15 @@ import { TableMoreCellProps } from "./types";
 import { Icon } from "../icon.component/icon.component";
 
 export const AppTable = (props: PropsWithChildren<{}>) => {
-  return <Box>{props.children}</Box>;
+  return <Paper className="table__card">{props.children}</Paper>;
 };
 
 AppTable.Toolbar = (props: PropsWithChildren<{}>) => {
-  return <Toolbar>{props.children}</Toolbar>;
+  return (
+    <Toolbar className="table__toolbar" disableGutters>
+      {props.children}
+    </Toolbar>
+  );
 };
 
 AppTable.Title = (props: PropsWithChildren<{}>) => {
@@ -42,9 +48,15 @@ const TableButton: typeof AppButton = (props) => {
 
 AppTable.Button = TableButton;
 
-AppTable.Container = (props: PropsWithChildren<{}>) => {
+AppTable.Container = (props: PropsWithChildren<{ label?: string }>) => {
   return (
-    <TableContainer className="table__container">
+    <TableContainer
+      className="table__container"
+      // so the keyboard can scroll it
+      tabIndex={0}
+      role="region"
+      aria-label={props.label}
+    >
       {props.children}
     </TableContainer>
   );
@@ -64,40 +76,34 @@ const TableMoreCell = (props: TableMoreCellProps) => {
   };
 
   return (
-    <TableCell padding="none" align="left">
-      <IconButton onClick={handleClick} aria-label="Row actions">
+    <TableCell padding="none" align="right" sx={{ pr: 1 }}>
+      <IconButton
+        onClick={handleClick}
+        aria-label="Row actions"
+        aria-haspopup="menu"
+      >
         <Icon name="dots-vertical" className="table__icon" />
       </IconButton>
-      <Popover
+      <Menu
         open={!!anchorEl}
         anchorEl={anchorEl}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left",
-        }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
         onClose={handleClose}
-        PaperProps={{ className: "table__popover" }}
+        PaperProps={{ sx: { minWidth: 180 } }}
       >
-        <Box className="table__popover-content">
-          {props.options.map((option) => {
-            return (
-              <AppButton
-                onClick={(event) => {
-                  setAnchorEl(null);
-                  if (option.onClick) {
-                    option.onClick(event);
-                  }
-                }}
-                className="table__popover-item"
-                href={`#${option.label}`}
-                key={option.label}
-              >
-                {option.label}
-              </AppButton>
-            );
-          })}
-        </Box>
-      </Popover>
+        {props.options.map((option) => (
+          <MenuItem
+            key={option.label}
+            onClick={() => {
+              handleClose();
+              option.onClick?.();
+            }}
+          >
+            {option.label}
+          </MenuItem>
+        ))}
+      </Menu>
     </TableCell>
   );
 };
