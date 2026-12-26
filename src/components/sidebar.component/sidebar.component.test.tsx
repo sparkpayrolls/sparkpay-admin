@@ -11,10 +11,10 @@ it("gives every menu item its own icon", () => {
     </MemoryRouter>
   );
   const icons = screen
-    .getAllByRole("link")
-    .map((link) => link.querySelector("svg.MuiSvgIcon-root")?.innerHTML)
-    .filter(Boolean);
+    .getAllByTestId(/Icon$/)
+    .map((icon) => icon.getAttribute("data-testid"));
 
-  expect(icons).toHaveLength(9);
-  expect(new Set(icons).size).toBe(9);
+  // nine menu items and Logout
+  expect(icons).toHaveLength(10);
+  expect(new Set(icons).size).toBe(10);
 });
