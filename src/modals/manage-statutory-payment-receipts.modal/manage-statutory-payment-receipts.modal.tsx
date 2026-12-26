@@ -49,7 +49,7 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
         {(modal) => (
           <Box sx={{ p: 3, minHeight: "100vh" }}>
             {/* Statutory Payment Info */}
-            <Paper sx={{ p: 2, mb: 3, bgcolor: "grey.50" }}>
+            <Paper sx={{ p: 2, mb: 3, bgcolor: "var(--canvas)" }}>
               <Typography variant="h6" gutterBottom>
                 {payload.statutoryPayment.statutoryType} payment
               </Typography>
@@ -83,11 +83,11 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
                 mb: 3,
                 border: "2px dashed",
                 borderColor: "primary.main",
-                bgcolor: "primary.50",
+                bgcolor: "var(--canvas)",
                 textAlign: "center",
                 cursor: "pointer",
                 "&:hover": {
-                  bgcolor: "primary.100",
+                  bgcolor: "var(--hover)",
                 },
               }}
               onDragOver={handleDragOver}
@@ -144,7 +144,9 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
               </Typography>
 
               <IF condition={receipts.length === 0}>
-                <Paper sx={{ p: 4, textAlign: "center", bgcolor: "grey.50" }}>
+                <Paper
+                  sx={{ p: 4, textAlign: "center", bgcolor: "var(--canvas)" }}
+                >
                   <Typography variant="body1" color="text.secondary">
                     No receipts uploaded yet
                   </Typography>
@@ -175,7 +177,7 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
                                 width: "100%",
                                 height: 150,
                                 objectFit: "cover",
-                                bgcolor: "grey.200",
+                                bgcolor: "var(--neutral-background)",
                               }}
                             />
                           ) : (

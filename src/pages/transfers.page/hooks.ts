@@ -145,7 +145,7 @@ export const useTrannsferPageContext = () => {
         item.bank?.name,
         { label: `${amount}` },
         { label: item.reference },
-        { label: item.status },
+        { label: item.status, isStatus: true },
         { label: item.remark },
         { label: moment(item.createdAt).format("MMMM DD, YYYY") },
       ],

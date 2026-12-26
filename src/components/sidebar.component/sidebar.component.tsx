@@ -1,16 +1,16 @@
-import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
-import BadgeIcon from "@mui/icons-material/Badge";
-import PersonAddIcon from "@mui/icons-material/PersonAdd";
-import BusinessIcon from "@mui/icons-material/Business";
-import DashboardIcon from "@mui/icons-material/Dashboard";
-import GroupIcon from "@mui/icons-material/Group";
-import PaidIcon from "@mui/icons-material/Paid";
 import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
-import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
-import EventAvailableIcon from "@mui/icons-material/EventAvailable";
 import { Box, Typography } from "@mui/material";
 import { NavLink } from "react-router-dom";
-import logo_blue from "../../assets/svgs/logo-blue.svg";
+import { ReactComponent as OverviewIcon } from "../../assets/icons/overview.svg";
+import { ReactComponent as PayrollsIcon } from "../../assets/icons/payrolls.svg";
+import { ReactComponent as PayrollEmployeesIcon } from "../../assets/icons/payroll-employees.svg";
+import { ReactComponent as TransfersIcon } from "../../assets/icons/transfers.svg";
+import { ReactComponent as UsersIcon } from "../../assets/icons/users.svg";
+import { ReactComponent as SignupInvitesIcon } from "../../assets/icons/signup-invites.svg";
+import { ReactComponent as CompaniesIcon } from "../../assets/icons/companies.svg";
+import { ReactComponent as StatutoryPaymentsIcon } from "../../assets/icons/statutory-payments.svg";
+import { ReactComponent as DemoBookingsIcon } from "../../assets/icons/demo-bookings.svg";
+import { ReactComponent as Logo } from "../../assets/svgs/logo-text.svg";
 import { Util } from "../../helpers/util/util";
 import { useAppDispatch } from "../../state/hooks";
 import { logOut } from "../../state/reducers/user/user.reducer";
@@ -25,7 +25,7 @@ export const SideBar = () => {
   return (
     <div className="sidebar">
       <div className="sidebar__logo">
-        <img src={logo_blue} alt="SparkPay logo" />
+        <Logo role="img" aria-label="SparkPay logo" />
       </div>
 
       <nav className="sidebar__nav">
@@ -35,7 +35,7 @@ export const SideBar = () => {
             to="/"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <DashboardIcon />
+            <OverviewIcon />
             <Typography component="span">Overview</Typography>
           </NavLink>
 
@@ -43,7 +43,7 @@ export const SideBar = () => {
             to="/payrolls"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <ReceiptLongIcon />
+            <PayrollsIcon />
             <Typography component="span">Payrolls</Typography>
           </NavLink>
 
@@ -51,7 +51,7 @@ export const SideBar = () => {
             to="/payroll-employees"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <BadgeIcon />{" "}
+            <PayrollEmployeesIcon />
             <Typography component="span">Payroll employees</Typography>
           </NavLink>
 
@@ -59,7 +59,7 @@ export const SideBar = () => {
             to="/transfers"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <PaidIcon />
+            <TransfersIcon />
             <Typography component="span">Transfers</Typography>
           </NavLink>
 
@@ -67,7 +67,7 @@ export const SideBar = () => {
             to="/users"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <GroupIcon />
+            <UsersIcon />
             <Typography component="span">Users</Typography>
           </NavLink>
 
@@ -75,7 +75,7 @@ export const SideBar = () => {
             to="/invites"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <PersonAddIcon />{" "}
+            <SignupInvitesIcon />
             <Typography component="span">Signup Invites</Typography>
           </NavLink>
 
@@ -83,7 +83,7 @@ export const SideBar = () => {
             to="/companies"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <BusinessIcon />
+            <CompaniesIcon />
             <Typography component="span">Companies</Typography>
           </NavLink>
 
@@ -91,7 +91,7 @@ export const SideBar = () => {
             to="/statutory-payments"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <AccountBalanceIcon />{" "}
+            <StatutoryPaymentsIcon />
             <Typography component="span">Statutory Payments</Typography>
           </NavLink>
 
@@ -99,7 +99,7 @@ export const SideBar = () => {
             to="/demo-bookings"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <EventAvailableIcon />
+            <DemoBookingsIcon />
             <Typography component="span">Demo Bookings</Typography>
           </NavLink>
         </section>

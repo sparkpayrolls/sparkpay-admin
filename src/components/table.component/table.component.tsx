@@ -19,12 +19,12 @@ export const AppTable = (props: PropsWithChildren<{}>) => {
 };
 
 AppTable.Toolbar = (props: PropsWithChildren<{}>) => {
-  return <Toolbar>{props.children}</Toolbar>;
+  return <Toolbar className="table__toolbar">{props.children}</Toolbar>;
 };
 
 AppTable.Title = (props: PropsWithChildren<{}>) => {
   return (
-    <Typography variant="h6" component="h1">
+    <Typography variant="h3" component="h1">
       {props.children}
     </Typography>
   );

@@ -10,11 +10,12 @@ it("gives every menu item its own icon", () => {
       <SideBar />
     </MemoryRouter>
   );
+  // in tests an svg file is drawn as its file name
   const icons = screen
-    .getAllByTestId(/Icon$/)
-    .map((icon) => icon.getAttribute("data-testid"));
+    .getAllByRole("link")
+    .map((link) => link.textContent?.match(/[\w-]+\.svg/)?.[0]);
 
-  // nine menu items and Logout
-  expect(icons).toHaveLength(10);
-  expect(new Set(icons).size).toBe(10);
+  expect(icons).toHaveLength(9);
+  expect(new Set(icons).size).toBe(9);
+  expect(icons).not.toContain(undefined);
 });

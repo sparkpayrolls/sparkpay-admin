@@ -93,7 +93,7 @@ export const usePayrollTransfersPageContext = () => {
                 item.netSalary
               )}`,
             },
-            { label: item.payoutStatus },
+            { label: item.payoutStatus, isStatus: true },
             { label: item.transfer },
             { label: item.remark },
             { label: moment(item.createdAt).format("MMMM DD, YYYY") },

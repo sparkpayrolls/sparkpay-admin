@@ -12,6 +12,7 @@ import {
   TableRow,
 } from "@mui/material";
 import { IF } from "../if.component/if.component";
+import { StatusWord } from "../status-word.component/status-word.component";
 import { SearchField } from "../search-field.component";
 import { AppTable } from "../table.component/table.component";
 import { TableMoreCellOption } from "../table.component/types";
@@ -133,7 +134,11 @@ export const DataTable = (props: DataTableProps) => {
                             scope="row"
                             align={align}
                           >
-                            {label}
+                            {(cell as any)?.isStatus ? (
+                              <StatusWord status={label} />
+                            ) : (
+                              label
+                            )}
                           </TableCell>
                         );
                       })}

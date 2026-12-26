@@ -73,10 +73,7 @@ export const useStatutoryPaymentsPageContext = () => {
       });
     }
 
-    if (
-      statutoryPayment.status === "pending" &&
-      !statutoryPayment.transfer
-    ) {
+    if (statutoryPayment.status === "pending" && !statutoryPayment.transfer) {
       if (statutoryPayment.statutoryType === "pension") {
         options.push({
           label: "Pay",
@@ -125,7 +122,8 @@ export const useStatutoryPaymentsPageContext = () => {
             .checkPayPenStatus(statutoryPayment.id)
             .then((response) => {
               const status =
-                response.data?.meta?.paypen?.invoiceStatus || paypen.invoiceStatus;
+                response.data?.meta?.paypen?.invoiceStatus ||
+                paypen.invoiceStatus;
               snackbar({
                 open: true,
                 message: `PayPen invoice status: ${status || "unknown"}`,
@@ -174,9 +172,9 @@ export const useStatutoryPaymentsPageContext = () => {
             .map((p) => `${p.year}/${p.proRateMonth}`)
             .join(", "),
         },
-        { label: item.status },
+        { label: item.status, isStatus: true },
         { label: item.transfer?.id },
-        { label: item.transfer?.status },
+        { label: item.transfer?.status, isStatus: true },
         { label: moment(item.createdAt).format("MMMM DD, YYYY") },
       ],
       moreOptions: getStatutoryPaymentOptions(item),
