@@ -11,6 +11,7 @@ import { ReactComponent as CompaniesIcon } from "../../assets/icons/companies.sv
 import { ReactComponent as StatutoryPaymentsIcon } from "../../assets/icons/statutory-payments.svg";
 import { ReactComponent as DemoBookingsIcon } from "../../assets/icons/demo-bookings.svg";
 import { ReactComponent as Logo } from "../../assets/svgs/logo-text.svg";
+import { NavIcon } from "../../look/nav-icon.component";
 import { Util } from "../../helpers/util/util";
 import { useAppDispatch } from "../../state/hooks";
 import { logOut } from "../../state/reducers/user/user.reducer";
@@ -35,7 +36,7 @@ export const SideBar = () => {
             to="/"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <OverviewIcon />
+            <NavIcon name="overview" legacy={OverviewIcon} />
             <Typography component="span">Overview</Typography>
           </NavLink>
 
@@ -43,7 +44,7 @@ export const SideBar = () => {
             to="/payrolls"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <PayrollsIcon />
+            <NavIcon name="payrolls" legacy={PayrollsIcon} />
             <Typography component="span">Payrolls</Typography>
           </NavLink>
 
@@ -51,7 +52,7 @@ export const SideBar = () => {
             to="/payroll-employees"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <PayrollEmployeesIcon />
+            <NavIcon name="payrollEmployees" legacy={PayrollEmployeesIcon} />
             <Typography component="span">Payroll employees</Typography>
           </NavLink>
 
@@ -59,7 +60,7 @@ export const SideBar = () => {
             to="/transfers"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <TransfersIcon />
+            <NavIcon name="transfers" legacy={TransfersIcon} />
             <Typography component="span">Transfers</Typography>
           </NavLink>
 
@@ -67,7 +68,7 @@ export const SideBar = () => {
             to="/users"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <UsersIcon />
+            <NavIcon name="users" legacy={UsersIcon} />
             <Typography component="span">Users</Typography>
           </NavLink>
 
@@ -75,7 +76,7 @@ export const SideBar = () => {
             to="/invites"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <SignupInvitesIcon />
+            <NavIcon name="signupInvites" legacy={SignupInvitesIcon} />
             <Typography component="span">Signup Invites</Typography>
           </NavLink>
 
@@ -83,7 +84,7 @@ export const SideBar = () => {
             to="/companies"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <CompaniesIcon />
+            <NavIcon name="companies" legacy={CompaniesIcon} />
             <Typography component="span">Companies</Typography>
           </NavLink>
 
@@ -91,7 +92,7 @@ export const SideBar = () => {
             to="/statutory-payments"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <StatutoryPaymentsIcon />
+            <NavIcon name="statutoryPayments" legacy={StatutoryPaymentsIcon} />
             <Typography component="span">Statutory Payments</Typography>
           </NavLink>
 
@@ -99,7 +100,7 @@ export const SideBar = () => {
             to="/demo-bookings"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <DemoBookingsIcon />
+            <NavIcon name="demoBookings" legacy={DemoBookingsIcon} />
             <Typography component="span">Demo Bookings</Typography>
           </NavLink>
         </section>

@@ -28,7 +28,10 @@ const files = (folder: string): string[] =>
 it("screens use the names, never a typed-in color", () => {
   const typed = files(SRC)
     .filter((file) => /\.(tsx?|css)$/.test(file))
-    .filter((file) => !/\.test\.|^tokens\.css$|theme-options\.ts$/.test(file))
+    .filter(
+      (file) =>
+        !/\.test\.|^(look\/modern-)?tokens\.css$|theme-options\.ts$/.test(file)
+    )
     .flatMap((file) =>
       (
         read(file).match(/#([0-9a-f]{6}|[0-9a-f]{3})\b|\b(rgb|hsl)a?\(/gi) || []
