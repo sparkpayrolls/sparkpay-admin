@@ -49,7 +49,7 @@ export const FeatureDecision = (props: Props) => {
         </FormLabel>
         {row.isSettled ? (
           <Typography variant="body2" color="text.secondary">
-            On already, so there is nothing to decide.
+            On already, so there is nothing to decide. It stays on.
           </Typography>
         ) : (
           <RadioGroup
@@ -75,7 +75,7 @@ export const FeatureDecision = (props: Props) => {
           nothing more to pay.
         </Typography>
       )}
-      {on && !state.inPlan && addon && (
+      {on && !row.isSettled && !state.inPlan && addon && (
         <Typography variant="body2" color="text.secondary">
           Already added at {addon.priceLabel}, but switched off. It goes on at
           that price.

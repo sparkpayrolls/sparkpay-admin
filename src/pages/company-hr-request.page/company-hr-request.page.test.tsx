@@ -257,6 +257,38 @@ describe("the request", () => {
   });
 });
 
+it("keeps what a half-saved answer already switched on", async () => {
+  requests.decide.mockResolvedValue({});
+  // the save stopped after Claims
+  await show(
+    view({
+      addons: [addon("claims")],
+      features: [
+        { ...claims, isOn: true, needs: [] },
+        feature("documents", { asked: true }),
+      ],
+    })
+  );
+  expect(
+    within(group("Claims")).getByText(/^On already.*It stays on\.$/)
+  ).toBeInTheDocument();
+  expect(within(group("Claims")).queryByRole("radio")).toBeNull();
+  expect(screen.queryByText(/but switched off/)).toBeNull();
+  choose("Documents", "Not now");
+  save();
+
+  await waitFor(() =>
+    expect(requests.decide).toHaveBeenCalledWith("r1", {
+      version: 3,
+      features: [
+        { feature: "claims", on: true },
+        { feature: "documents", on: false },
+      ],
+    })
+  );
+  await answered();
+});
+
 describe("when someone else was faster", () => {
   const conflict = new HttpError("We could not complete this.", 409, {});
 
@@ -396,13 +428,13 @@ describe("without a request", () => {
   });
 
   it.each([
-    [2, /has 2 Company Loans still running/],
+    [2, /has 2 staff loans still running/],
     // a server that does not say
-    [undefined, /may have Company Loans still running/],
+    [undefined, /may have staff loans still running/],
   ])("ends loans only once %p running loans are decided", async (runningLoans, words) => {
     api.endAddon.mockResolvedValue({});
     await show(view({ request: null, addons: [addon("loans")], runningLoans }));
-    fireEvent.click(screen.getByRole("button", { name: "End Company Loan" }));
+    fireEvent.click(screen.getByRole("button", { name: "End Staff Loans" }));
     const dialog = await screen.findByRole("dialog");
     const end = () =>
       fireEvent.click(

@@ -58,7 +58,7 @@ export const useDecision = (view: CompanyHrRequest | null) => {
 
     return {
       state,
-      on: isSettled ? false : edit.on,
+      on: isSettled || edit.on,
       draft,
       price: "price" in read ? read.price : null,
       addon,
@@ -80,8 +80,9 @@ export const useDecision = (view: CompanyHrRequest | null) => {
       if (on === undefined) {
         found[feature] = { choice: "Choose Switch on or Not now." };
       }
-      if (!on || isSettled) return { feature, on: false };
-      // the plan, or the price agreed before, already covers it
+      if (!on) return { feature, on: false };
+      // The plan, or the price agreed before, already covers it. This keeps a
+      // feature that is on already: "off" would end one a stopped save added.
       if (state.inPlan || addon) return { feature, on: true };
       if (!price) {
         const read = readPrice(draft);
