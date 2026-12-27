@@ -140,6 +140,8 @@ const KNOWN_MESSAGES: Known[] = [
     /^This company has \d+ (Company|Staff) Loans? still running\. Decide what happens to (it|them) before ending [A-Za-z ]{1,40}, then confirm\.$/i,
     ([text]) => text,
   ],
+  [/^The price changed since you opened this page\. Refresh and look again\.$/i, ([text]) => text],
+  [/^This is already the price\.?$/i, "This is already the price."],
   [/^This bill is already marked paid or cancelled\.$/i, ([text]) => text],
   [/^The day it was paid cannot be in the future\.$/i, ([text]) => text],
   [/^Type a price for [A-Za-z ]{1,40}\. Use 0 if it is free\.$/i, ([text]) => text],

@@ -37,6 +37,25 @@ export type HrPlanBody = {
 
 export type PriceModel = "per_employee" | "flat";
 
+/** A price that is agreed but has not started. */
+export type ComingHrPrice = {
+  priceModel: PriceModel;
+  amountKobo: number;
+  priceLabel: string;
+  /** The day it starts. */
+  from: string;
+};
+
+/** B-03: what one company pays from today or from the 1st of a month. */
+export type ChangeHrPriceBody = {
+  priceModel: PriceModel;
+  amountKobo: number;
+  /** YYYY-MM, or null for today. */
+  startMonth: string | null;
+  /** The price on the screen, so a colleague's change is not lost. */
+  current: { priceModel: PriceModel; amountKobo: number };
+};
+
 export type SubscriptionStatus = "scheduled" | "active" | "ended" | "cancelled";
 
 export type HrSubscription = {
@@ -48,6 +67,8 @@ export type HrSubscription = {
   amountKobo: number;
   currency: string;
   priceLabel: string;
+  /** Left out by a server that cannot change a price. */
+  nextPrice?: ComingHrPrice | null;
   startDate: string;
   endDate: string | null;
   status: SubscriptionStatus;

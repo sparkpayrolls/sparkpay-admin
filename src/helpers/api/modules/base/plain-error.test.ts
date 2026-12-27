@@ -124,6 +124,8 @@ describe("messages about charging for HR (B-03)", () => {
     "Someone else added Ask HR at the same moment. Refresh to see its price.",
     "Someone else changed this price at the same moment. Check it and try again.",
     "This bill is already marked paid or cancelled.",
+    "The price changed since you opened this page. Refresh and look again.",
+    "This is already the price.",
   ])("shows the API's own sentence: %s", (message) => {
     expect(words({ status: 409, message })).toBe(message);
   });

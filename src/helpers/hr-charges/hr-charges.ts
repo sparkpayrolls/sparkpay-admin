@@ -59,6 +59,31 @@ export const monthLabel = (month: string) =>
 
 export const formatDay = (date: string) => moment(date).format("MMMM D, YYYY");
 
+/** The day in Nigeria a price starts, for example "1 February 2027". */
+export const startDay = (from: string) =>
+  moment(lagosDay(from)).format("D MMMM YYYY");
+
+/**
+ * The months a new price can start in, soonest first: the next 12, and none
+ * that starts when the feature or plan has ended.
+ */
+export const startMonths = (endDate: string | null, now: Date = new Date()) => {
+  const thisMonth = moment(`${lagosToday(now).slice(0, 7)}-01`);
+
+  return Array.from({ length: 12 }, (_, ahead) =>
+    thisMonth
+      .clone()
+      .add(ahead + 1, "months")
+      .format("YYYY-MM")
+  ).filter(
+    (month) =>
+      !endDate || new Date(`${month}-01T00:00:00+01:00`) < new Date(endDate)
+  );
+};
+
+export const isSamePrice = (one: HrPrice, other: HrPrice) =>
+  one.priceModel === other.priceModel && one.amountKobo === other.amountKobo;
+
 /** The months that can have bills, newest first: never the one still running. */
 export const billMonths = (count = 24, now: Date = new Date()) => {
   const thisMonth = moment(`${lagosToday(now).slice(0, 7)}-01`);

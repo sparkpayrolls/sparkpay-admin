@@ -15,6 +15,7 @@ import {
   HrAddon,
   HrFeatureState,
 } from "../../helpers/api/modules/hr-charges/types";
+import { startDay, startMonths } from "../../helpers/hr-charges/hr-charges";
 import hrRequestCount from "../../state/reducers/hr-request-count/hr-request-count.reducer";
 import userReducer from "../../state/reducers/user/user.reducer";
 import { CompanyHrRequestView } from "./company-hr-request.page";
@@ -25,6 +26,8 @@ jest.mock("../../helpers/api/api", () => ({
       getCompanyRequest: jest.fn(),
       addAddon: jest.fn(),
       endAddon: jest.fn(),
+      changeAddonPrice: jest.fn(),
+      takeBackAddonPrice: jest.fn(),
       getBills: jest.fn(),
     },
     hrSuiteRequests: { count: jest.fn(), decide: jest.fn() },
@@ -461,5 +464,200 @@ describe("without a request", () => {
       })
     );
     await waitFor(() => expect(api.getCompanyRequest).toHaveBeenCalledTimes(2));
+  });
+});
+
+describe("changing a price", () => {
+  const perEmployee = {
+    ...addon("claims"),
+    priceModel: "per_employee" as const,
+    amountKobo: 20000,
+    priceLabel: "₦200.00 per employee per month",
+    nextPrice: null,
+  };
+  const flat = { ...addon("claims"), nextPrice: null };
+  const next = {
+    priceModel: "per_employee" as const,
+    amountKobo: 40000,
+    priceLabel: "₦400.00 per employee per month",
+    from: "2027-01-31T23:00:00.000Z",
+  };
+  const having = (one: HrAddon) => view({ request: null, addons: [one] });
+  const openDialog = async (one: HrAddon) => {
+    await show(having(one));
+    fireEvent.click(screen.getByRole("button", { name: "Change price: Claims" }));
+
+    return screen.findByRole("dialog");
+  };
+  const type = (dialog: HTMLElement, amount: string) =>
+    fireEvent.change(within(dialog).getByLabelText("Price in naira for Claims"), {
+      target: { value: amount },
+    });
+  const send = (dialog: HTMLElement) =>
+    fireEvent.click(within(dialog).getByRole("button", { name: "Change price" }));
+  const reloaded = () =>
+    waitFor(() => expect(api.getCompanyRequest).toHaveBeenCalledTimes(2));
+
+  it("shows a month before and after per employee, and starts today", async () => {
+    api.changeAddonPrice.mockResolvedValue({});
+    const dialog = await openDialog(perEmployee);
+    expect(
+      within(dialog).getByText("Price now: ₦200.00 per employee per month")
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText(/can open Payroll are emailed/)).toBeInTheDocument();
+    type(dialog, "400");
+    expect(within(dialog).getByText("Before: ₦10,000.00 a month.")).toBeInTheDocument();
+    expect(within(dialog).getByText("After: ₦20,000.00 a month.")).toBeInTheDocument();
+    send(dialog);
+
+    await waitFor(() =>
+      expect(api.changeAddonPrice).toHaveBeenCalledWith("c1", "a1", {
+        priceModel: "per_employee",
+        amountKobo: 40000,
+        startMonth: null,
+        current: { priceModel: "per_employee", amountKobo: 20000 },
+      })
+    );
+    await reloaded();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("does the same for a flat price, from the 1st of a coming month", async () => {
+    api.changeAddonPrice.mockResolvedValue({});
+    const dialog = await openDialog(flat);
+    const month = startMonths(null)[1];
+    type(dialog, "2,500");
+    fireEvent.change(within(dialog).getByLabelText("Starts"), {
+      target: { value: month },
+    });
+    expect(
+      within(dialog).getByRole("option", { name: startDay(`${month}-01`) })
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText("Before: ₦1,000.00 a month.")).toBeInTheDocument();
+    expect(within(dialog).getByText("After: ₦2,500.00 a month.")).toBeInTheDocument();
+    send(dialog);
+
+    await waitFor(() =>
+      expect(api.changeAddonPrice).toHaveBeenCalledWith("c1", "a1", {
+        priceModel: "flat",
+        amountKobo: 250000,
+        startMonth: month,
+        current: { priceModel: "flat", amountKobo: 100000 },
+      })
+    );
+    await reloaded();
+  });
+
+  it("needs a price, and one that is new", async () => {
+    const dialog = await openDialog(flat);
+    send(dialog);
+    expect(within(dialog).getByText("This is already the price.")).toBeInTheDocument();
+    type(dialog, "");
+    send(dialog);
+    expect(
+      within(dialog).getByText("Enter a price. Use 0 if it is free.")
+    ).toBeInTheDocument();
+    expect(api.changeAddonPrice).not.toHaveBeenCalled();
+  });
+
+  it("loads the price again when it moved, and keeps what was typed", async () => {
+    const dialog = await openDialog(perEmployee);
+    const month = startMonths(null)[0];
+    type(dialog, "400");
+    fireEvent.change(within(dialog).getByLabelText("Starts"), {
+      target: { value: month },
+    });
+    api.changeAddonPrice
+      .mockRejectedValueOnce(
+        new HttpError(
+          "The price changed since you opened this page. Refresh and look again.",
+          409,
+          {}
+        )
+      )
+      .mockResolvedValue({});
+    api.getCompanyRequest.mockResolvedValueOnce({
+      data: having({
+        ...perEmployee,
+        amountKobo: 30000,
+        priceLabel: "₦300.00 per employee per month",
+      }),
+    });
+    send(dialog);
+
+    expect(
+      await within(dialog).findByText(/The price changed since you opened this page/)
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByText("Price now: ₦300.00 per employee per month")
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText("Before: ₦15,000.00 a month.")).toBeInTheDocument();
+    expect(within(dialog).getByLabelText("Price in naira for Claims")).toHaveValue(
+      "400"
+    );
+    expect(within(dialog).getByLabelText("Starts")).toHaveValue(month);
+
+    send(dialog);
+    await waitFor(() =>
+      expect(api.changeAddonPrice).toHaveBeenLastCalledWith("c1", "a1", {
+        priceModel: "per_employee",
+        amountKobo: 40000,
+        startMonth: month,
+        current: { priceModel: "per_employee", amountKobo: 30000 },
+      })
+    );
+    await waitFor(() => expect(api.getCompanyRequest).toHaveBeenCalledTimes(3));
+  });
+
+  it("shows a coming price, says a new change replaces it, and takes it back", async () => {
+    api.takeBackAddonPrice.mockResolvedValue({});
+    let dialog = await openDialog({ ...perEmployee, nextPrice: next });
+    expect(
+      screen.getByText("₦400.00 per employee per month from 1 February 2027")
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText(/Saving replaces that change/)).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Go back" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
+    fireEvent.click(screen.getByRole("button", { name: /^Take back/ }));
+    dialog = await screen.findByRole("dialog");
+    expect(
+      within(dialog).getByText(/The price stays ₦200.00 per employee per month/)
+    ).toBeInTheDocument();
+    expect(api.takeBackAddonPrice).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Take back" }));
+
+    await waitFor(() =>
+      expect(api.takeBackAddonPrice).toHaveBeenCalledWith("c1", "a1")
+    );
+    await reloaded();
+  });
+
+  it("says why a price could not be taken back, once it has started", async () => {
+    await show(having({ ...perEmployee, nextPrice: next }));
+    api.takeBackAddonPrice.mockRejectedValue(
+      new HttpError("We could not complete this.", 409, {})
+    );
+    api.getCompanyRequest.mockResolvedValueOnce({ data: having(perEmployee) });
+    fireEvent.click(screen.getByRole("button", { name: /^Take back/ }));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Take back" }));
+
+    expect(
+      await within(dialog).findByText(/^Change not taken back/)
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/from 1 February 2027$/)).toBeNull();
+  });
+
+  it.each<[string, HrAddon]>([
+    ["with an older server", addon("claims")],
+    ["for one that ended", { ...perEmployee, status: "ended" }],
+  ])("offers no change %s", async (_when, one) => {
+    await show(having(one));
+    expect(screen.getByRole("table", { name: "Added features" })).toHaveTextContent(
+      one.priceLabel
+    );
+    expect(screen.queryByRole("button", { name: /^Change price/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Take back/ })).toBeNull();
   });
 });

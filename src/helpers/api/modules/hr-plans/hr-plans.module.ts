@@ -3,6 +3,7 @@ import { ApiResponse } from "../../types";
 import { BaseModule } from "../base/base.module";
 import {
   AssignHrPlanBody,
+  ChangeHrPriceBody,
   CompanyHrPlan,
   EndHrPlanBody,
   HrPlan,
@@ -44,6 +45,24 @@ export class HrPlansModule extends BaseModule {
     return this.$post<ApiResponse<CompanyHrPlan>>(
       `/companies/${id(companyId)}/hr-plan`,
       body
+    );
+  }
+
+  changePrice(
+    companyId: string,
+    subscriptionId: string,
+    body: ChangeHrPriceBody
+  ) {
+    return this.$post<ApiResponse<CompanyHrPlan>>(
+      `/companies/${id(companyId)}/hr-plan/${id(subscriptionId)}/price`,
+      body
+    );
+  }
+
+  /** Takes back a price that has not started. */
+  takeBackPrice(companyId: string, subscriptionId: string) {
+    return this.$delete<ApiResponse<CompanyHrPlan>>(
+      `/companies/${id(companyId)}/hr-plan/${id(subscriptionId)}/price`
     );
   }
 

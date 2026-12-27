@@ -13,6 +13,11 @@ import Typography from "@mui/material/Typography";
 import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import {
+  ChangePriceDialog,
+  canChangePrice,
+} from "../../components/change-price.component/change-price.dialog";
+import { ComingPrice } from "../../components/change-price.component/coming-price.component";
 import { $api } from "../../helpers/api/api";
 import { HttpError } from "../../helpers/api/modules/base/http.error";
 import {
@@ -56,6 +61,10 @@ export function CompanyHrPlanView() {
   const [error, setError] = useState<string | null>(null);
   const [giving, setGiving] = useState(false);
   const [ending, setEnding] = useState<HrSubscription | null>(null);
+  /** Kept as it was opened, in case the plan is gone after a reload. */
+  const [pricing, setPricing] = useState<HrSubscription | null>(null);
+  /** undefined while we count, null when we could not. */
+  const [employees, setEmployees] = useState<number | null>();
   const companyName = view?.companyName || passedName || companyId;
 
   const load = useCallback(async () => {
@@ -79,10 +88,27 @@ export function CompanyHrPlanView() {
     load();
   }, [load]);
 
+  const openPricing = async (subscription: HrSubscription) => {
+    setPricing(subscription);
+    setEmployees(undefined);
+    try {
+      // the plan's own answer does not count employees
+      const { data } = await $api.hrCharges.getCompanyRequest(companyId);
+      setEmployees(data.activeEmployees);
+    } catch {
+      setEmployees(null);
+    }
+  };
+  // after a reload it shows the price of now
+  const priced =
+    pricing &&
+    (view?.history.find(({ id }) => id === pricing.id) ?? pricing);
+
   const saved = (message: string) => (data: CompanyHrPlan) => {
     setView(data);
     setGiving(false);
     setEnding(null);
+    setPricing(null);
     snackbar({ open: true, message, autoHideDuration: 3000 });
   };
 
@@ -169,6 +195,22 @@ export function CompanyHrPlanView() {
                     <Typography variant="body2">
                       {view.current.priceLabel}
                     </Typography>
+                    <ComingPrice
+                      next={view.current.nextPrice}
+                      name={view.current.planName}
+                      priceNow={view.current.priceLabel}
+                      takeBack={async () => {
+                        if (!view.current) return;
+                        const { data } = await $api.hrPlans.takeBackPrice(
+                          companyId,
+                          view.current.id
+                        );
+                        saved(`The plan keeps its price for ${companyName}`)(
+                          data
+                        );
+                      }}
+                      reload={load}
+                    />
                     <Typography variant="body2" color="text.secondary">
                       Since {when(view.current.startDate)}. Last day:{" "}
                       {lastDayText(view.current)}.
@@ -183,6 +225,15 @@ export function CompanyHrPlanView() {
                     )}
                   </Box>
                   <Box>
+                    {canChangePrice(view.current) && (
+                      <Button
+                        onClick={() =>
+                          view.current && openPricing(view.current)
+                        }
+                      >
+                        Change price
+                      </Button>
+                    )}
                     <Button
                       color="error"
                       onClick={() => setEnding(view.current)}
@@ -306,6 +357,24 @@ export function CompanyHrPlanView() {
         onClose={() => setGiving(false)}
         onSaved={saved(`Plan given to ${companyName}`)}
       />
+      {priced && (
+        <ChangePriceDialog
+          name={priced.planName}
+          companyName={companyName}
+          agreed={priced}
+          employees={employees}
+          change={async (body) => {
+            const { data } = await $api.hrPlans.changePrice(
+              companyId,
+              priced.id,
+              body
+            );
+            saved(`New plan price saved for ${companyName}`)(data);
+          }}
+          reload={load}
+          onClose={() => setPricing(null)}
+        />
+      )}
       <EndPlanDialog
         companyId={companyId}
         subscription={ending}

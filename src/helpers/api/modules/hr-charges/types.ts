@@ -1,4 +1,5 @@
 import {
+  ComingHrPrice,
   HrSubscription,
   PriceModel,
   SubscriptionStatus,
@@ -30,6 +31,8 @@ export type HrAddon = HrPrice & {
   id: string;
   feature: string;
   priceLabel: string;
+  /** Left out by a server that cannot change a price. */
+  nextPrice?: ComingHrPrice | null;
   startDate: string;
   endDate: string | null;
   status: SubscriptionStatus;
