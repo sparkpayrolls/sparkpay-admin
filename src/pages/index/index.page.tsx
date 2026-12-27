@@ -12,7 +12,11 @@ import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout
 import { Util } from "../../helpers/util/util";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { useIndexPageContext } from "./hooks";
-import { CountrySection, TrendingIcon } from "./components";
+import {
+  CountrySection,
+  TrendingIcon,
+  WaitingHrRequests,
+} from "./components";
 
 function _IndexPage() {
   const getDataRetrievalErrorHandler = (getData: () => unknown) => {
@@ -47,6 +51,8 @@ function _IndexPage() {
           <Typography variant="h3" component="h1" mb={3}>
             Overview
           </Typography>
+
+          <WaitingHrRequests />
 
           <Box display="flex" flexDirection="column" gap={4}>
             {data.map((point) => {

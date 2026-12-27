@@ -21,6 +21,9 @@ import DemoBookingsPage from "./pages/demo-bookings.page/demo-bookings.page";
 import HrRequestsPage from "./pages/hr-requests.page/hr-requests.page";
 import CompanyFeaturesPage from "./pages/company-features.page/company-features.page";
 import CompanyHrPlanPage from "./pages/company-hr-plan.page/company-hr-plan.page";
+import CompanyHrRequestPage from "./pages/company-hr-request.page/company-hr-request.page";
+import HrBillsPage from "./pages/hr-bills.page/hr-bills.page";
+import HrPricesPage from "./pages/hr-prices.page/hr-prices.page";
 import HrPlansPage from "./pages/hr-plans.page/hr-plans.page";
 
 function App() {
@@ -57,7 +60,13 @@ function App() {
               path="/companies/:companyId/hr-plan"
               element={<CompanyHrPlanPage />}
             />
+            <Route
+              path="/companies/:companyId/hr-request"
+              element={<CompanyHrRequestPage />}
+            />
             <Route path="/hr-plans" element={<HrPlansPage />} />
+            <Route path="/hr-prices" element={<HrPricesPage />} />
+            <Route path="/hr-bills" element={<HrBillsPage />} />
             <Route
               path="/payroll-employees"
               element={<PayrollTransfersPage />}

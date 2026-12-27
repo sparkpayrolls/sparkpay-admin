@@ -7,6 +7,10 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import TrendingDownIcon from "@mui/icons-material/TrendingDown";
 import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import Alert from "@mui/material/Alert";
+import Button from "@mui/material/Button";
+import { Link } from "react-router-dom";
+import { useAppSelector } from "../../state/hooks";
 import { IF } from "../../components/if.component/if.component";
 
 export const TrendingIcon = (props: { current: number; previous: number }) => {
@@ -32,6 +36,27 @@ export const TrendingIcon = (props: { current: number; previous: number }) => {
         </Box>
       </IF>
     </>
+  );
+};
+
+/** Says when companies wait for an answer. The menu asks for the count. */
+export const WaitingHrRequests = () => {
+  const waiting = useAppSelector((state) => state.hrRequestCount);
+  if (!waiting) return null;
+
+  return (
+    <Alert
+      severity="info"
+      sx={{ mb: 3 }}
+      action={
+        <Button component={Link} to="/hr-requests">
+          See requests
+        </Button>
+      }
+    >
+      {waiting === 1 ? "1 company is" : `${waiting} companies are`} waiting for
+      HR features
+    </Alert>
   );
 };
 

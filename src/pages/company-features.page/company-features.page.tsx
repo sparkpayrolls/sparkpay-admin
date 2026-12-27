@@ -44,7 +44,15 @@ function _CompanyFeaturesPage() {
           <Link to={`/companies/${companyId}/hr-plan`} state={{ companyName }}>
             HR plan
           </Link>{" "}
-          opens one.
+          or a feature added on its{" "}
+          <Link
+            to={`/companies/${companyId}/hr-request`}
+            state={{ companyName }}
+          >
+            HR request
+          </Link>{" "}
+          page opens one. A switch does not set a price: to charge for a
+          feature, add it there.
         </Typography>
 
         {error ? (

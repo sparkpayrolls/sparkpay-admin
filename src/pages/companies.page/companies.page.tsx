@@ -113,6 +113,14 @@ function _CompaniesPage() {
           },
         },
         {
+          label: "HR request and bills",
+          onClick() {
+            navigate(`/companies/${item.id}/hr-request`, {
+              state: { companyName: item.name },
+            });
+          },
+        },
+        {
           label: "HR plan",
           onClick() {
             navigate(`/companies/${item.id}/hr-plan`, {

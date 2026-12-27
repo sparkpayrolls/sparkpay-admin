@@ -109,6 +109,13 @@ export function CompanyHrPlanView() {
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
               <Button
                 component={Link}
+                to={`/companies/${companyId}/hr-request`}
+                state={{ companyName }}
+              >
+                HR request and bills
+              </Button>
+              <Button
+                component={Link}
                 to={`/companies/${companyId}/features`}
                 state={{ companyName }}
               >
