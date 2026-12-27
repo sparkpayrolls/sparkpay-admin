@@ -636,7 +636,11 @@ describe("changing a price", () => {
   it("says why a price could not be taken back, once it has started", async () => {
     await show(having({ ...perEmployee, nextPrice: next }));
     api.takeBackAddonPrice.mockRejectedValue(
-      new HttpError("We could not complete this.", 409, {})
+      new HttpError(
+        "There is no coming price to take back. Refresh to see the price now.",
+        409,
+        {}
+      )
     );
     api.getCompanyRequest.mockResolvedValueOnce({ data: having(perEmployee) });
     fireEvent.click(screen.getByRole("button", { name: /^Take back/ }));
@@ -644,7 +648,7 @@ describe("changing a price", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Take back" }));
 
     expect(
-      await within(dialog).findByText(/^Change not taken back/)
+      await within(dialog).findByText(/There is no coming price to take back/)
     ).toBeInTheDocument();
     expect(screen.queryByText(/from 1 February 2027$/)).toBeNull();
   });
