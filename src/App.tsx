@@ -20,6 +20,8 @@ import StatutoryPaymentsPage from "./pages/statutory-payments.page/statutory-pay
 import DemoBookingsPage from "./pages/demo-bookings.page/demo-bookings.page";
 import HrRequestsPage from "./pages/hr-requests.page/hr-requests.page";
 import CompanyFeaturesPage from "./pages/company-features.page/company-features.page";
+import CompanyHrPlanPage from "./pages/company-hr-plan.page/company-hr-plan.page";
+import HrPlansPage from "./pages/hr-plans.page/hr-plans.page";
 
 function App() {
   const { progress, SETUP_STEPS } = useAppContext();
@@ -51,6 +53,11 @@ function App() {
               path="/companies/:companyId/features"
               element={<CompanyFeaturesPage />}
             />
+            <Route
+              path="/companies/:companyId/hr-plan"
+              element={<CompanyHrPlanPage />}
+            />
+            <Route path="/hr-plans" element={<HrPlansPage />} />
             <Route
               path="/payroll-employees"
               element={<PayrollTransfersPage />}

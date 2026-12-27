@@ -1,0 +1,56 @@
+import { AxiosInstance } from "axios";
+import { ApiResponse } from "../../types";
+import { BaseModule } from "../base/base.module";
+import {
+  AssignHrPlanBody,
+  CompanyHrPlan,
+  EndHrPlanBody,
+  HrPlan,
+  HrPlanBody,
+  HrPlanDetails,
+} from "./types";
+
+const id = (value: string) => encodeURIComponent(value);
+
+/** HR plans and each organization's plan (backend task B-02). */
+export class HrPlansModule extends BaseModule {
+  constructor($axios: AxiosInstance) {
+    super($axios, "/app-admin");
+  }
+
+  listPlans() {
+    return this.$get<ApiResponse<HrPlan[]>>("/hr-plans");
+  }
+
+  getPlan(planId: string) {
+    return this.$get<ApiResponse<HrPlanDetails>>(`/hr-plans/${id(planId)}`);
+  }
+
+  createPlan(body: HrPlanBody) {
+    return this.$post<ApiResponse<HrPlan>>("/hr-plans", body);
+  }
+
+  updatePlan(planId: string, body: HrPlanBody) {
+    return this.$put<ApiResponse<HrPlan>>(`/hr-plans/${id(planId)}`, body);
+  }
+
+  getCompanyPlan(companyId: string) {
+    return this.$get<ApiResponse<CompanyHrPlan>>(
+      `/companies/${id(companyId)}/hr-plan`
+    );
+  }
+
+  assignPlan(companyId: string, body: AssignHrPlanBody) {
+    return this.$post<ApiResponse<CompanyHrPlan>>(
+      `/companies/${id(companyId)}/hr-plan`,
+      body
+    );
+  }
+
+  endPlan(companyId: string, subscriptionId: string, body: EndHrPlanBody) {
+    return this.$post<ApiResponse<CompanyHrPlan>>(
+      `/companies/${id(companyId)}/hr-plan/${id(subscriptionId)}/end`,
+      body
+    );
+  }
+}
