@@ -48,7 +48,7 @@ beforeEach(() => {
         {
           id: "h1",
           feature: "claims",
-          changedBy: "staff-1",
+          changedBy: "Bola Staff",
           before: null,
           after: perEmployee,
           createdAt: "2027-01-05T10:00:00.000Z",
@@ -68,7 +68,7 @@ it("shows each price, and never calls a missing one free", async () => {
   const history = screen.getByRole("table", { name: "Change history" });
   expect(within(history).getByText(/January 5, 2027/)).toBeInTheDocument();
   expect(within(history).getByText("No price set")).toBeInTheDocument();
-  expect(within(history).getByText("staff-1")).toBeInTheDocument();
+  expect(within(history).getByText("Bola Staff")).toBeInTheDocument();
 });
 
 it("sets a price only once one is typed", async () => {

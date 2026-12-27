@@ -16,7 +16,8 @@ export type HrFeaturePrice = { feature: string; price: HrPrice | null };
 export type HrPriceChange = {
   id: string;
   feature: string;
-  changedBy: string;
+  /** their name, or null when the account is gone */
+  changedBy: string | null;
   before: HrPrice | null;
   after: HrPrice | null;
   createdAt: string | null;

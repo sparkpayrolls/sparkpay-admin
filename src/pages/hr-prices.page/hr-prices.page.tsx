@@ -163,7 +163,7 @@ export function HrPricesView() {
                       <TableCell>{priceText(change.before)}</TableCell>
                       <TableCell>{priceText(change.after)}</TableCell>
                       <TableCell sx={{ overflowWrap: "anywhere" }}>
-                        {change.changedBy}
+                        {change.changedBy ?? "Not known"}
                       </TableCell>
                     </TableRow>
                   ))}
