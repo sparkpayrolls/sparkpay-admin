@@ -70,7 +70,7 @@ export const FundCompanyWalletModal = NiceModal.create(
         {(modal) => (
           <Box sx={{ p: 3, minHeight: "60vh" }}>
             {/* Company Information */}
-            <Paper sx={{ p: 3, mb: 3, bgcolor: "var(--canvas)" }}>
+            <Paper sx={{ p: 3, mb: 3, bgcolor: "var(--card-muted)" }}>
               <Typography variant="h6" gutterBottom>
                 Company Details
               </Typography>

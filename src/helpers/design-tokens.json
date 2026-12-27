@@ -24,10 +24,10 @@
    {
     "name": "canvas",
     "value": {
-     "light": "#f7f9fb",
+     "light": "#eff3f9",
      "dark": "#1a2033"
     },
-    "usage": "Side menu, number cards, table headings, form boxes and side panel headings."
+    "usage": "Side menu, side panel headings and the login card in dark. Modern look (V-18)."
    },
    {
     "name": "surface-raised",
@@ -36,6 +36,22 @@
      "dark": "#212941"
     },
     "usage": "Things that float above the page: menus, pop-ups and side panels."
+   },
+   {
+    "name": "card-muted",
+    "value": {
+     "light": "#f7f9fb",
+     "dark": "#212941"
+    },
+    "usage": "Pale grey number cards, as in the Legacy look (V-18). Dark uses the surface-raised value."
+   },
+   {
+    "name": "table-head",
+    "value": {
+     "light": "#f7f9fb",
+     "dark": "#212941"
+    },
+    "usage": "Heading row of every table, as in the Legacy look (V-18). Same values as card-muted."
    },
    {
     "name": "hover",
@@ -88,8 +104,8 @@
    {
     "name": "title",
     "value": {
-     "light": "#0e347e",
-     "dark": "#dbe5ff"
+     "light": "#0b2253",
+     "dark": "#eef2fb"
     },
     "usage": "Page titles and card titles."
    },
@@ -104,7 +120,7 @@
    {
     "name": "text",
     "value": {
-     "light": "#5c6884",
+     "light": "#526079",
      "dark": "#a9b4cc"
     },
     "usage": "Second-level text: labels, table headings, dates. Darker than the old #6d7a98, which was too faint to read on white (4.3 to 1)."
@@ -112,7 +128,7 @@
    {
     "name": "muted",
     "value": {
-     "light": "#677389",
+     "light": "#57647c",
      "dark": "#8f9bb5"
     },
     "usage": "Hints and placeholders. Replaces #9da9b3 for words (it was 2.4 to 1)."
@@ -128,7 +144,7 @@
    {
     "name": "line",
     "value": {
-     "light": "#eaedf4",
+     "light": "#e3e9f1",
      "dark": "#262e47"
     },
     "usage": "Lines between table rows."
@@ -136,7 +152,7 @@
    {
     "name": "line-strong",
     "value": {
-     "light": "#dde5ee",
+     "light": "#e3e9f1",
      "dark": "#2e3753"
     },
     "usage": "Card borders and dividers."
@@ -144,7 +160,7 @@
    {
     "name": "field",
     "value": {
-     "light": "#d7dce0",
+     "light": "#c5cfdd",
      "dark": "#66718f"
     },
     "usage": "Border of the second button, search box and select. In light it is decoration: the words carry the meaning."

@@ -39,6 +39,16 @@
         document.documentElement.setAttribute("data-theme", choice);
       })();
     </script>
+    <style>
+      /* The page color before the styles load: surface in src/tokens.css */
+      html {
+        background: #ffffff;
+      }
+      html[data-theme="dark"] {
+        background: #101522;
+        color-scheme: dark;
+      }
+    </style>
     <title>SparkPay Admin</title>
   </head>
   <body>

@@ -114,7 +114,7 @@ export function CompanyHrPlanView() {
 
   return (
     <DashboardLayout loading={loading}>
-      <Box sx={{ p: 2 }}>
+      <Box sx={{ p: { xs: 2, sm: 3 } }}>
         <Button component={Link} to="/companies" sx={{ mb: 2 }}>
           Back to companies
         </Button>

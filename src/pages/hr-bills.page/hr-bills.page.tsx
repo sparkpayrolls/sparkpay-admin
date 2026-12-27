@@ -54,7 +54,7 @@ export function HrBillsView() {
 
   return (
     <DashboardLayout loading={loading}>
-      <Box sx={{ p: 2 }}>
+      <Box sx={{ p: { xs: 2, sm: 3 } }}>
         <Typography variant="h5" component="h1" gutterBottom>
           HR bills
         </Typography>

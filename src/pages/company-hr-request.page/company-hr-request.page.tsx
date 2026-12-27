@@ -153,7 +153,7 @@ export function CompanyHrRequestView() {
 
   return (
     <DashboardLayout loading={loading}>
-      <Box sx={{ p: 2 }}>
+      <Box sx={{ p: { xs: 2, sm: 3 } }}>
         <Button component={Link} to="/hr-requests" sx={{ mb: 2 }}>
           Back to HR requests
         </Button>

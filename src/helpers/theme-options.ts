@@ -73,7 +73,7 @@ export const themeOptions = (mode: ThemeMode): ThemeOptions => {
       // page titles
       h3: {
         fontSize: "1.75rem",
-        fontWeight: 500,
+        fontWeight: 700,
         lineHeight: "2rem",
         letterSpacing: "-0.01em",
         color: "var(--title)",
@@ -179,6 +179,15 @@ export const themeOptions = (mode: ThemeMode): ThemeOptions => {
             color: "var(--on-brand)",
             "&:hover": { backgroundColor: "var(--error-solid)" },
           },
+          // Modern second button: a quiet outline with heading words
+          outlinedPrimary: {
+            borderColor: "var(--field)",
+            color: "var(--heading)",
+            "&:hover": {
+              borderColor: "var(--heading)",
+              backgroundColor: "transparent",
+            },
+          },
           contained: {
             "&.Mui-disabled": {
               backgroundColor: "var(--neutral-background)",
@@ -189,11 +198,12 @@ export const themeOptions = (mode: ThemeMode): ThemeOptions => {
       },
       MuiOutlinedInput: {
         styleOverrides: {
+          // Modern form boxes: the page's own background, a clear outline
           root: {
-            borderRadius: radius.small,
-            backgroundColor: "var(--canvas)",
+            borderRadius: radius.medium,
+            backgroundColor: "var(--surface)",
             "&:hover .MuiOutlinedInput-notchedOutline": {
-              borderColor: "var(--field)",
+              borderColor: "var(--heading)",
             },
             "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
               borderColor: "var(--focus)",
@@ -203,7 +213,7 @@ export const themeOptions = (mode: ThemeMode): ThemeOptions => {
               borderColor: "var(--error-text)",
             },
           },
-          notchedOutline: { borderColor: "var(--line-strong)" },
+          notchedOutline: { borderColor: "var(--field)" },
           input: {
             "&::placeholder": { color: "var(--muted)", opacity: 1 },
           },
@@ -278,13 +288,16 @@ export const themeOptions = (mode: ThemeMode): ThemeOptions => {
             fontVariantNumeric: "tabular-nums",
             borderBottom: "1px solid var(--line)",
           },
+          // Legacy tables: a pale grey heading row and thin lines between rows
           head: {
-            backgroundColor: "var(--canvas)",
+            backgroundColor: "var(--table-head)",
             color: "var(--text)",
             fontWeight: 500,
             borderBottom: 0,
           },
-          stickyHeader: { backgroundColor: "var(--canvas)" },
+          stickyHeader: { backgroundColor: "var(--table-head)" },
+          // the same roomy rows in the smaller tables
+          sizeSmall: { padding: "14px 16px" },
           body: { color: "var(--heading)" },
         },
       },

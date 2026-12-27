@@ -6,15 +6,9 @@ import { PersistGate } from "redux-persist/integration/react";
 import App from "./App";
 import "./tokens.css";
 import "./index.css";
-import "./look/modern-tokens.css";
-import "./look/modern.css";
-import { applyLook } from "./look/look";
-import { LookTabs } from "./look/look-tabs.component";
 import reportWebVitals from "./reportWebVitals";
 import { store } from "./state/store";
 import { AppThemeProvider } from "./theme/theme";
-
-applyLook();
 
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement
@@ -26,7 +20,6 @@ root.render(
       <PersistGate loading={null} persistor={persistStore(store)}>
         <AppThemeProvider>
           <App />
-          <LookTabs />
         </AppThemeProvider>
       </PersistGate>
     </Provider>
