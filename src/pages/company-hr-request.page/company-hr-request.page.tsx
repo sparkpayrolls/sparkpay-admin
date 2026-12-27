@@ -267,10 +267,11 @@ export function CompanyHrRequestView() {
                             next={addon.nextPrice}
                             name={moduleLabel(addon.feature)}
                             priceNow={addon.priceLabel}
-                            takeBack={async () => {
+                            takeBack={async (next) => {
                               await $api.hrCharges.takeBackAddonPrice(
                                 companyId,
-                                addon.id
+                                addon.id,
+                                next
                               );
                               saved(
                                 `${moduleLabel(

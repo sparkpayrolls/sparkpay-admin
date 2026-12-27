@@ -46,6 +46,9 @@ export type ComingHrPrice = {
   from: string;
 };
 
+/** The coming price on the screen, with `from` just as the server sent it. */
+export type ComingHrPriceSeen = Omit<ComingHrPrice, "priceLabel">;
+
 /** B-03: what one company pays from today or from the 1st of a month. */
 export type ChangeHrPriceBody = {
   priceModel: PriceModel;
@@ -54,6 +57,7 @@ export type ChangeHrPriceBody = {
   startMonth: string | null;
   /** The price on the screen, so a colleague's change is not lost. */
   current: { priceModel: PriceModel; amountKobo: number };
+  next: ComingHrPriceSeen | null;
 };
 
 export type SubscriptionStatus = "scheduled" | "active" | "ended" | "cancelled";

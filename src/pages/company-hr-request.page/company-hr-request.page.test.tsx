@@ -482,6 +482,23 @@ describe("changing a price", () => {
     priceLabel: "₦400.00 per employee per month",
     from: "2027-01-31T23:00:00.000Z",
   };
+  /** What is sent back of it: `from` untouched, and no label. */
+  const seen = {
+    priceModel: "per_employee",
+    amountKobo: 40000,
+    from: "2027-01-31T23:00:00.000Z",
+  };
+  const later = {
+    ...next,
+    amountKobo: 50000,
+    priceLabel: "₦500.00 per employee per month",
+    from: "2027-02-28T23:00:00.000Z",
+  };
+  const moved = new HttpError(
+    "The price changed since you opened this page. Refresh and look again.",
+    409,
+    {}
+  );
   const having = (one: HrAddon) => view({ request: null, addons: [one] });
   const openDialog = async (one: HrAddon) => {
     await show(having(one));
@@ -516,6 +533,7 @@ describe("changing a price", () => {
         amountKobo: 40000,
         startMonth: null,
         current: { priceModel: "per_employee", amountKobo: 20000 },
+        next: null,
       })
     );
     await reloaded();
@@ -543,6 +561,7 @@ describe("changing a price", () => {
         amountKobo: 250000,
         startMonth: month,
         current: { priceModel: "flat", amountKobo: 100000 },
+        next: null,
       })
     );
     await reloaded();
@@ -604,6 +623,7 @@ describe("changing a price", () => {
         amountKobo: 40000,
         startMonth: month,
         current: { priceModel: "per_employee", amountKobo: 30000 },
+        next: null,
       })
     );
     await waitFor(() => expect(api.getCompanyRequest).toHaveBeenCalledTimes(3));
@@ -628,7 +648,7 @@ describe("changing a price", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Take back" }));
 
     await waitFor(() =>
-      expect(api.takeBackAddonPrice).toHaveBeenCalledWith("c1", "a1")
+      expect(api.takeBackAddonPrice).toHaveBeenCalledWith("c1", "a1", seen)
     );
     await reloaded();
   });
@@ -651,6 +671,93 @@ describe("changing a price", () => {
       await within(dialog).findByText(/There is no coming price to take back/)
     ).toBeInTheDocument();
     expect(screen.queryByText(/from 1 February 2027$/)).toBeNull();
+    // nothing is left to take back
+    expect(
+      within(dialog).getByText(
+        "No new price is coming. The price is ₦200.00 per employee per month."
+      )
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).queryByRole("button", { name: "Take back" })
+    ).toBeNull();
+  });
+
+  it("asks again before it takes back a colleague's coming price", async () => {
+    await show(having({ ...perEmployee, nextPrice: next }));
+    api.takeBackAddonPrice.mockRejectedValueOnce(moved).mockResolvedValue({});
+    api.getCompanyRequest.mockResolvedValueOnce({
+      data: having({ ...perEmployee, nextPrice: later }),
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Take back/ }));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Take back" }));
+
+    expect(
+      await within(dialog).findByText(/The price changed since you opened/)
+    ).toBeInTheDocument();
+    expect(
+      within(dialog).getByText(
+        /^₦500.00 per employee per month will not start on 1 March 2027/
+      )
+    ).toBeInTheDocument();
+    expect(api.takeBackAddonPrice).toHaveBeenCalledTimes(1);
+    expect(api.takeBackAddonPrice).toHaveBeenCalledWith("c1", "a1", seen);
+
+    fireEvent.click(within(dialog).getByRole("button", { name: "Take back" }));
+    await waitFor(() =>
+      expect(api.takeBackAddonPrice).toHaveBeenLastCalledWith("c1", "a1", {
+        priceModel: "per_employee",
+        amountKobo: 50000,
+        from: later.from,
+      })
+    );
+    await waitFor(() => expect(api.getCompanyRequest).toHaveBeenCalledTimes(3));
+  });
+
+  it("does not replace a coming price that staff have not seen", async () => {
+    const dialog = await openDialog({ ...perEmployee, nextPrice: next });
+    type(dialog, "350");
+    api.changeAddonPrice.mockRejectedValueOnce(moved).mockResolvedValue({});
+    api.getCompanyRequest.mockResolvedValueOnce({
+      data: having({ ...perEmployee, nextPrice: later }),
+    });
+    send(dialog);
+
+    expect(
+      await within(dialog).findByText(
+        /₦500.00 per employee per month is set to start on 1 March 2027/
+      )
+    ).toBeInTheDocument();
+    expect(api.changeAddonPrice).toHaveBeenCalledWith(
+      "c1",
+      "a1",
+      expect.objectContaining({ next: seen })
+    );
+    expect(
+      within(dialog).getByLabelText("Price in naira for Claims")
+    ).toHaveValue("350");
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole("button", { name: "Change price" })
+      ).toBeEnabled()
+    );
+
+    send(dialog);
+    await waitFor(() =>
+      expect(api.changeAddonPrice).toHaveBeenLastCalledWith(
+        "c1",
+        "a1",
+        expect.objectContaining({
+          amountKobo: 35000,
+          next: {
+            priceModel: "per_employee",
+            amountKobo: 50000,
+            from: later.from,
+          },
+        })
+      )
+    );
+    await waitFor(() => expect(api.getCompanyRequest).toHaveBeenCalledTimes(3));
   });
 
   it.each<[string, HrAddon]>([

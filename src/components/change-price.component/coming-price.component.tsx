@@ -8,9 +8,12 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import { HttpError } from "../../helpers/api/modules/base/http.error";
-import { ComingHrPrice } from "../../helpers/api/modules/hr-plans/types";
+import {
+  ComingHrPrice,
+  ComingHrPriceSeen,
+} from "../../helpers/api/modules/hr-plans/types";
 import { Failure } from "../../helpers/errors/notify-error";
-import { startDay } from "../../helpers/hr-charges/hr-charges";
+import { seenPrice, startDay } from "../../helpers/hr-charges/hr-charges";
 import { describePlanFailure } from "../../helpers/hr-plans/hr-plans";
 
 type Props = {
@@ -18,28 +21,37 @@ type Props = {
   /** The rest is for taking it back. Without them it only shows the price. */
   name?: string;
   priceNow?: string;
-  takeBack?(): Promise<void>;
+  takeBack?(next: ComingHrPriceSeen): Promise<void>;
   reload?(): Promise<unknown>;
 };
 
 /** A price that is agreed but has not started, under the price of now. */
 export const ComingPrice = (props: Props) => {
   const { next, name, priceNow, takeBack, reload } = props;
-  // kept as it was opened: a reload may find that it is gone
+  /** The price they were asked about. null while nothing is asked. */
   const [asked, setAsked] = useState<ComingHrPrice | null>(null);
+  /** It moved, so they are asked again about the one there is now. */
+  const [isReloaded, setIsReloaded] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
   const [saving, setSaving] = useState(false);
 
+  const shown = isReloaded ? next : asked;
+
   const save = async () => {
-    if (!takeBack) return;
+    if (!takeBack || !shown) return;
     setFailure(null);
     setSaving(true);
     try {
-      await takeBack();
+      await takeBack(seenPrice(shown));
       setAsked(null);
     } catch (error) {
-      if (error instanceof HttpError && error.status === 409) await reload?.();
-      setFailure(describePlanFailure(error, "Change not taken back"));
+      const described = describePlanFailure(error, "Change not taken back");
+      if (error instanceof HttpError && error.status === 409) {
+        await reload?.();
+        setIsReloaded(true);
+        described.message += " We loaded the page again.";
+      }
+      setFailure(described);
     } finally {
       setSaving(false);
     }
@@ -58,6 +70,7 @@ export const ComingPrice = (props: Props) => {
               aria-label={`Take back the coming price: ${name}`}
               onClick={() => {
                 setFailure(null);
+                setIsReloaded(false);
                 setAsked(next);
               }}
             >
@@ -84,16 +97,22 @@ export const ComingPrice = (props: Props) => {
               </Alert>
             )}
             <Typography variant="body2" color="text.secondary">
-              {asked.priceLabel} will not start on {startDay(asked.from)}. The
-              price stays {priceNow}. The people there who can open Payroll are
-              emailed.
+              {shown
+                ? `${shown.priceLabel} will not start on ${startDay(
+                    shown.from
+                  )}. The price stays ${priceNow}. The people there who can open Payroll are emailed.`
+                : `No new price is coming. The price is ${priceNow}.`}
             </Typography>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => setAsked(null)}>Keep the new price</Button>
-            <Button variant="contained" onClick={save} disabled={saving}>
-              Take back
+            <Button onClick={() => setAsked(null)}>
+              {shown ? "Keep the new price" : "Close"}
             </Button>
+            {shown && (
+              <Button variant="contained" onClick={save} disabled={saving}>
+                Take back
+              </Button>
+            )}
           </DialogActions>
         </Dialog>
       )}

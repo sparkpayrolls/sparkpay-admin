@@ -199,11 +199,12 @@ export function CompanyHrPlanView() {
                       next={view.current.nextPrice}
                       name={view.current.planName}
                       priceNow={view.current.priceLabel}
-                      takeBack={async () => {
+                      takeBack={async (next) => {
                         if (!view.current) return;
                         const { data } = await $api.hrPlans.takeBackPrice(
                           companyId,
-                          view.current.id
+                          view.current.id,
+                          next
                         );
                         saved(`The plan keeps its price for ${companyName}`)(
                           data

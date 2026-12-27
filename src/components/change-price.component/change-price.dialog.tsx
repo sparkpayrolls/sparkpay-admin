@@ -21,6 +21,7 @@ import {
   isSamePrice,
   monthlyCost,
   readPrice,
+  seenPrice,
   startDay,
   startMonths,
 } from "../../helpers/hr-charges/hr-charges";
@@ -97,6 +98,7 @@ export const ChangePriceDialog = (props: Props) => {
           priceModel: agreed.priceModel,
           amountKobo: agreed.amountKobo,
         },
+        next: nextPrice ? seenPrice(nextPrice) : null,
       });
     } catch (e) {
       const described = describePlanFailure(e, "Price not changed");

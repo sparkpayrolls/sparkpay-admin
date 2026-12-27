@@ -4,6 +4,7 @@ import { BaseModule } from "../base/base.module";
 import {
   AssignHrPlanBody,
   ChangeHrPriceBody,
+  ComingHrPriceSeen,
   CompanyHrPlan,
   EndHrPlanBody,
   HrPlan,
@@ -59,10 +60,15 @@ export class HrPlansModule extends BaseModule {
     );
   }
 
-  /** Takes back a price that has not started. */
-  takeBackPrice(companyId: string, subscriptionId: string) {
+  /** Takes back a price that has not started, if it is still this one. */
+  takeBackPrice(
+    companyId: string,
+    subscriptionId: string,
+    next: ComingHrPriceSeen
+  ) {
     return this.$delete<ApiResponse<CompanyHrPlan>>(
-      `/companies/${id(companyId)}/hr-plan/${id(subscriptionId)}/price`
+      `/companies/${id(companyId)}/hr-plan/${id(subscriptionId)}/price`,
+      { next }
     );
   }
 

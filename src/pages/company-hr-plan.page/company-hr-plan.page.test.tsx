@@ -294,6 +294,7 @@ describe("changing the plan's price", () => {
         amountKobo: 5000000,
         startMonth: null,
         current: { priceModel: "per_employee", amountKobo: 150000 },
+        next: null,
       })
     );
     await settle();
@@ -333,7 +334,11 @@ describe("changing the plan's price", () => {
     );
 
     await waitFor(() =>
-      expect(api.takeBackPrice).toHaveBeenCalledWith("c1", "s1")
+      expect(api.takeBackPrice).toHaveBeenCalledWith("c1", "s1", {
+        priceModel: "flat",
+        amountKobo: 5000000,
+        from: next.from,
+      })
     );
     await settle();
     expect(screen.queryByText(/from 1 February 2027/)).toBeNull();

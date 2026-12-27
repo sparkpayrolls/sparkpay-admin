@@ -5,6 +5,7 @@ import {
   HrBillStatus,
   HrPrice,
 } from "../api/modules/hr-charges/types";
+import { ComingHrPriceSeen } from "../api/modules/hr-plans/types";
 import { formatKobo, lagosToday, nairaToKobo } from "../hr-plans/hr-plans";
 
 /** What someone is typing for a price: the model, and naira as text. */
@@ -80,6 +81,13 @@ export const startMonths = (endDate: string | null, now: Date = new Date()) => {
       !endDate || new Date(`${month}-01T00:00:00+01:00`) < new Date(endDate)
   );
 };
+
+/** What the server compares, so a colleague's coming price is not lost. */
+export const seenPrice = ({
+  priceModel,
+  amountKobo,
+  from,
+}: ComingHrPriceSeen): ComingHrPriceSeen => ({ priceModel, amountKobo, from });
 
 export const isSamePrice = (one: HrPrice, other: HrPrice) =>
   one.priceModel === other.priceModel && one.amountKobo === other.amountKobo;
