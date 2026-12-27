@@ -83,7 +83,7 @@ export const AddAddonDialog = (props: AddProps) => {
       <DialogContent>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           It goes on now for {view.company.name}, and for its employees, at this
-          price. Nobody is emailed.
+          price. The people there who can open Payroll are emailed the price.
         </Typography>
         {failure && (
           <Alert severity="error" sx={{ mb: 2 }}>
