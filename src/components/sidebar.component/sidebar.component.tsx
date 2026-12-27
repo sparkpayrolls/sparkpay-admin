@@ -8,6 +8,7 @@ import { ReactComponent as TransfersIcon } from "../../assets/icons/transfers.sv
 import { ReactComponent as UsersIcon } from "../../assets/icons/users.svg";
 import { ReactComponent as SignupInvitesIcon } from "../../assets/icons/signup-invites.svg";
 import { ReactComponent as CompaniesIcon } from "../../assets/icons/companies.svg";
+import { ReactComponent as HrPlansIcon } from "../../assets/icons/hr-plans.svg";
 import { ReactComponent as StatutoryPaymentsIcon } from "../../assets/icons/statutory-payments.svg";
 import { ReactComponent as DemoBookingsIcon } from "../../assets/icons/demo-bookings.svg";
 import { ReactComponent as HrRequestsIcon } from "../../assets/icons/hr-requests.svg";
@@ -87,6 +88,14 @@ export const SideBar = () => {
           >
             <NavIcon name="companies" legacy={CompaniesIcon} />
             <Typography component="span">Companies</Typography>
+          </NavLink>
+
+          <NavLink
+            to="/hr-plans"
+            className={({ isActive: current }) => Util.classNames({ current })}
+          >
+            <HrPlansIcon />
+            <Typography component="span">HR plans</Typography>
           </NavLink>
 
           <NavLink

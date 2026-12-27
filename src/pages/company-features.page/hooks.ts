@@ -68,6 +68,7 @@ export const useCompanyFeaturesPageContext = () => {
   };
 
   return {
+    companyId,
     companyName,
     features,
     loading,

@@ -90,3 +90,21 @@ describe("plainFieldErrors", () => {
     });
   });
 });
+
+describe("HR plan messages (B-02)", () => {
+  it.each([
+    "We could not find this plan for this organization.",
+    "A plan with this name already exists. Choose another name.",
+    "This organization already has People for some of these dates. End it first, or start the new plan after it ends.",
+    "This organization has 2 Company Loans still running. Decide what happens to them before ending the plan, then confirm.",
+    "A plan can only end earlier than planned. To extend it, give a new plan that starts when this one ends.",
+  ])("shows the API's own sentence: %s", (message) => {
+    expect(words({ status: 409, message })).toBe(message);
+  });
+
+  it("shows a field's own sentence", () => {
+    expect(
+      plainFieldErrors({ startDate: "A plan cannot start in the past. Choose today or later." })
+    ).toEqual({ startDate: "A plan cannot start in the past. Choose today or later." });
+  });
+});
