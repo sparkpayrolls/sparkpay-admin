@@ -5,6 +5,7 @@ import {
   HrBillStatus,
   HrPrice,
 } from "../api/modules/hr-charges/types";
+import { ComingHrPriceSeen } from "../api/modules/hr-plans/types";
 import { formatKobo, lagosToday, nairaToKobo } from "../hr-plans/hr-plans";
 
 /** What someone is typing for a price: the model, and naira as text. */
@@ -58,6 +59,38 @@ export const monthLabel = (month: string) =>
   moment(`${month}-01`).format("MMMM YYYY");
 
 export const formatDay = (date: string) => moment(date).format("MMMM D, YYYY");
+
+/** The day in Nigeria a price starts, for example "1 February 2027". */
+export const startDay = (from: string) =>
+  moment(lagosDay(from)).format("D MMMM YYYY");
+
+/**
+ * The months a new price can start in, soonest first: the next 12, and none
+ * that starts when the feature or plan has ended.
+ */
+export const startMonths = (endDate: string | null, now: Date = new Date()) => {
+  const thisMonth = moment(`${lagosToday(now).slice(0, 7)}-01`);
+
+  return Array.from({ length: 12 }, (_, ahead) =>
+    thisMonth
+      .clone()
+      .add(ahead + 1, "months")
+      .format("YYYY-MM")
+  ).filter(
+    (month) =>
+      !endDate || new Date(`${month}-01T00:00:00+01:00`) < new Date(endDate)
+  );
+};
+
+/** What the server compares, so a colleague's coming price is not lost. */
+export const seenPrice = ({
+  priceModel,
+  amountKobo,
+  from,
+}: ComingHrPriceSeen): ComingHrPriceSeen => ({ priceModel, amountKobo, from });
+
+export const isSamePrice = (one: HrPrice, other: HrPrice) =>
+  one.priceModel === other.priceModel && one.amountKobo === other.amountKobo;
 
 /** The months that can have bills, newest first: never the one still running. */
 export const billMonths = (count = 24, now: Date = new Date()) => {

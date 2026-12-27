@@ -7,6 +7,8 @@ import {
   monthlyCost,
   priceText,
   readPrice,
+  startDay,
+  startMonths,
 } from "./hr-charges";
 
 describe("HR charge helpers", () => {
@@ -54,5 +56,31 @@ describe("HR charge helpers", () => {
   it("joins words", () => {
     expect(listWords(["Leave"])).toBe("Leave");
     expect(listWords(["Leave", "Claims", "Documents"])).toBe("Leave, Claims and Documents");
+  });
+});
+
+describe("when a new price can start", () => {
+  // still 30 November in London, already December in Lagos
+  const now = new Date("2026-11-30T23:30:00.000Z");
+
+  it("offers the 1st of the next 12 months in Nigeria, never this one", () => {
+    const months = startMonths(null, now);
+
+    expect(months).toHaveLength(12);
+    expect(months[0]).toBe("2027-01");
+    expect(months[11]).toBe("2027-12");
+  });
+
+  it("offers none that starts when it has ended", () => {
+    // the end is midnight in Nigeria after the last day, 28 February
+    expect(startMonths("2027-02-28T23:00:00.000Z", now)).toEqual([
+      "2027-01",
+      "2027-02",
+    ]);
+  });
+
+  it("names the day in Nigeria, for a moment or a plain day", () => {
+    expect(startDay("2027-01-31T23:00:00.000Z")).toBe("1 February 2027");
+    expect(startDay("2027-02-01")).toBe("1 February 2027");
   });
 });

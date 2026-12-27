@@ -25,11 +25,15 @@ jest.mock("../../helpers/api/api", () => ({
       listPlans: jest.fn(),
       assignPlan: jest.fn(),
       endPlan: jest.fn(),
+      changePrice: jest.fn(),
+      takeBackPrice: jest.fn(),
     },
+    hrCharges: { getCompanyRequest: jest.fn() },
   },
 }));
 
 const api = $api.hrPlans as unknown as Record<string, jest.Mock>;
+const charges = $api.hrCharges as unknown as Record<string, jest.Mock>;
 
 const subscription: HrSubscription = {
   id: "s1",
@@ -243,4 +247,107 @@ it("says so when the organization does not exist", async () => {
   expect(
     await screen.findByText("We could not find this organization.")
   ).toBeInTheDocument();
+});
+
+describe("changing the plan's price", () => {
+  const current = { ...subscription, nextPrice: null };
+  const next = {
+    priceModel: "flat" as const,
+    amountKobo: 5000000,
+    priceLabel: "₦50,000.00 per month",
+    from: "2027-01-31T23:00:00.000Z",
+  };
+  const open = async () => {
+    fireEvent.click(await screen.findByRole("button", { name: "Change price" }));
+
+    return screen.findByRole("dialog");
+  };
+
+  it("counts today's employees, and sends the new price", async () => {
+    api.getCompanyPlan.mockResolvedValue({
+      data: view({ current, history: [current] }),
+    });
+    charges.getCompanyRequest.mockResolvedValue({
+      data: { activeEmployees: 50 },
+    });
+    const changed = { ...current, nextPrice: next };
+    api.changePrice.mockResolvedValue({
+      data: view({ current: changed, history: [changed] }),
+    });
+    await renderPage();
+    const dialog = await open();
+    expect(
+      await within(dialog).findByText("Before: ₦75,000.00 a month.")
+    ).toBeInTheDocument();
+    fireEvent.change(within(dialog).getByLabelText("Charged for People"), {
+      target: { value: "flat" },
+    });
+    fireEvent.change(within(dialog).getByLabelText("Price in naira for People"), {
+      target: { value: "50,000" },
+    });
+    expect(within(dialog).getByText("After: ₦50,000.00 a month.")).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Change price" }));
+
+    await waitFor(() =>
+      expect(api.changePrice).toHaveBeenCalledWith("c1", "s1", {
+        priceModel: "flat",
+        amountKobo: 5000000,
+        startMonth: null,
+        current: { priceModel: "per_employee", amountKobo: 150000 },
+        next: null,
+      })
+    );
+    await settle();
+    expect(
+      screen.getByText("₦50,000.00 per month from 1 February 2027")
+    ).toBeInTheDocument();
+  });
+
+  it("can still change it when employees could not be counted", async () => {
+    api.getCompanyPlan.mockResolvedValue({
+      data: view({ current, history: [current] }),
+    });
+    charges.getCompanyRequest.mockRejectedValue(new Error("Network Error"));
+    await renderPage();
+    const dialog = await open();
+
+    expect(
+      await within(dialog).findByText(/^Before: Not known, as we could not count/)
+    ).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Change price" })).toBeEnabled();
+  });
+
+  it("takes back a coming price", async () => {
+    const changed = { ...current, nextPrice: next };
+    api.getCompanyPlan.mockResolvedValue({
+      data: view({ current: changed, history: [changed] }),
+    });
+    api.takeBackPrice.mockResolvedValue({
+      data: view({ current, history: [current] }),
+    });
+    await renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /^Take back/ }));
+    fireEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", {
+        name: "Take back",
+      })
+    );
+
+    await waitFor(() =>
+      expect(api.takeBackPrice).toHaveBeenCalledWith("c1", "s1", {
+        priceModel: "flat",
+        amountKobo: 5000000,
+        from: next.from,
+      })
+    );
+    await settle();
+    expect(screen.queryByText(/from 1 February 2027/)).toBeNull();
+  });
+
+  it("offers no change with an older server", async () => {
+    api.getCompanyPlan.mockResolvedValue({ data: view() });
+    await renderPage();
+    await screen.findByRole("button", { name: "End plan" });
+    expect(screen.queryByRole("button", { name: "Change price" })).toBeNull();
+  });
 });

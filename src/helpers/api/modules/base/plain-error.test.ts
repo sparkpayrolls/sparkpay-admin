@@ -124,6 +124,12 @@ describe("messages about charging for HR (B-03)", () => {
     "Someone else added Ask HR at the same moment. Refresh to see its price.",
     "Someone else changed this price at the same moment. Check it and try again.",
     "This bill is already marked paid or cancelled.",
+    "The price changed since you opened this page. Refresh and look again.",
+    "This is already the price.",
+    "Claims is already added at ₦200.00 per month. To charge another price, use Change price.",
+    "There is no coming price to take back. Refresh to see the price now.",
+    "It ends before the new price would start. Choose an earlier month.",
+    "Choose today, or the 1st of one of the next 12 months.",
   ])("shows the API's own sentence: %s", (message) => {
     expect(words({ status: 409, message })).toBe(message);
   });

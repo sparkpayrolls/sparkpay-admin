@@ -1,6 +1,7 @@
 import { AxiosInstance } from "axios";
 import { ApiResponse } from "../../types";
 import { BaseModule } from "../base/base.module";
+import { ChangeHrPriceBody, ComingHrPriceSeen } from "../hr-plans/types";
 import {
   AddHrAddonBody,
   CompanyHrRequest,
@@ -45,6 +46,29 @@ export class HrChargesModule extends BaseModule {
     return this.$post<ApiResponse>(
       `/companies/${id(companyId)}/hr-addons/${id(addonId)}/end`,
       body
+    );
+  }
+
+  changeAddonPrice(
+    companyId: string,
+    addonId: string,
+    body: ChangeHrPriceBody
+  ) {
+    return this.$post<ApiResponse<CompanyHrRequest>>(
+      `/companies/${id(companyId)}/hr-addons/${id(addonId)}/price`,
+      body
+    );
+  }
+
+  /** Takes back a price that has not started, if it is still this one. */
+  takeBackAddonPrice(
+    companyId: string,
+    addonId: string,
+    next: ComingHrPriceSeen
+  ) {
+    return this.$delete<ApiResponse<CompanyHrRequest>>(
+      `/companies/${id(companyId)}/hr-addons/${id(addonId)}/price`,
+      { next }
     );
   }
 

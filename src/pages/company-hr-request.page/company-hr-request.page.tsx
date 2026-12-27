@@ -11,6 +11,11 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import {
+  ChangePriceDialog,
+  canChangePrice,
+} from "../../components/change-price.component/change-price.dialog";
+import { ComingPrice } from "../../components/change-price.component/coming-price.component";
 import { StatusWord } from "../../components/status-word.component/status-word.component";
 import { $api } from "../../helpers/api/api";
 import { HttpError } from "../../helpers/api/modules/base/http.error";
@@ -89,6 +94,8 @@ export function CompanyHrRequestView() {
   const [error, setError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [ending, setEnding] = useState<HrAddon | null>(null);
+  /** Kept as it was opened, in case the feature is gone after a reload. */
+  const [pricing, setPricing] = useState<HrAddon | null>(null);
   const latest = useRef(0);
   const companyName = view?.company.name || passedName || "";
 
@@ -127,11 +134,16 @@ export function CompanyHrRequestView() {
   const saved = (message: string) => {
     setAdding(false);
     setEnding(null);
+    setPricing(null);
     snackbar({ open: true, message });
     load();
     loadHrRequestCount(dispatch);
   };
 
+  // after a reload it shows the price of now
+  const priced =
+    pricing &&
+    (view?.addons.find((addon) => addon.id === pricing.id) ?? pricing);
   const running = view?.addons.filter(isRunning) ?? [];
   const choices =
     view?.features.filter(
@@ -226,6 +238,7 @@ export function CompanyHrRequestView() {
                       view.current.priceLabel
                     }: ${view.current.features.map(moduleLabel).join(", ")}.`
                   : "No HR plan."}
+                <ComingPrice next={view.current?.nextPrice} />
               </Typography>
               <TableContainer component={Paper}>
                 <Table size="small" aria-label="Added features">
@@ -248,7 +261,27 @@ export function CompanyHrRequestView() {
                     {view.addons.map((addon) => (
                       <TableRow key={addon.id}>
                         <TableCell>{moduleLabel(addon.feature)}</TableCell>
-                        <TableCell>{addon.priceLabel}</TableCell>
+                        <TableCell>
+                          {addon.priceLabel}
+                          <ComingPrice
+                            next={addon.nextPrice}
+                            name={moduleLabel(addon.feature)}
+                            priceNow={addon.priceLabel}
+                            takeBack={async (next) => {
+                              await $api.hrCharges.takeBackAddonPrice(
+                                companyId,
+                                addon.id,
+                                next
+                              );
+                              saved(
+                                `${moduleLabel(
+                                  addon.feature
+                                )} keeps its price for ${view.company.name}`
+                              );
+                            }}
+                            reload={load}
+                          />
+                        </TableCell>
                         <TableCell>{formatDay(addon.startDate)}</TableCell>
                         <TableCell>
                           {addon.endDate
@@ -258,7 +291,18 @@ export function CompanyHrRequestView() {
                         <TableCell>
                           <StatusWord status={STATUS_LOOKS[addon.status].label} />
                         </TableCell>
-                        <TableCell align="right">
+                        <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>
+                          {canChangePrice(addon) && (
+                            <Button
+                              size="small"
+                              aria-label={`Change price: ${moduleLabel(
+                                addon.feature
+                              )}`}
+                              onClick={() => setPricing(addon)}
+                            >
+                              Change price
+                            </Button>
+                          )}
                           {isRunning(addon) && (
                             <Button
                               size="small"
@@ -289,6 +333,24 @@ export function CompanyHrRequestView() {
           onSaved={(feature) =>
             saved(`${moduleLabel(feature)} added for ${view.company.name}`)
           }
+        />
+      )}
+      {view && priced && (
+        <ChangePriceDialog
+          name={moduleLabel(priced.feature)}
+          companyName={view.company.name}
+          agreed={priced}
+          employees={view.activeEmployees}
+          change={async (body) => {
+            await $api.hrCharges.changeAddonPrice(companyId, priced.id, body);
+            saved(
+              `New price for ${moduleLabel(priced.feature)} saved for ${
+                view.company.name
+              }`
+            );
+          }}
+          reload={load}
+          onClose={() => setPricing(null)}
         />
       )}
       {view && ending && (
