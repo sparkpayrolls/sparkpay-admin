@@ -15,7 +15,7 @@ it("gives every menu item its own icon", () => {
     .getAllByRole("link")
     .map((link) => link.textContent?.match(/[\w-]+\.svg/)?.[0]);
 
-  expect(icons).toHaveLength(10);
-  expect(new Set(icons).size).toBe(10);
+  expect(icons).toHaveLength(11);
+  expect(new Set(icons).size).toBe(11);
   expect(icons).not.toContain(undefined);
 });
