@@ -8,6 +8,8 @@ const TONES: Record<string, Tone> = {
   approved: "success",
   active: "success",
   "switched on": "success",
+  paid: "success",
+  due: "warning",
   pending: "warning",
   waiting: "warning",
   processing: "info",

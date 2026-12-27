@@ -20,6 +20,7 @@ import { CompanyWalletModule } from "./modules/company-wallet/company-wallet.mod
 import { DemoBookingModule } from "./modules/demo-booking/demo-booking.module";
 import { HrSuiteRequestsModule } from "./modules/hr-suite-requests/hr-suite-requests.module";
 import { CompanyFeaturesModule } from "./modules/company-features/company-features.module";
+import { HrChargesModule } from "./modules/hr-charges/hr-charges.module";
 import { HrPlansModule } from "./modules/hr-plans/hr-plans.module";
 
 let authToken: string;
@@ -112,4 +113,5 @@ export class $api {
   static hrSuiteRequests = new HrSuiteRequestsModule($api.$axios);
   static companyFeatures = new CompanyFeaturesModule($api.$axios);
   static hrPlans = new HrPlansModule($api.$axios);
+  static hrCharges = new HrChargesModule($api.$axios);
 }

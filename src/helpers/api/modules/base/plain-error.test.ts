@@ -108,3 +108,22 @@ describe("HR plan messages (B-02)", () => {
     ).toEqual({ startDate: "A plan cannot start in the past. Choose today or later." });
   });
 });
+
+describe("messages about charging for HR (B-03)", () => {
+  it.each([
+    "We could not find this HR feature.",
+    "We could not find this feature for this company.",
+    "Someone has already answered this request.",
+    "Someone is answering this request right now. Try again in a minute.",
+    "The company added more features after you opened this request. Check them and save again.",
+    "Claims is part of this company's People & Co plan, which already pays for it.",
+    "Company Loan is already added at ₦1,500.00 per employee per month. End it first to change its price.",
+    "Claims has already ended.",
+    "This company has 1 Company Loan still running. Decide what happens to it before ending Company Loan, then confirm.",
+    "Someone else added Ask HR at the same moment. Refresh to see its price.",
+    "Someone else changed this price at the same moment. Check it and try again.",
+    "This bill is already marked paid or cancelled.",
+  ])("shows the API's own sentence: %s", (message) => {
+    expect(words({ status: 409, message })).toBe(message);
+  });
+});

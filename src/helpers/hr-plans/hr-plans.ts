@@ -24,6 +24,7 @@ export const HR_MODULES: { key: string; label: string }[] = [
   { key: "people", label: "People" },
   { key: "onboarding", label: "Onboarding and exit" },
   { key: "askHr", label: "Ask HR" },
+  { key: "speakUp", label: "Speak Up" },
   { key: "externalLoans", label: "External loans" },
   { key: "approvals", label: "Approvals" },
 ];
@@ -44,7 +45,7 @@ export const nairaToKobo = (
   input: string
 ): { kobo: number } | { error: string } => {
   const text = input.trim().replace(/,/g, "");
-  if (!text) return { error: "Enter a price. Use 0 for a free plan." };
+  if (!text) return { error: "Enter a price. Use 0 if it is free." };
   const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(text);
   if (!match) {
     return { error: "Enter an amount in naira, with at most 2 decimals." };
