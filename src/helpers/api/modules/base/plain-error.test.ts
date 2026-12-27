@@ -117,6 +117,7 @@ describe("messages about charging for HR (B-03)", () => {
     "Someone is answering this request right now. Try again in a minute.",
     "The company added more features after you opened this request. Check them and save again.",
     "Claims is part of this company's People & Co plan, which already pays for it.",
+    "This company has 2 Staff Loans still running. Decide what happens to them before ending Staff Loans, then confirm.",
     "Company Loan is already added at ₦1,500.00 per employee per month. End it first to change its price.",
     "Claims has already ended.",
     "This company has 1 Company Loan still running. Decide what happens to it before ending Company Loan, then confirm.",

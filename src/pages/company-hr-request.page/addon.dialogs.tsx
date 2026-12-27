@@ -228,11 +228,11 @@ export const EndAddonDialog = (props: EndProps) => {
           <>
             <Alert severity="warning" sx={{ mt: 1 }}>
               {runningLoans
-                ? `This company has ${runningLoans} Company Loan${
+                ? `This company has ${runningLoans} staff loan${
                     runningLoans === 1 ? "" : "s"
                   } still running.`
-                : "This company may have Company Loans still running."}{" "}
-              Ending this closes Company Loan for them.
+                : "This company may have staff loans still running."}{" "}
+              Ending this closes Staff Loans for them.
             </Alert>
             <FormControlLabel
               control={

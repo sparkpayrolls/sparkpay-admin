@@ -126,9 +126,9 @@ export const DecideRequest = ({ view, reload, onAnswered }: Props) => {
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
             {who
               ? switchingOn.length
-                ? `Saving switches these on now, for employees too, and emails ${who} what is on.`
-                : `If nothing goes on, we email ${who} that we have looked at the request and will be in touch.`
-              : "The person who asked no longer has an account, so nobody is emailed."}
+                ? `Saving switches these on now, for employees too, and emails everyone who asked what is on.`
+                : "If nothing goes on, we email everyone who asked that we have looked at the request and will be in touch."
+              : "The person who asked no longer has an account. Anyone else who asked is emailed."}
           </Typography>
           <Box sx={{ mb: 2 }}>
             <FormError error={failure} onClick={() => setFailure(null)} />

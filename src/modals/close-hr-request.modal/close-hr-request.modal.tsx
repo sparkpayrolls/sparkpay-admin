@@ -10,7 +10,7 @@ import { ModalLayout } from "../../layouts/modal.layout/modal.layout";
 
 type Props = { request: HrSuiteRequest };
 
-/** Closes a request without switching anything on, and without an email. */
+/** Closes a request without changing what the company has. */
 export const CloseHrRequestModal = NiceModal.create<Props>(({ request }) => {
   const modal = useModal();
   const [error, setError] = useState<Failure | null>(null);
@@ -36,8 +36,9 @@ export const CloseHrRequestModal = NiceModal.create<Props>(({ request }) => {
         <FlexBox.Column gap={4}>
           <FormError error={error} onClick={() => setError(null)} />
           <p style={{ margin: 0, color: "var(--text)" }}>
-            Nothing changes for {request.company.name}, and nobody is emailed.
-            They can ask again.
+            Nothing is switched on or off for {request.company.name}. We email
+            everyone who asked that we have looked at the request. They can ask
+            again.
           </p>
           <AppButton variant="contained" disabled={saving} onClick={save}>
             Close request

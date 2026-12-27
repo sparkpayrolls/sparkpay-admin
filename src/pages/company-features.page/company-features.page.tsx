@@ -11,6 +11,7 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import moment from "moment";
 import { Link } from "react-router-dom";
+import { moduleLabel } from "../../helpers/hr-plans/hr-plans";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
 import { useCompanyFeaturesPageContext } from "./hooks";
@@ -77,7 +78,10 @@ function _CompanyFeaturesPage() {
                 {features.map((feature) => (
                   <TableRow key={feature.feature}>
                     <TableCell>
-                      <code>{feature.feature}</code>
+                      {moduleLabel(feature.feature)}
+                      <Typography variant="body2" color="text.secondary">
+                        <code>{feature.feature}</code>
+                      </Typography>
                     </TableCell>
                     <TableCell>{feature.plan || "None"}</TableCell>
                     <TableCell>
@@ -91,7 +95,7 @@ function _CompanyFeaturesPage() {
                         disabled={saving !== null}
                         onChange={() => toggle(feature)}
                         inputProps={{
-                          "aria-label": `Switch ${feature.feature} ${
+                          "aria-label": `Switch ${moduleLabel(feature.feature)} ${
                             feature.enabled ? "off" : "on"
                           }`,
                         }}

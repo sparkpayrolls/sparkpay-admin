@@ -64,7 +64,7 @@ it("lists plans with their modules", async () => {
   renderPage();
 
   expect(await screen.findByText("People")).toBeInTheDocument();
-  expect(screen.getByText("Time off, Ask HR")).toBeInTheDocument();
+  expect(screen.getByText("Leave, Ask HR")).toBeInTheDocument();
   await settle();
 });
 
@@ -119,7 +119,7 @@ it("archives a plan and shows its change history", async () => {
 
   fireEvent.click(await screen.findByRole("button", { name: "Edit People" }));
   const dialog = await screen.findByRole("dialog");
-  expect(await within(dialog).findByText(/created as People: Time off/)).toBeInTheDocument();
+  expect(await within(dialog).findByText(/created as People: Leave/)).toBeInTheDocument();
   fireEvent.click(within(dialog).getByLabelText(/Archived/));
   fireEvent.click(within(dialog).getByRole("button", { name: "Save plan" }));
 

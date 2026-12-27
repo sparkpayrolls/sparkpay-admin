@@ -120,9 +120,9 @@ it("shows the plan, why each module is open or closed, and the history", async (
   const table = screen.getByRole("table", { name: "HR modules now" });
   const row = (label: string) =>
     within(table).getByRole("row", { name: new RegExp(`^${label} `) });
-  expect(within(row("Time off")).getByText("Open")).toBeInTheDocument();
+  expect(within(row("Leave")).getByText("Open")).toBeInTheDocument();
   expect(
-    within(row("Company Loan")).getByText("Closed: switched off by SparkPay")
+    within(row("Staff Loans")).getByText("Closed: switched off by SparkPay")
   ).toBeInTheDocument();
   expect(
     within(row("Ask HR")).getByText("Closed: not in the plan")
@@ -179,7 +179,7 @@ it("asks for a decision on running Company Loans before ending the plan", async 
   fireEvent.click(await screen.findByRole("button", { name: "End plan" }));
   const dialog = await screen.findByRole("dialog");
   expect(
-    within(dialog).getByText(/2 Company Loans still running/)
+    within(dialog).getByText(/2 staff loans still running/)
   ).toBeInTheDocument();
   fireEvent.change(within(dialog).getByLabelText("Reason"), {
     target: { value: "Client left" },

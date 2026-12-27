@@ -76,7 +76,7 @@ describe("HR requests", () => {
 
   it("says what each company asked for, and opens its request", async () => {
     show();
-    expect(await screen.findByText("Claims and Time off")).toBeInTheDocument();
+    expect(await screen.findByText("Claims and Leave")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Acme Foods" })).toHaveAttribute(
       "href",
       "/companies/c1/hr-request"
@@ -103,6 +103,11 @@ describe("HR requests", () => {
   it("closes one, and says when that failed", async () => {
     api.close.mockRejectedValue(new Error("Network Error"));
     await choose("Close");
+    expect(
+      await screen.findByText(
+        /Nothing is switched on or off for Acme Foods\. We email everyone who asked/
+      )
+    ).toBeInTheDocument();
     fireEvent.click(
       await screen.findByRole("button", { name: "Close request" }),
     );

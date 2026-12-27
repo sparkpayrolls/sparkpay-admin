@@ -62,8 +62,8 @@ it("shows each price, and never calls a missing one free", async () => {
   await show();
 
   expect(row("Claims")).toHaveTextContent("₦200.50 per employee per month");
-  expect(row("Time off")).toHaveTextContent("No price set");
-  expect(row("Time off")).not.toHaveTextContent("Clear");
+  expect(row("Leave")).toHaveTextContent("No price set");
+  expect(row("Leave")).not.toHaveTextContent("Clear");
   expect(row("Ask HR")).toHaveTextContent("Free");
   const history = screen.getByRole("table", { name: "Change history" });
   expect(within(history).getByText(/January 5, 2027/)).toBeInTheDocument();
@@ -74,8 +74,8 @@ it("shows each price, and never calls a missing one free", async () => {
 it("sets a price only once one is typed", async () => {
   api.setPrice.mockResolvedValue({});
   await show();
-  fireEvent.click(screen.getByRole("button", { name: "Set price: Time off" }));
-  const amount = await screen.findByLabelText("Price in naira for Time off");
+  fireEvent.click(screen.getByRole("button", { name: "Set price: Leave" }));
+  const amount = await screen.findByLabelText("Price in naira for Leave");
   expect(amount).toHaveValue("");
   fireEvent.click(screen.getByRole("button", { name: "Save price" }));
   expect(
@@ -84,7 +84,7 @@ it("sets a price only once one is typed", async () => {
   expect(api.setPrice).not.toHaveBeenCalled();
 
   fireEvent.change(amount, { target: { value: "1,500.5" } });
-  fireEvent.change(screen.getByLabelText("Charged for Time off"), {
+  fireEvent.change(screen.getByLabelText("Charged for Leave"), {
     target: { value: "flat" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Save price" }));

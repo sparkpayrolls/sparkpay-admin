@@ -52,6 +52,9 @@ describe("HR plan helpers", () => {
 
   it("names modules, and keeps an unknown key as it is", () => {
     expect(moduleLabel("askHr")).toBe("Ask HR");
+    // the employer website's names
+    expect(moduleLabel("leave")).toBe("Leave");
+    expect(moduleLabel("loans")).toBe("Staff Loans");
     expect(moduleLabel("newThing")).toBe("newThing");
   });
 

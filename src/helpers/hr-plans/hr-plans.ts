@@ -10,22 +10,22 @@ import { describeError, Failure } from "../errors/notify-error";
 
 /**
  * HR modules, as the backend's F-02 switch keys (src/hr/features/features.ts),
- * with the names staff see. A key the backend adds later still shows, as
- * itself.
+ * with the names employers see on their website, in emails and in Slack. A key
+ * the backend adds later still shows, as itself.
  */
 export const HR_MODULES: { key: string; label: string }[] = [
-  { key: "leave", label: "Time off" },
+  { key: "leave", label: "Leave" },
   { key: "claims", label: "Claims" },
-  { key: "loans", label: "Company Loan" },
-  { key: "ewa", label: "Earned wage access" },
+  { key: "loans", label: "Staff Loans" },
+  { key: "ewa", label: "Earned Wage Access" },
   { key: "documents", label: "Documents" },
-  { key: "timeTracker", label: "Time tracker" },
+  { key: "timeTracker", label: "Time Tracking" },
   { key: "attendance", label: "Attendance" },
   { key: "people", label: "People" },
-  { key: "onboarding", label: "Onboarding and exit" },
+  { key: "onboarding", label: "Onboarding and Leaving" },
   { key: "askHr", label: "Ask HR" },
   { key: "speakUp", label: "Speak Up" },
-  { key: "externalLoans", label: "External loans" },
+  { key: "externalLoans", label: "External Loans" },
   { key: "approvals", label: "Approvals" },
 ];
 

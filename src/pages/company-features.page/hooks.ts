@@ -4,6 +4,7 @@ import { $api } from "../../helpers/api/api";
 import { describeError, notifyError } from "../../helpers/errors/notify-error";
 import { HttpError } from "../../helpers/api/modules/base/http.error";
 import { CompanyFeature } from "../../helpers/api/modules/company-features/types";
+import { moduleLabel } from "../../helpers/hr-plans/hr-plans";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 
 const showMessage = (message: string) =>
@@ -58,7 +59,9 @@ export const useCompanyFeaturesPageContext = () => {
         current.map((item) => (item.feature === data.feature ? data : item))
       );
       showMessage(
-        `${feature.feature} is now ${enabled ? "on" : "off"} for ${companyName}`
+        `${moduleLabel(feature.feature)} is now ${
+          enabled ? "on" : "off"
+        } for ${companyName}`
       );
     } catch (e) {
       notifyError(e, "Change not saved");

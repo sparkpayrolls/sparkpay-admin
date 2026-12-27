@@ -113,7 +113,7 @@ const KNOWN_MESSAGES: Known[] = [
     ([text]) => text,
   ],
   [
-    /^This organization has \d+ Company Loans? still running\. Decide what happens to (it|them) before ending the plan, then confirm\.$/i,
+    /^This organization has \d+ (Company|Staff) Loans? still running\. Decide what happens to (it|them) before ending the plan, then confirm\.$/i,
     ([text]) => text,
   ],
   [/^This plan has already ended\.$/i, ([text]) => text],
@@ -137,7 +137,7 @@ const KNOWN_MESSAGES: Known[] = [
   [/^[A-Za-z ]{1,40} is already added at ₦[\d,.]+ per (employee per )?month\. End it first to change its price\.$/i, ([text]) => text],
   [/^[A-Za-z ]{1,40} has already ended\.$/i, ([text]) => text],
   [
-    /^This company has \d+ Company Loans? still running\. Decide what happens to (it|them) before ending [A-Za-z ]{1,40}, then confirm\.$/i,
+    /^This company has \d+ (Company|Staff) Loans? still running\. Decide what happens to (it|them) before ending [A-Za-z ]{1,40}, then confirm\.$/i,
     ([text]) => text,
   ],
   [/^This bill is already marked paid or cancelled\.$/i, ([text]) => text],
