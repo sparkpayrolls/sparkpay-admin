@@ -113,7 +113,7 @@ const KNOWN_MESSAGES: Known[] = [
     ([text]) => text,
   ],
   [
-    /^This organization has \d+ Company Loans? still running\. Decide what happens to (it|them) before ending the plan, then confirm\.$/i,
+    /^This organization has \d+ (Company|Staff) Loans? still running\. Decide what happens to (it|them) before ending the plan, then confirm\.$/i,
     ([text]) => text,
   ],
   [/^This plan has already ended\.$/i, ([text]) => text],
@@ -127,6 +127,22 @@ const KNOWN_MESSAGES: Known[] = [
     /^A plan can only end earlier than planned\. To extend it, give a new plan that starts when this one ends\.$/i,
     ([text]) => text,
   ],
+  // charging for HR (B-03): the API's own sentences too
+  [/^We could not find this (HR feature|company|bill|request|feature for this company)\.$/i, ([text]) => text],
+  [/^Someone (has already answered this request|is answering this request right now\. Try again in a minute)\.$/i, ([text]) => text],
+  [/^The company added more features after you opened this request\. Check them and save again\.$/i, ([text]) => text],
+  [/^Someone else changed this price at the same moment\. Check it and try again\.$/i, ([text]) => text],
+  [/^Someone else added [A-Za-z ]{1,40} at the same moment\. Refresh to see its price\.$/i, ([text]) => text],
+  [/^[A-Za-z ]{1,40} is part of this company's .{1,60} plan, which already pays for it\.$/i, ([text]) => text],
+  [/^[A-Za-z ]{1,40} is already added at ₦[\d,.]+ per (employee per )?month\. End it first to change its price\.$/i, ([text]) => text],
+  [/^[A-Za-z ]{1,40} has already ended\.$/i, ([text]) => text],
+  [
+    /^This company has \d+ (Company|Staff) Loans? still running\. Decide what happens to (it|them) before ending [A-Za-z ]{1,40}, then confirm\.$/i,
+    ([text]) => text,
+  ],
+  [/^This bill is already marked paid or cancelled\.$/i, ([text]) => text],
+  [/^The day it was paid cannot be in the future\.$/i, ([text]) => text],
+  [/^Type a price for [A-Za-z ]{1,40}\. Use 0 if it is free\.$/i, ([text]) => text],
 ];
 
 const knownMessage = (raw: unknown) => {

@@ -1,7 +1,9 @@
 import { Box, Button } from "@mui/material";
-import moment from "moment";
+import { Link } from "react-router-dom";
 import { DataTable } from "../../components/datatable.component/datatable.component";
 import { HrSuiteRequestStatus } from "../../helpers/api/modules/hr-suite-requests/types";
+import { formatDay, listWords } from "../../helpers/hr-charges/hr-charges";
+import { moduleLabel } from "../../helpers/hr-plans/hr-plans";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
 import { useHrRequestsPageContext } from "./hooks";
@@ -19,14 +21,26 @@ const FILTERS = [
   { value: "" as const, label: "All" },
 ];
 
-const formatDay = (date: string) => moment(date).format("MMMM D, YYYY");
-
 function _HrRequestsPage() {
   const ctx = useHrRequestsPageContext();
 
   const rows = ctx.requests.map((request) => ({
     cells: [
-      { label: request.company.name },
+      {
+        label: (
+          <Link
+            to={`/companies/${request.company.id}/hr-request`}
+            state={{ companyName: request.company.name }}
+          >
+            {request.company.name}
+          </Link>
+        ),
+      },
+      {
+        label: request.features?.length
+          ? listWords(request.features.map(moduleLabel))
+          : "The HR Suite",
+      },
       {
         label: request.requestedBy ? (
           <Box>
@@ -43,16 +57,12 @@ function _HrRequestsPage() {
       { label: STATUSES[request.status], isStatus: true },
       { label: request.answeredAt ? formatDay(request.answeredAt) : "" },
     ],
-    moreOptions:
-      request.status === "waiting"
-        ? [
-            {
-              label: "Switch on",
-              onClick: () => ctx.answer(request, "switchOn"),
-            },
-            { label: "Close", onClick: () => ctx.answer(request, "close") },
-          ]
-        : [],
+    moreOptions: [
+      { label: "Open request", onClick: () => ctx.open(request) },
+      ...(request.status === "waiting"
+        ? [{ label: "Close", onClick: () => ctx.close(request) }]
+        : []),
+    ],
   }));
 
   return (
@@ -63,6 +73,7 @@ function _HrRequestsPage() {
         data={rows}
         headRow={[
           { label: "Company" },
+          { label: "Asked for" },
           { label: "Asked by" },
           { label: "Asked on" },
           { label: "Status" },

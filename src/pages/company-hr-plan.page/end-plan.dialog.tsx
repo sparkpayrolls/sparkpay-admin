@@ -122,9 +122,9 @@ export const EndPlanDialog = (props: Props) => {
         {asksAboutLoans && (
           <>
             <Alert severity="warning" sx={{ mt: 1 }}>
-              This organization has {runningLoans} Company Loan
+              This organization has {runningLoans} staff loan
               {runningLoans === 1 ? "" : "s"} still running. Ending the plan
-              closes Company Loan for them.
+              closes Staff Loans for them.
             </Alert>
             <FormControlLabel
               control={

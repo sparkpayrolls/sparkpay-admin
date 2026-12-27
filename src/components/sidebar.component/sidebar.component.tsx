@@ -1,5 +1,6 @@
 import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
 import { Box, Typography } from "@mui/material";
+import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { ReactComponent as OverviewIcon } from "../../assets/icons/overview.svg";
 import { ReactComponent as PayrollsIcon } from "../../assets/icons/payrolls.svg";
@@ -9,18 +10,27 @@ import { ReactComponent as UsersIcon } from "../../assets/icons/users.svg";
 import { ReactComponent as SignupInvitesIcon } from "../../assets/icons/signup-invites.svg";
 import { ReactComponent as CompaniesIcon } from "../../assets/icons/companies.svg";
 import { ReactComponent as HrPlansIcon } from "../../assets/icons/hr-plans.svg";
+import { ReactComponent as HrPricesIcon } from "../../assets/icons/hr-prices.svg";
+import { ReactComponent as HrBillsIcon } from "../../assets/icons/hr-bills.svg";
 import { ReactComponent as StatutoryPaymentsIcon } from "../../assets/icons/statutory-payments.svg";
 import { ReactComponent as DemoBookingsIcon } from "../../assets/icons/demo-bookings.svg";
 import { ReactComponent as HrRequestsIcon } from "../../assets/icons/hr-requests.svg";
 import { ReactComponent as Logo } from "../../assets/svgs/logo-text.svg";
 import { NavIcon } from "../../look/nav-icon.component";
 import { Util } from "../../helpers/util/util";
-import { useAppDispatch } from "../../state/hooks";
+import { useAppDispatch, useAppSelector } from "../../state/hooks";
+import { loadHrRequestCount } from "../../state/reducers/hr-request-count/hr-request-count.reducer";
 import { logOut } from "../../state/reducers/user/user.reducer";
 import { AppButton } from "../button.component/button.component";
 
 export const SideBar = () => {
   const dispatch = useAppDispatch();
+  const waiting = useAppSelector((state) => state.hrRequestCount);
+
+  useEffect(() => {
+    loadHrRequestCount(dispatch);
+  }, [dispatch]);
+
   const handleLogoutClick = () => {
     logOut(dispatch);
   };
@@ -99,6 +109,22 @@ export const SideBar = () => {
           </NavLink>
 
           <NavLink
+            to="/hr-prices"
+            className={({ isActive: current }) => Util.classNames({ current })}
+          >
+            <NavIcon name="hrPrices" legacy={HrPricesIcon} />
+            <Typography component="span">HR prices</Typography>
+          </NavLink>
+
+          <NavLink
+            to="/hr-bills"
+            className={({ isActive: current }) => Util.classNames({ current })}
+          >
+            <NavIcon name="hrBills" legacy={HrBillsIcon} />
+            <Typography component="span">HR bills</Typography>
+          </NavLink>
+
+          <NavLink
             to="/statutory-payments"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
@@ -120,6 +146,15 @@ export const SideBar = () => {
           >
             <NavIcon name="hrRequests" legacy={HrRequestsIcon} />
             <Typography component="span">HR Requests</Typography>
+            {!!waiting && (
+              <span
+                className="sidebar__count"
+                role="img"
+                aria-label={`${waiting} waiting`}
+              >
+                {waiting}
+              </span>
+            )}
           </NavLink>
         </section>
       </nav>

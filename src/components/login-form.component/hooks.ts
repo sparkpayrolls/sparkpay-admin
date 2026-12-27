@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { $api } from "../../helpers/api/api";
 import { describeError, Failure } from "../../helpers/errors/notify-error";
 import { AUTH_DETAILS, AUTH_TOKEN } from "../../helpers/constants";
+import { safePath } from "../../helpers/safe-path/safe-path";
 import { useFormContext } from "../../helpers/hooks/use-form-context.hook/use-form-context.hook";
 import { useAppDispatch, useAppSelector } from "../../state/hooks";
 import { commitUser } from "../../state/reducers/user/user.reducer";
@@ -36,7 +37,7 @@ export const useLoginFormContext = () => {
     error,
     isLoggedIn: !!user,
     isSubmitting,
-    redirect: searchParams.get("redirect") || "/",
+    redirect: safePath(searchParams.get("redirect")),
     values,
     clearError() {
       setError(null);

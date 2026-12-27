@@ -21,6 +21,7 @@ import transfers from "./reducers/transfers/transfers.reducer";
 import payrollEmployees from "./reducers/payroll-employees/payroll-employee.reducer";
 import payrolls from "./reducers/payrolls/payroll.reducer";
 import authTokens from "./reducers/auth/auth.reducer";
+import hrRequestCount from "./reducers/hr-request-count/hr-request-count.reducer";
 import statutoryPayments from "./reducers/statutory-payments/statutory-payments.reducer";
 
 const reducers = combineReducers({
@@ -35,9 +36,10 @@ const reducers = combineReducers({
   payrolls,
   authTokens,
   statutoryPayments,
+  hrRequestCount,
 });
 const persistedReducers = persistReducer(
-  { key: "root", storage, blacklist: ["snackbar"] },
+  { key: "root", storage, blacklist: ["snackbar", "hrRequestCount"] },
   reducers
 );
 

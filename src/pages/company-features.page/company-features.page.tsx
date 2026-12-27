@@ -11,6 +11,7 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import moment from "moment";
 import { Link } from "react-router-dom";
+import { moduleLabel } from "../../helpers/hr-plans/hr-plans";
 import { WithAuth } from "../../hoc/with-auth.hoc/with-auth.hoc";
 import { DashboardLayout } from "../../layouts/dashboard.layout/dashboard.layout";
 import { useCompanyFeaturesPageContext } from "./hooks";
@@ -44,7 +45,15 @@ function _CompanyFeaturesPage() {
           <Link to={`/companies/${companyId}/hr-plan`} state={{ companyName }}>
             HR plan
           </Link>{" "}
-          opens one.
+          or a feature added on its{" "}
+          <Link
+            to={`/companies/${companyId}/hr-request`}
+            state={{ companyName }}
+          >
+            HR request
+          </Link>{" "}
+          page opens one. A switch does not set a price: to charge for a
+          feature, add it there.
         </Typography>
 
         {error ? (
@@ -69,7 +78,10 @@ function _CompanyFeaturesPage() {
                 {features.map((feature) => (
                   <TableRow key={feature.feature}>
                     <TableCell>
-                      <code>{feature.feature}</code>
+                      {moduleLabel(feature.feature)}
+                      <Typography variant="body2" color="text.secondary">
+                        <code>{feature.feature}</code>
+                      </Typography>
                     </TableCell>
                     <TableCell>{feature.plan || "None"}</TableCell>
                     <TableCell>
@@ -83,7 +95,7 @@ function _CompanyFeaturesPage() {
                         disabled={saving !== null}
                         onChange={() => toggle(feature)}
                         inputProps={{
-                          "aria-label": `Switch ${feature.feature} ${
+                          "aria-label": `Switch ${moduleLabel(feature.feature)} ${
                             feature.enabled ? "off" : "on"
                           }`,
                         }}

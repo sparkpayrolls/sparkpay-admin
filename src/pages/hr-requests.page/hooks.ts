@@ -1,17 +1,22 @@
 import NiceModal from "@ebay/nice-modal-react";
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { $api } from "../../helpers/api/api";
 import {
   HrSuiteRequest,
   HrSuiteRequestStatus,
 } from "../../helpers/api/modules/hr-suite-requests/types";
 import { notifyError } from "../../helpers/errors/notify-error";
-import { AnswerHrRequestModal } from "../../modals/answer-hr-request.modal/answer-hr-request.modal";
+import { CloseHrRequestModal } from "../../modals/close-hr-request.modal/close-hr-request.modal";
+import { useAppDispatch } from "../../state/hooks";
+import { loadHrRequestCount } from "../../state/reducers/hr-request-count/hr-request-count.reducer";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 
 type StatusFilter = HrSuiteRequestStatus | "";
 
 export const useHrRequestsPageContext = () => {
+  const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const [requests, setRequests] = useState<HrSuiteRequest[]>([]);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<StatusFilter>("waiting");
@@ -34,23 +39,17 @@ export const useHrRequestsPageContext = () => {
     load();
   }, [load]);
 
-  const answer = async (
-    request: HrSuiteRequest,
-    choice: "switchOn" | "close",
-  ) => {
-    const done = await NiceModal.show(AnswerHrRequestModal, {
-      request,
-      answer: choice,
+  const open = ({ company }: HrSuiteRequest) =>
+    navigate(`/companies/${company.id}/hr-request`, {
+      state: { companyName: company.name },
     });
+
+  const close = async (request: HrSuiteRequest) => {
+    const done = await NiceModal.show(CloseHrRequestModal, { request });
     if (!done) return;
-    snackbar({
-      open: true,
-      message:
-        choice === "switchOn"
-          ? `The HR Suite is on for ${request.company.name}`
-          : "Request closed",
-    });
+    snackbar({ open: true, message: "Request closed" });
     load();
+    loadHrRequestCount(dispatch);
   };
 
   return {
@@ -76,6 +75,7 @@ export const useHrRequestsPageContext = () => {
       setPage(1);
     },
     refresh: load,
-    answer,
+    open,
+    close,
   };
 };
