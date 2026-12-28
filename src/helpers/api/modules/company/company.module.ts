@@ -1,7 +1,13 @@
 import { AxiosInstance } from "axios";
-import { ApiResponseWithMeta } from "../../types";
+import { ApiResponse, ApiResponseWithMeta } from "../../types";
 import { BaseModule } from "../base/base.module";
-import { GetCompaniesQueryParams, GetCompaniesResponse } from "./types";
+import {
+  CompanyFeeChange,
+  CompanyFees,
+  GetCompaniesQueryParams,
+  GetCompaniesResponse,
+  UpdateCompanyFeesPayload,
+} from "./types";
 
 export class CompanyModule extends BaseModule {
   constructor($axios: AxiosInstance) {
@@ -20,5 +26,20 @@ export class CompanyModule extends BaseModule {
     return this.$get<ApiResponseWithMeta<GetCompaniesResponse[]>>("/", {
       params,
     });
+  }
+
+  getCompanyFees(companyId: string) {
+    return this.$get<ApiResponse<CompanyFees>>(`/${companyId}/fees`);
+  }
+
+  updateCompanyFees(companyId: string, payload: UpdateCompanyFeesPayload) {
+    return this.$put<ApiResponse<CompanyFees>>(`/${companyId}/fees`, payload);
+  }
+
+  getCompanyFeeHistory(companyId: string) {
+    return this.$get<ApiResponseWithMeta<CompanyFeeChange[]>>(
+      `/${companyId}/fees/history`,
+      { params: { page: 1, limit: 50 } }
+    );
   }
 }

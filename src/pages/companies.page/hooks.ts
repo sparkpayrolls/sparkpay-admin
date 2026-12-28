@@ -52,6 +52,7 @@ export const useCompaniesPageContext = () => {
     "Payroll\xa0Burden",
     "Wallet\xa0Balance",
     "Payroll\xa0Count",
+    "Fees",
     "Owner",
     "Owner\xa0Email",
     "Date\xa0Created",
