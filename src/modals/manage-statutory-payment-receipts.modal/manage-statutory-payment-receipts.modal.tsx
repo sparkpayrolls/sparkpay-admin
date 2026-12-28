@@ -43,7 +43,7 @@ export const ManageStatutoryPaymentReceiptsModal = NiceModal.create(
         {(modal) => (
           <Box sx={{ p: 3, minHeight: "100vh" }}>
             {/* Statutory Payment Info */}
-            <Paper sx={{ p: 2, mb: 3, bgcolor: "var(--canvas)" }}>
+            <Paper sx={{ p: 2, mb: 3, bgcolor: "var(--card-muted)" }}>
               <Typography variant="h6" gutterBottom>
                 {payload.statutoryPayment.statutoryType} payment
               </Typography>

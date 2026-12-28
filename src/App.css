@@ -211,9 +211,8 @@ body {
 }
 
 .login-form__title {
-  text-align: center;
-  text-transform: uppercase;
-  margin-bottom: 2rem;
+  text-align: left;
+  margin-bottom: 1rem;
 }
 
 /************
@@ -257,36 +256,55 @@ body {
 .sidebar__nav-section {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 4px;
 }
 
+/* Modern menu: words in text, icons in heading, the page under the pick */
 .sidebar__nav-section a {
-  color: var(--heading);
+  color: var(--text);
   text-decoration: none;
   display: flex;
-  gap: 18px;
+  gap: 0.875rem;
   align-items: center;
   min-height: 44px;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+}
+
+.sidebar__nav-section a span {
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .sidebar__nav-section a svg {
   flex: none;
-  color: var(--icon-idle);
+  color: var(--heading);
+}
+
+/* the lighter half of each icon is easy to see on the dark menu too */
+[data-theme="dark"] .sidebar__nav-section a svg path[opacity] {
+  opacity: 0.55;
 }
 
 .sidebar__nav-section a:hover {
-  background: var(--hover);
+  color: var(--heading);
 }
 
 .sidebar__nav-section a.current {
-  color: var(--link);
-  background: var(--brand-wash);
+  color: var(--heading);
+  background: var(--surface);
+}
+
+.sidebar__nav-section a.current span {
+  font-weight: 700;
 }
 
 .sidebar__nav-section a.current svg {
   color: var(--link);
+}
+
+.sidebar__logout-button {
+  color: var(--heading) !important;
 }
 
 .sidebar__nav-section a .sidebar__count {
@@ -326,8 +344,43 @@ body {
   }
 }
 
+/* the picked filter is a state, not the main action */
+.table__toolbar-tools .MuiButton-textPrimary {
+  color: var(--text);
+}
+
+.table__toolbar-tools .MuiButton-containedPrimary {
+  background: var(--canvas);
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.table__toolbar-tools .MuiButton-containedPrimary:hover {
+  background: var(--hover);
+}
+
+/* Legacy tables: inside the page's 24px edge (16px on phones), one line a
+   row, scrolling sideways only inside their own box */
 .table__container {
+  width: auto !important;
   height: var(--table-height, calc(100vh - 200px));
+  margin-inline: 1rem;
+  border-radius: var(--radius-md);
+}
+
+.table__container .MuiTableCell-root {
+  white-space: nowrap;
+}
+
+.table__container ~ .MuiTablePagination-root {
+  margin-inline: 1rem;
+}
+
+@media screen and (min-width: 600px) {
+  .table__container,
+  .table__container ~ .MuiTablePagination-root {
+    margin-inline: 1.5rem;
+  }
 }
 
 .table__tool-bar-button {
@@ -387,28 +440,6 @@ body {
 
 .fullscreen-loader__logo {
   width: 30px;
-  animation: heartBeat 1.2s infinite;
-}
-
-@keyframes heartBeat {
-  0% {
-    transform: scale(0.8);
-  }
-  5% {
-    transform: scale(0.9);
-  }
-  10% {
-    transform: scale(0.8);
-  }
-  15% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(0.8);
-  }
-  100% {
-    transform: scale(0.8);
-  }
 }
 
 .fullscreen-loader__progress {
@@ -432,7 +463,7 @@ body {
   row-gap: 0.25rem;
   padding: 1rem 1.25rem;
   border-radius: var(--radius-md);
-  background: var(--canvas);
+  background: var(--card-muted);
 }
 
 .analytics-card > * {
@@ -525,8 +556,8 @@ body {
 .profile-menu {
   font-family: inherit !important;
   color: var(--heading) !important;
-  margin-left: auto !important;
-  gap: 0.75rem;
+  min-width: 0;
+  gap: 0.5rem;
   padding: 4px !important;
   border-radius: var(--radius-md) !important;
 }
@@ -536,8 +567,77 @@ body {
 }
 
 .profile-menu__name {
+  overflow: hidden;
   font-size: 0.875rem;
   line-height: 1.25rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-menu__chevron {
+  width: 20px !important;
+  height: 20px !important;
+  color: var(--heading);
+}
+
+.profile-menu[aria-expanded="true"] .profile-menu__chevron {
+  transform: rotate(180deg);
+}
+
+/*****************
+** Theme switch **
+******************/
+/* Light | Dark at the top of every page: the picked half is solid blue */
+.theme-switch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+}
+
+.theme-switch__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text);
+  font: 500 0.875rem/1.25rem var(--font-app);
+  cursor: pointer;
+}
+
+.theme-switch__option svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-switch__option:hover {
+  color: var(--heading);
+}
+
+.theme-switch__option[aria-pressed="true"] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.theme-switch__option:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* phones: a little tighter, so the name still fits beside it */
+@media screen and (max-width: 479px) {
+  .theme-switch__option {
+    gap: 4px;
+    padding: 0 10px;
+    font-size: 0.8125rem;
+  }
 }
 
 .profile-menu__avatar {
@@ -728,7 +828,7 @@ body {
 ** AuthLayout **
 ****************/
 .auth-layout {
-  background: var(--brand);
+  background: var(--brand-dark);
   height: 100vh;
   width: 100vw;
   min-width: 320px;
@@ -737,12 +837,18 @@ body {
   padding: 0 1.125rem;
 }
 
+.auth-layout__tools {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+}
+
 .auth-layout__logo {
   max-height: 25px;
 }
 
 .auth-layout__header {
-  padding: 2.5rem;
+  padding: 1.5rem 2.5rem 2.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -853,6 +959,7 @@ body {
   transform: translateX(0);
 }
 
+/* the top bar has the page's own background, in light and dark */
 .dashboard-layout__header {
   padding: 0.75rem 1rem;
   position: sticky;
@@ -861,6 +968,21 @@ body {
   background: var(--surface);
   display: flex;
   align-items: center;
+  gap: 0.75rem;
+}
+
+.dashboard-layout__header-tools {
+  margin-left: auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media screen and (max-width: 479px) {
+  .dashboard-layout__header-tools {
+    gap: 0.5rem;
+  }
 }
 
 @media screen and (min-width: 1024px) {
@@ -902,7 +1024,7 @@ body {
 }
 
 .modal-layout__title-section {
-  background: var(--canvas);
+  background: var(--surface);
   width: 100%;
   padding: 2rem 1.25rem 1.5rem;
   display: flex;
@@ -1005,6 +1127,14 @@ body {
   color: var(--heading) !important;
 }
 
+.analytics-country {
+  border-bottom: 2px solid var(--line-strong) !important;
+}
+
+.analytics-country[aria-expanded="true"] {
+  border-color: var(--heading) !important;
+}
+
 .analytics-country svg {
   color: var(--icon-idle);
 }
@@ -1017,4 +1147,16 @@ body {
 td a,
 th a {
   color: var(--link);
+}
+
+/* fields inside side panels and pop-ups sit on their raised background */
+.MuiDrawer-paper .MuiOutlinedInput-root,
+.MuiPopover-paper .MuiOutlinedInput-root {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

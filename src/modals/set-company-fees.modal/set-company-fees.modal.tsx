@@ -307,7 +307,7 @@ export const SetCompanyFeesModal = NiceModal.create(
                 )}
 
                 {reviewing && (
-                  <Paper sx={{ p: 3, mb: 3, bgcolor: "var(--canvas)" }}>
+                  <Paper sx={{ p: 3, mb: 3, bgcolor: "var(--card-muted)" }}>
                     <Typography variant="subtitle1" gutterBottom>
                       Check before saving
                     </Typography>

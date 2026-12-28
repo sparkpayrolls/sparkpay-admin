@@ -30,8 +30,10 @@ const savedChoice = (): ThemeChoice => {
 
 const ThemeChoiceContext = createContext<{
   choice: ThemeChoice;
+  /** What the page shows now: the choice, or the device's when none */
+  mode: ThemeMode;
   setChoice: (choice: ThemeChoice) => void;
-}>({ choice: "device", setChoice: () => {} });
+}>({ choice: "device", mode: "light", setChoice: () => {} });
 
 export const useThemeChoice = () => useContext(ThemeChoiceContext);
 
@@ -59,6 +61,7 @@ export const AppThemeProvider = ({ children }: PropsWithChildren<{}>) => {
   const value = useMemo(
     () => ({
       choice,
+      mode,
       setChoice: (next: ThemeChoice) => {
         setChoiceState(next);
         try {
@@ -68,7 +71,7 @@ export const AppThemeProvider = ({ children }: PropsWithChildren<{}>) => {
         }
       },
     }),
-    [choice]
+    [choice, mode]
   );
 
   return (

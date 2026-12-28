@@ -1,26 +1,30 @@
 /* The design system's colors, sizes and fonts, from design-system/ in
    sparkpay-planning. Change them there first: design-tokens.test.ts keeps this
-   file the same as helpers/design-tokens.json. */
+   file the same as helpers/design-tokens.json.
+   V-18: the one look. Modern's menu, titles, words and lines, with Legacy's
+   pale grey cards and table headings (card-muted, table-head). */
 :root,
 [data-theme="light"] {
   color-scheme: light;
   --surface: #ffffff;
-  --canvas: #f7f9fb;
+  --canvas: #eff3f9;
   --surface-raised: #ffffff;
+  --card-muted: #f7f9fb;
+  --table-head: #f7f9fb;
   --hover: #f1f5f9;
   --brand: #1d4ed8;
   --brand-dark: #1e40af;
   --on-brand: #ffffff;
   --link: #1d4ed8;
   --brand-wash: #eff6ff;
-  --title: #0e347e;
+  --title: #0b2253;
   --heading: #0b2253;
-  --text: #5c6884;
-  --muted: #677389;
+  --text: #526079;
+  --muted: #57647c;
   --icon-idle: #b9c8d4;
-  --line: #eaedf4;
-  --line-strong: #dde5ee;
-  --field: #d7dce0;
+  --line: #e3e9f1;
+  --line-strong: #e3e9f1;
+  --field: #c5cfdd;
   --success-text: #15803d;
   --success-bright: #27be63;
   --success-icon: #1aa551;
@@ -47,13 +51,15 @@
   --surface: #101522;
   --canvas: #1a2033;
   --surface-raised: #212941;
+  --card-muted: #212941;
+  --table-head: #212941;
   --hover: #232b44;
   --brand: #2a5cec;
   --brand-dark: #2450d3;
   --on-brand: #ffffff;
   --link: #8fb1ff;
   --brand-wash: #1b2a55;
-  --title: #dbe5ff;
+  --title: #eef2fb;
   --heading: #eef2fb;
   --text: #a9b4cc;
   --muted: #8f9bb5;

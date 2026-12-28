@@ -4,6 +4,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { IF } from "../../components/if.component/if.component";
 import { ProfileMenu } from "../../components/profile-menu.component/profile-menu.component";
 import { SideBar } from "../../components/sidebar.component/sidebar.component";
+import { ThemeSwitch } from "../../components/theme-switch.component/theme-switch.component";
 import { useDashboardLayoutContext } from "./hooks";
 import { DashboardLayoutProps } from "./types";
 
@@ -47,7 +48,10 @@ export const DashboardLayout = (props: DashboardLayoutProps) => {
           >
             <MenuIcon />
           </button>
-          <ProfileMenu />
+          <div className="dashboard-layout__header-tools">
+            <ThemeSwitch />
+            <ProfileMenu />
+          </div>
         </div>
         <div>{props.children}</div>
       </div>

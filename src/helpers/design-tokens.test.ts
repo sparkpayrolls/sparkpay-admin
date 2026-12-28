@@ -30,7 +30,7 @@ it("screens use the names, never a typed-in color", () => {
     .filter((file) => /\.(tsx?|css)$/.test(file))
     .filter(
       (file) =>
-        !/\.test\.|^(look\/modern-)?tokens\.css$|theme-options\.ts$/.test(file)
+        !/\.test\.|^tokens\.css$|theme-options\.ts$/.test(file)
     )
     .flatMap((file) =>
       (

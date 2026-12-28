@@ -1,3 +1,4 @@
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import Avatar from "@mui/material/Avatar";
 import ButtonBase from "@mui/material/ButtonBase";
 import Popover from "@mui/material/Popover";
@@ -32,6 +33,7 @@ export const ProfileMenu = () => {
         <Avatar className="profile-menu__avatar">
           {name.charAt(0).toUpperCase()}
         </Avatar>
+        <KeyboardArrowDownIcon className="profile-menu__chevron" aria-hidden />
       </ButtonBase>
 
       <Popover

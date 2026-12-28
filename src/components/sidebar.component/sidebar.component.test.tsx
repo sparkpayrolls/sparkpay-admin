@@ -31,10 +31,10 @@ beforeEach(() => {
 
 it("gives every menu item its own icon", async () => {
   show();
-  // in tests an svg file is drawn as its file name
+  // an svg file is drawn as its file name in tests, SparkPay's icons as paths
   const icons = screen
     .getAllByRole("link")
-    .map((link) => link.textContent?.match(/[\w-]+\.svg/)?.[0]);
+    .map((link) => link.innerHTML.match(/<svg.*<\/svg>/)?.[0]);
 
   expect(icons).toHaveLength(13);
   expect(new Set(icons).size).toBe(13);

@@ -1,9 +1,6 @@
-import { ComponentType, SVGProps } from "react";
-import { currentLook } from "./look";
-
 /**
- * SparkPay's own menu icons for the modern look (V-16), the same family as the
- * employer dashboard. Every shape leans like the bolt in the logo. `solid`
+ * SparkPay's own menu icons (V-16, the only look since V-18), the same family
+ * as the employer dashboard. Every shape leans like the bolt in the logo. `solid`
  * carries the meaning, `soft` is the lighter half behind it, `line` a stroke.
  */
 type Drawing = { soft?: string; solid?: string; line?: string };
@@ -88,12 +85,3 @@ export const SparkIcon = ({ name }: { name: SparkIconName }) => {
     </svg>
   );
 };
-
-/** The menu icon for the look in use. */
-export const NavIcon = ({
-  name,
-  legacy: Legacy,
-}: {
-  name: SparkIconName;
-  legacy: ComponentType<SVGProps<SVGSVGElement>>;
-}) => (currentLook() === "modern" ? <SparkIcon name={name} /> : <Legacy />);
