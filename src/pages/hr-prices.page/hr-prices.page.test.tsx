@@ -62,6 +62,9 @@ it("shows each price, and never calls a missing one free", async () => {
   await show();
 
   expect(row("Claims")).toHaveTextContent("₦200.50 per employee per month");
+  expect(
+    screen.getByRole("link", { name: "Change the loan transfer fee" })
+  ).toHaveAttribute("href", "/loan-fee");
   expect(row("Leave")).toHaveTextContent("No price set");
   expect(row("Leave")).not.toHaveTextContent("Clear");
   expect(row("Ask HR")).toHaveTextContent("Free");

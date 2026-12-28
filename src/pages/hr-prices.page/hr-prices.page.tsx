@@ -1,6 +1,7 @@
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Link from "@mui/material/Link";
 import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -11,6 +12,7 @@ import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
+import { Link as RouterLink } from "react-router-dom";
 import { $api } from "../../helpers/api/api";
 import {
   HrFeaturePrice,
@@ -64,7 +66,10 @@ export function HrPricesView() {
           The usual price of each HR feature. It is filled in when staff switch
           a feature on for a company, and can be changed for that company.
           Changing it here changes nothing for a company that already has the
-          feature.
+          feature.{" "}
+          <Link component={RouterLink} to="/loan-fee">
+            Change the loan transfer fee
+          </Link>
         </Typography>
 
         {error && (

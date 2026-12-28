@@ -26,6 +26,20 @@ export type HrPriceChange = {
 
 export type HrPrices = { prices: HrFeaturePrice[]; changes: HrPriceChange[] };
 
+/** What a company pays for each staff loan paid from its wallet. */
+export type LoanPayoutFee = {
+  feeKobo: number;
+  maxKobo: number;
+  changes: {
+    id: string;
+    /** their name, or null when the account is gone */
+    changedBy: string | null;
+    beforeKobo: number;
+    afterKobo: number;
+    createdAt: string | null;
+  }[];
+};
+
 /** One feature a company has besides its plan, at its own price. */
 export type HrAddon = HrPrice & {
   id: string;

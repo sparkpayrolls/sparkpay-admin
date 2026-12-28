@@ -9,6 +9,7 @@ import {
   HrBills,
   HrBillsQuery,
   HrPrices,
+  LoanPayoutFee,
   PayHrBillBody,
   SetHrPriceBody,
 } from "./types";
@@ -27,6 +28,16 @@ export class HrChargesModule extends BaseModule {
 
   setPrice(feature: string, body: SetHrPriceBody) {
     return this.$put<ApiResponse>(`/hr-prices/${id(feature)}`, body);
+  }
+
+  getLoanFee() {
+    return this.$get<ApiResponse<LoanPayoutFee>>("/loan-payout-fee");
+  }
+
+  setLoanFee(feeKobo: number) {
+    return this.$put<ApiResponse<LoanPayoutFee>>("/loan-payout-fee", {
+      feeKobo,
+    });
   }
 
   getCompanyRequest(companyId: string) {

@@ -24,6 +24,7 @@ import CompanyHrPlanPage from "./pages/company-hr-plan.page/company-hr-plan.page
 import CompanyHrRequestPage from "./pages/company-hr-request.page/company-hr-request.page";
 import HrBillsPage from "./pages/hr-bills.page/hr-bills.page";
 import HrPricesPage from "./pages/hr-prices.page/hr-prices.page";
+import LoanFeePage from "./pages/loan-fee.page/loan-fee.page";
 import HrPlansPage from "./pages/hr-plans.page/hr-plans.page";
 
 function App() {
@@ -66,6 +67,7 @@ function App() {
             />
             <Route path="/hr-plans" element={<HrPlansPage />} />
             <Route path="/hr-prices" element={<HrPricesPage />} />
+            <Route path="/loan-fee" element={<LoanFeePage />} />
             <Route path="/hr-bills" element={<HrBillsPage />} />
             <Route
               path="/payroll-employees"
