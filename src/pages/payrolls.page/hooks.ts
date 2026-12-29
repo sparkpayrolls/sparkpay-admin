@@ -23,6 +23,7 @@ export const usePayrollsPageContext = () => {
     shouldRefresh,
     key,
     params,
+    unfilteredParams,
     setParams,
     setLoading,
     refresh,
@@ -47,6 +48,7 @@ export const usePayrollsPageContext = () => {
       helpers.setSubmitting(false);
     },
     initialValues: params,
+    resetValues: unfilteredParams,
   });
 
   const { data, meta } = payrollEmployees[key] || {};

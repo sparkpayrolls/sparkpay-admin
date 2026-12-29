@@ -1,8 +1,6 @@
-import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
 import { Box, Typography } from "@mui/material";
 import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
-import { ReactComponent as HrPlansIcon } from "../../assets/icons/hr-plans.svg";
 import { ReactComponent as Logo } from "../../assets/svgs/logo-text.svg";
 import { SparkIcon } from "../nav-icon.component/nav-icon.component";
 import { Util } from "../../helpers/util/util";
@@ -92,7 +90,7 @@ export const SideBar = () => {
             to="/hr-plans"
             className={({ isActive: current }) => Util.classNames({ current })}
           >
-            <HrPlansIcon />
+            <SparkIcon name="hrPlans" />
             <Typography component="span">HR plans</Typography>
           </NavLink>
 
@@ -150,7 +148,7 @@ export const SideBar = () => {
       <Box className="sidebar__footer">
         <AppButton
           className="sidebar__logout-button"
-          startIcon={<PowerSettingsNewIcon />}
+          startIcon={<SparkIcon name="logout" />}
           onClick={handleLogoutClick}
         >
           Logout

@@ -24,6 +24,7 @@ export const useStatutoryPaymentsPageContext = () => {
     shouldRefresh,
     key,
     params,
+    unfilteredParams,
     setParams,
     refresh,
     onPageChange,
@@ -197,6 +198,7 @@ export const useStatutoryPaymentsPageContext = () => {
       helpers.setSubmitting(false);
     },
     initialValues: params,
+    resetValues: unfilteredParams,
   });
 
   return {
