@@ -20,3 +20,37 @@ export type Data = {
 };
 
 export type GetDataResponse = Data[];
+
+export type OverviewPeriod =
+  | "thisYear"
+  | "last12Months"
+  | "lastYear"
+  | "allTime";
+
+export type CountryActivity = {
+  countryId: string;
+  today: {
+    amount: number;
+    completed: number;
+    processing: number;
+    failedTransfers: number;
+  };
+  attention: {
+    failedTransfers: { count: number; amount: number };
+    pausedPayrolls: { count: number; company: string | null };
+    statutoryPayments: { count: number };
+  };
+  topCompanies: Record<
+    OverviewPeriod,
+    { id: string; name: string; employees: number; amount: number }[]
+  >;
+  recentPayrolls: {
+    id: string;
+    company: string;
+    month: string;
+    employees: number;
+    amount: number;
+    status: string;
+    payDate: string;
+  }[];
+};

@@ -1,7 +1,7 @@
 import { AxiosInstance } from "axios";
 import { ApiResponse } from "../../types";
 import { BaseModule } from "../base/base.module";
-import { GetDataResponse } from "./types";
+import { CountryActivity, GetDataResponse } from "./types";
 
 export class DashboardModule extends BaseModule {
   constructor($axios: AxiosInstance) {
@@ -10,6 +10,15 @@ export class DashboardModule extends BaseModule {
 
   async getData() {
     const { data } = await this.$get<ApiResponse<GetDataResponse>>("/data");
+
+    return data;
+  }
+
+  /** Today, what needs attention, top companies and recent payrolls. */
+  async getActivity() {
+    const { data } = await this.$get<ApiResponse<CountryActivity[]>>(
+      "/activity"
+    );
 
     return data;
   }

@@ -1,90 +1,359 @@
-import { PropsWithChildren, useId, useState } from "react";
-import Box from "@mui/material/Box";
-import ButtonBase from "@mui/material/ButtonBase";
-import Collapse from "@mui/material/Collapse";
-import Typography from "@mui/material/Typography";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import TrendingDownIcon from "@mui/icons-material/TrendingDown";
-import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
-import Alert from "@mui/material/Alert";
-import Button from "@mui/material/Button";
+import { PropsWithChildren } from "react";
+import moment from "moment";
 import { Link } from "react-router-dom";
+import {
+  CountryActivity,
+  OverviewPeriod,
+} from "../../helpers/api/modules/dashboard/types";
+import {
+  SparkIcon,
+  SparkIconName,
+} from "../../components/nav-icon.component/nav-icon.component";
+import { StatusWord } from "../../components/status-word.component/status-word.component";
 import { useAppSelector } from "../../state/hooks";
-import { IF } from "../../components/if.component/if.component";
+import { Change, shortNumber } from "./overview.helpers";
 
-export const TrendingIcon = (props: { current: number; previous: number }) => {
-  const { current, previous } = props;
+export const money = (symbol: string, value: number) =>
+  `${symbol} ${Math.round(value).toLocaleString("en")}`;
+
+const countOf = (count: number, one: string, many: string) =>
+  `${count.toLocaleString("en")} ${count === 1 ? one : many}`;
+
+/** Buttons side by side, one of them chosen. */
+export const Choices = <T extends string>(props: {
+  label: string;
+  options: { value: T; label: string }[];
+  value: T;
+  onChange(value: T): void;
+}) => (
+  <div className="overview__choices" role="group" aria-label={props.label}>
+    {props.options.map(({ value, label }) => (
+      <button
+        key={value}
+        type="button"
+        aria-pressed={value === props.value}
+        onClick={() => props.onChange(value)}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+);
+
+export const ChangeWords = ({ change }: { change: Change }) => {
+  if (!change) return null;
+  const { percent, words } = change;
+  const down = percent < 0;
+  const size = Math.abs(percent);
 
   return (
+    <span
+      className={`overview__change${down ? " overview__change--down" : ""}`}
+    >
+      <strong>
+        <SparkIcon name={down ? "down" : "up"} />
+        {down ? "Down" : "Up"} {size.toFixed(size < 10 ? 1 : 0)}%
+      </strong>{" "}
+      {words}
+    </span>
+  );
+};
+
+/** A small line without numbers, beside the figure it belongs to. */
+export const SmallLine = ({ values }: { values: number[] }) => {
+  const highest = Math.max(1, ...values) * 1.1;
+  const line = values
+    .map(
+      (value, i) =>
+        `${i ? "L" : "M"}${(i * 100) / (values.length - 1)} ${
+          60 - (Math.max(0, value) / highest) * 54
+        }`
+    )
+    .join("");
+
+  return (
+    <svg
+      className="overview__line"
+      viewBox="0 0 100 60"
+      preserveAspectRatio="none"
+      aria-hidden
+    >
+      <path d={`${line}L100 60L0 60z`} />
+      <path d={line} />
+    </svg>
+  );
+};
+
+export const NumberCard = (props: {
+  icon: SparkIconName;
+  label: string;
+  count: number;
+  added: number;
+  to?: string;
+}) => {
+  const { icon, label, count, added, to } = props;
+  const content = (
     <>
-      <IF condition={current < previous}>
-        <Box className="analytics-card__trend" color="error.main">
-          <TrendingDownIcon />
-        </Box>
-      </IF>
-
-      <IF condition={current > previous}>
-        <Box className="analytics-card__trend" color="success.main">
-          <TrendingUpIcon />
-        </Box>
-      </IF>
-
-      <IF condition={current === previous}>
-        <Box className="analytics-card__trend" color="success.main">
-          <TrendingFlatIcon />
-        </Box>
-      </IF>
+      <div>
+        <strong>{count.toLocaleString("en")}</strong>
+        {label}
+        <small>
+          <b>+{added.toLocaleString("en")}</b> this month
+        </small>
+      </div>
+      <span className="overview__badge">
+        <SparkIcon name={icon} />
+      </span>
     </>
   );
-};
 
-/** Says when companies wait for an answer. The menu asks for the count. */
-export const WaitingHrRequests = () => {
-  const waiting = useAppSelector((state) => state.hrRequestCount);
-  if (!waiting) return null;
-
-  return (
-    <Alert
-      severity="info"
-      sx={{ mb: 3 }}
-      action={
-        <Button component={Link} to="/hr-requests">
-          See requests
-        </Button>
-      }
-    >
-      {waiting === 1 ? "1 company is" : `${waiting} companies are`} waiting for
-      HR features
-    </Alert>
+  return to ? (
+    <Link className="overview__number" to={to}>
+      {content}
+    </Link>
+  ) : (
+    <div className="overview__number">{content}</div>
   );
 };
 
-/** One country's figures, under a heading that opens and closes them. */
-export const CountrySection = (
-  props: PropsWithChildren<{ name: string; defaultOpen?: boolean }>
-) => {
-  const { name, defaultOpen = false, children } = props;
-  const [open, setOpen] = useState(defaultOpen);
-  const contentId = useId();
+/** What a card says while its figures load, and when they did not. */
+export const CardWait = ({ failed }: { failed: boolean }) => (
+  <p className="overview__small" style={{ marginTop: 16 }}>
+    {failed ? "This did not load. Press refresh to try again." : "Loading..."}
+  </p>
+);
+
+export const TodayList = (props: {
+  symbol: string;
+  today: CountryActivity["today"];
+}) => {
+  const { symbol, today } = props;
+  const rows = [
+    ["Processed", money(symbol, today.amount)],
+    ["Payrolls completed", today.completed],
+    ["Payrolls processing", today.processing],
+    ["Transfers failed", today.failedTransfers],
+  ];
 
   return (
-    <section>
-      <Typography variant="h5" component="h2">
-        <ButtonBase
-          className="analytics-country"
-          aria-expanded={open}
-          aria-controls={contentId}
-          onClick={() => setOpen(!open)}
-        >
-          {name}
-          <ExpandMoreIcon />
-        </ButtonBase>
-      </Typography>
+    <dl className="overview__list">
+      {rows.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+};
 
-      <Collapse in={open} id={contentId}>
-        <Box pt={3}>{children}</Box>
-      </Collapse>
-    </section>
+const AttentionItem = (
+  props: PropsWithChildren<{
+    icon: SparkIconName;
+    to: string;
+    title: string;
+    tone?: "error" | "warning";
+  }>
+) => (
+  <li>
+    <Link className="overview__attention" to={props.to}>
+      <span
+        className={`overview__tone${
+          props.tone ? ` overview__tone--${props.tone}` : ""
+        }`}
+      >
+        <SparkIcon name={props.icon} />
+      </span>
+      <span>
+        <strong>{props.title}</strong>
+        <span className="overview__small">{props.children}</span>
+      </span>
+      <SparkIcon name="next" />
+    </Link>
+  </li>
+);
+
+/** Each line opens the page where staff can answer it. */
+export const AttentionList = (props: {
+  symbol: string;
+  attention: CountryActivity["attention"];
+}) => {
+  const { symbol, attention } = props;
+  const { failedTransfers, pausedPayrolls, statutoryPayments } = attention;
+  // the menu asks for this count. It is for every country together
+  const hrRequests = useAppSelector((state) => state.hrRequestCount) || 0;
+
+  if (
+    !failedTransfers.count &&
+    !pausedPayrolls.count &&
+    !statutoryPayments.count &&
+    !hrRequests
+  ) {
+    return (
+      <p className="overview__small" style={{ marginTop: 16 }}>
+        Nothing needs you right now.
+      </p>
+    );
+  }
+
+  return (
+    <ul className="overview__list">
+      {failedTransfers.count > 0 && (
+        <AttentionItem
+          icon="transfers"
+          tone="error"
+          to="/payroll-employees"
+          title={countOf(
+            failedTransfers.count,
+            "salary transfer failed",
+            "salary transfers failed"
+          )}
+        >
+          {money(symbol, failedTransfers.amount)} not delivered
+        </AttentionItem>
+      )}
+      {pausedPayrolls.count > 0 && (
+        <AttentionItem
+          icon="paused"
+          tone="warning"
+          to="/payrolls"
+          title={countOf(
+            pausedPayrolls.count,
+            "payroll paused",
+            "payrolls paused"
+          )}
+        >
+          {pausedPayrolls.company || "From more than one company"}
+        </AttentionItem>
+      )}
+      {hrRequests > 0 && (
+        <AttentionItem
+          icon="hrRequests"
+          to="/hr-requests"
+          title={countOf(hrRequests, "HR Suite request", "HR Suite requests")}
+        >
+          Waiting for an answer, all countries
+        </AttentionItem>
+      )}
+      {statutoryPayments.count > 0 && (
+        <AttentionItem
+          icon="statutoryPayments"
+          to="/statutory-payments"
+          title={countOf(
+            statutoryPayments.count,
+            "statutory payment",
+            "statutory payments"
+          )}
+        >
+          Not paid yet
+        </AttentionItem>
+      )}
+    </ul>
+  );
+};
+
+export const TopCompanies = (props: {
+  symbol: string;
+  period: OverviewPeriod;
+  /** Processed by every company in the period. */
+  total: number;
+  companies: CountryActivity["topCompanies"];
+}) => {
+  const { symbol, period, total, companies } = props;
+  const rows = companies[period] || [];
+
+  if (!rows.length) {
+    return (
+      <p className="overview__small" style={{ marginTop: 16 }}>
+        No payrolls in this period.
+      </p>
+    );
+  }
+
+  return (
+    <div className="overview__table">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th className="overview__right">Employees</th>
+            <th className="overview__right">Processed</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ id, name, employees, amount }) => (
+            <tr key={id}>
+              <td>{name}</td>
+              <td className="overview__right">
+                {employees.toLocaleString("en")}
+              </td>
+              <td className="overview__right">
+                {symbol} {shortNumber(amount)}
+              </td>
+              <td>
+                <div className="overview__share">
+                  <div className="overview__meter" aria-hidden>
+                    <span
+                      style={{ width: `${(amount / rows[0].amount) * 100}%` }}
+                    />
+                  </div>
+                  {total > 0 &&
+                    `${Math.min(100, (amount / total) * 100).toFixed(1)}%`}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export const RecentPayrolls = (props: {
+  symbol: string;
+  payrolls: CountryActivity["recentPayrolls"];
+}) => {
+  if (!props.payrolls.length) {
+    return (
+      <p className="overview__small" style={{ marginTop: 16 }}>
+        No payrolls yet.
+      </p>
+    );
+  }
+
+  return (
+    <div className="overview__table">
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Month</th>
+            <th className="overview__right">Employees</th>
+            <th className="overview__right">Amount</th>
+            <th>Status</th>
+            <th>Pay date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {props.payrolls.map((payroll) => (
+            <tr key={payroll.id}>
+              <td>{payroll.company}</td>
+              <td>{payroll.month}</td>
+              <td className="overview__right">
+                {payroll.employees.toLocaleString("en")}
+              </td>
+              <td className="overview__right">
+                {money(props.symbol, payroll.amount)}
+              </td>
+              <td>
+                <StatusWord status={payroll.status} />
+              </td>
+              <td>{moment(payroll.payDate).format("MMMM D, YYYY")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 };
