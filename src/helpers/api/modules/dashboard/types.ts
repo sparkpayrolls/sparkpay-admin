@@ -29,6 +29,8 @@ export type OverviewPeriod =
 
 export type CountryActivity = {
   countryId: string;
+  /** Companies and employees really paid. */
+  customers?: { active: number; paidThisMonth: number };
   today: {
     amount: number;
     completed: number;
@@ -53,4 +55,39 @@ export type CountryActivity = {
     status: string;
     payDate: string;
   }[];
+};
+
+export type CustomerGroup = "active" | "dormant" | "never" | "test";
+
+export type CompanyMonth = {
+  /** YYYY-MM */
+  month: string;
+  /** Employees whose salary went through. 0: nobody was paid. */
+  people: number;
+  amount: number;
+  payrollFee: number;
+  transferFee: number;
+  remittanceFee: number;
+  hrFee: number;
+  kept: number;
+  remitted: boolean;
+};
+
+export type CompanyAnalytics = {
+  id: string;
+  name: string;
+  group: CustomerGroup;
+  signedUp: string;
+  lastPaid: string | null;
+  employees: number;
+  remittanceRate: number;
+  /** Oldest first. Empty for a test account. */
+  months: CompanyMonth[];
+};
+
+export type CountryAnalytics = {
+  countryId: string;
+  name: string;
+  currencySymbol: string;
+  companies: CompanyAnalytics[];
 };

@@ -36,8 +36,8 @@ it("gives every menu item its own icon", async () => {
     .getAllByRole("link")
     .map((link) => link.innerHTML.match(/<svg.*<\/svg>/)?.[0]);
 
-  expect(icons).toHaveLength(13);
-  expect(new Set(icons).size).toBe(13);
+  expect(icons).toHaveLength(14);
+  expect(new Set(icons).size).toBe(14);
   expect(icons).not.toContain(undefined);
   expect(await screen.findByLabelText("2 waiting")).toBeInTheDocument();
 });

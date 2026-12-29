@@ -3,15 +3,22 @@ import { useParamStateKey } from "../../../hooks";
 import { useAppDispatch, useAppSelector } from "../../../state/hooks";
 import { UsePageContextDataParams } from "./types";
 
-/** "/payrolls?status=paused" opens the list already filtered. */
-const withStatusFromAddress = <P extends Record<string, unknown>>(
+/**
+ * "/payrolls?status=paused" opens the list already filtered, and
+ * "/companies?search=Acme" already searched.
+ */
+const withFilterFromAddress = <P extends Record<string, unknown>>(
   params: P
 ) => {
-  const status = new URLSearchParams(window.location.search).getAll("status");
+  const address = new URLSearchParams(window.location.search);
+  const status = address.getAll("status");
+  const search = address.get("search");
 
-  return status.length && Array.isArray(params.status)
-    ? { ...params, status }
-    : params;
+  return {
+    ...params,
+    ...(status.length && Array.isArray(params.status) ? { status } : {}),
+    ...(search ? { search } : {}),
+  };
 };
 
 export const usePageContextData = <
@@ -26,7 +33,7 @@ export const usePageContextData = <
   const [loading, setLoading] = useState(false);
   const [shouldRefresh, setRefresh] = useState(false);
   const [_params, setParams] = useState(() =>
-    withStatusFromAddress(initialParams)
+    withFilterFromAddress(initialParams)
   );
   const key = useParamStateKey(_params, data);
 

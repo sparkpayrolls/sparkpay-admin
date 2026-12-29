@@ -71,6 +71,7 @@ const CountryOverview = (props: { point: CountryData; activity: Activity }) => {
     activity && activity !== "failed"
       ? activity.find(({ countryId }) => countryId === point.country.id)
       : undefined;
+  const analytics = `/analytics?country=${point.country.id}`;
   const before = lastMonth(point.revenue.amountTrend, now);
   const wait = <CardWait failed={activity !== null} />;
 
@@ -185,16 +186,19 @@ const CountryOverview = (props: { point: CountryData; activity: Activity }) => {
       <div className="overview__numbers">
         <NumberCard
           icon="companies"
-          label="Companies"
-          count={point.companies.count}
+          label="Active companies"
+          count={mine?.customers?.active}
           added={thisMonth(point.companies.trend, now)}
-          to="/companies"
+          also={`${point.companies.count.toLocaleString("en")} signed up`}
+          to={analytics}
         />
         <NumberCard
           icon="payrollEmployees"
-          label="Employees"
-          count={point.employees.count}
+          label={`Employees paid in ${now.format("MMMM")}`}
+          count={mine?.customers?.paidThisMonth}
           added={thisMonth(point.employees.trend, now)}
+          also={`${point.employees.count.toLocaleString("en")} on the books`}
+          to={analytics}
         />
         <NumberCard
           icon="users"

@@ -44,6 +44,11 @@
   --chart-2: #ffd04d;
   --chart-3: #8273d9;
   --chart-4: #f3a358;
+  /* Analytics: one for each type of fee */
+  --fee-1: #1d4ed8;
+  --fee-2: #d97706;
+  --fee-3: #0d9488;
+  --fee-4: #8b5cf6;
   --shadow-raised: 0px 2px 8px rgba(205, 217, 229, 0.52);
 }
 [data-theme="dark"] {
@@ -86,6 +91,11 @@
   --chart-2: #ffd04d;
   --chart-3: #9a8cf0;
   --chart-4: #f3a358;
+  /* Analytics: one for each type of fee */
+  --fee-1: #4a7df5;
+  --fee-2: #c9781a;
+  --fee-3: #159a8c;
+  --fee-4: #9b6cf0;
   --shadow-raised: 0px 8px 24px rgba(0, 0, 0, 0.45);
 }
 :root {

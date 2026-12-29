@@ -1,7 +1,7 @@
 import { AxiosInstance } from "axios";
 import { ApiResponse } from "../../types";
 import { BaseModule } from "../base/base.module";
-import { CountryActivity, GetDataResponse } from "./types";
+import { CountryActivity, CountryAnalytics, GetDataResponse } from "./types";
 
 export class DashboardModule extends BaseModule {
   constructor($axios: AxiosInstance) {
@@ -18,6 +18,15 @@ export class DashboardModule extends BaseModule {
   async getActivity() {
     const { data } = await this.$get<ApiResponse<CountryActivity[]>>(
       "/activity"
+    );
+
+    return data;
+  }
+
+  /** Who pays through SparkPay and what each company brings in, by month. */
+  async getAnalytics() {
+    const { data } = await this.$get<ApiResponse<CountryAnalytics[]>>(
+      "/analytics"
     );
 
     return data;

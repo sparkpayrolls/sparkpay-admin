@@ -28,6 +28,13 @@ export class CompanyModule extends BaseModule {
     });
   }
 
+  setTestAccount(companyId: string, isTestAccount: boolean) {
+    return this.$put<ApiResponse<unknown>>(
+      `/${encodeURIComponent(companyId)}/test-account`,
+      { isTestAccount }
+    );
+  }
+
   getCompanyFees(companyId: string) {
     return this.$get<ApiResponse<CompanyFees>>(`/${companyId}/fees`);
   }

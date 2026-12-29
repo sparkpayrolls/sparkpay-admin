@@ -11,6 +11,11 @@ const WIDEST_BAR = 24;
 const LABEL_ROOM = 38;
 const TIP_WIDTH = 184;
 const TIP_HEIGHT = 92;
+/** For each line below the figure. */
+const TIP_LINE = 20;
+const WIDE_TIP = 232;
+/** Between the pieces of a stacked bar. */
+const PIECE_GAP = 2;
 const TIP_GAP = 10;
 
 const changeWords = (value: number, before: Bar) => {
@@ -60,16 +65,52 @@ export const VolumeChart = ({ bars, title, format, wholeOnly }: Props) => {
   const tallest = bars.map(({ value }) => value).lastIndexOf(highest);
   const shown = active === null ? undefined : bars[active];
   const before = active ? bars[active - 1] : undefined;
+  const linesOf = ({ parts = [], notes = [] }: Bar) =>
+    parts.filter(({ value }) => value > 0).length + notes.length;
+  const tipWidth = bars.some(linesOf) ? WIDE_TIP : TIP_WIDTH;
+  const barPath = (left: number, from: number, to: number, isTop: boolean) => {
+    const round = isTop ? Math.min(4, from - to, barWidth / 2) : 0;
+
+    return `M${left} ${from}V${to + round}q0 -${round} ${round} -${round}h${
+      barWidth - 2 * round
+    }q${round} 0 ${round} ${round}V${from}z`;
+  };
+  /** Each piece from the bottom, with where it starts and ends. */
+  const piecesOf = (bar: Bar) => {
+    const parts = (bar.parts || []).filter(({ value }) => value > 0);
+    let below = 0;
+
+    return parts
+      .map(({ label, value, color }, i) => {
+        const from = y(below) - (i ? PIECE_GAP : 0);
+        below += value;
+
+        return {
+          label,
+          color,
+          from,
+          to: y(below),
+          top: i === parts.length - 1,
+        };
+      })
+      .filter(({ from, to }) => from > to);
+  };
 
   /** Beside its bar, on the side with more room, so the bar stays in view. */
   const tipPlace = (i: number) => {
     const middle = LEFT + slot * (i + 0.5);
     const away = barWidth / 2 + TIP_GAP;
-    const left = middle > width / 2 ? middle - away - TIP_WIDTH : middle + away;
+    const left = middle > width / 2 ? middle - away - tipWidth : middle + away;
 
     return {
-      left: Math.max(0, Math.min(width - TIP_WIDTH, left)),
-      top: Math.min(y(bars[i].value), BASE - TIP_HEIGHT),
+      left: Math.max(0, Math.min(width - tipWidth, left)),
+      top: Math.max(
+        0,
+        Math.min(
+          y(bars[i].value),
+          BASE - TIP_HEIGHT - TIP_LINE * linesOf(bars[i])
+        )
+      ),
     };
   };
 
@@ -100,22 +141,24 @@ export const VolumeChart = ({ bars, title, format, wholeOnly }: Props) => {
         {bars.map((bar, i) => {
           const middle = LEFT + slot * (i + 0.5);
           const left = middle - barWidth / 2;
-          const height = BASE - y(bar.value);
-          const round = Math.min(4, height, barWidth / 2);
 
           return (
             <g key={bar.name}>
-              {bar.value > 0 && (
-                <path
-                  className="volume-chart__bar"
-                  opacity={active === null || active === i ? 1 : 0.35}
-                  d={`M${left} ${BASE}V${
-                    y(bar.value) + round
-                  }q0 -${round} ${round} -${round}h${
-                    barWidth - 2 * round
-                  }q${round} 0 ${round} ${round}V${BASE}z`}
-                />
-              )}
+              <g opacity={active === null || active === i ? 1 : 0.35}>
+                {bar.value > 0 && !bar.parts && (
+                  <path
+                    className="volume-chart__bar"
+                    d={barPath(left, BASE, y(bar.value), true)}
+                  />
+                )}
+                {piecesOf(bar).map(({ label, color, from, to, top: isTop }) => (
+                  <path
+                    key={label}
+                    style={{ fill: `var(${color})` }}
+                    d={barPath(left, from, to, isTop)}
+                  />
+                ))}
+              </g>
               {i === tallest && highest > 0 && (
                 <text
                   className="volume-chart__top"
@@ -156,7 +199,7 @@ export const VolumeChart = ({ bars, title, format, wholeOnly }: Props) => {
         <div
           className="volume-chart__tip"
           aria-hidden
-          style={{ width: TIP_WIDTH, ...tipPlace(active) }}
+          style={{ width: tipWidth, ...tipPlace(active) }}
         >
           {shown.name}
           {shown.running && " so far"}
@@ -166,6 +209,21 @@ export const VolumeChart = ({ bars, title, format, wholeOnly }: Props) => {
             before &&
             before.value > 0 &&
             changeWords(shown.value, before)}
+          {(shown.parts || [])
+            .filter(({ value }) => value > 0)
+            .map(({ label, value, color }) => (
+              <div key={label} className="volume-chart__tip-line">
+                <i style={{ background: `var(${color})` }} />
+                {label}
+                <span>{format(value)}</span>
+              </div>
+            ))}
+          {(shown.notes || []).map(({ label, value }) => (
+            <div key={label} className="volume-chart__tip-line">
+              {label}
+              <span>{value}</span>
+            </div>
+          ))}
         </div>
       )}
     </div>
