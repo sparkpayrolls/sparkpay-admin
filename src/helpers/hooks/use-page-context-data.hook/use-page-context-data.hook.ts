@@ -3,6 +3,17 @@ import { useParamStateKey } from "../../../hooks";
 import { useAppDispatch, useAppSelector } from "../../../state/hooks";
 import { UsePageContextDataParams } from "./types";
 
+/** "/payrolls?status=paused" opens the list already filtered. */
+const withStatusFromAddress = <P extends Record<string, unknown>>(
+  params: P
+) => {
+  const status = new URLSearchParams(window.location.search).getAll("status");
+
+  return status.length && Array.isArray(params.status)
+    ? { ...params, status }
+    : params;
+};
+
 export const usePageContextData = <
   K,
   P extends Record<string, unknown> = Record<string, unknown>
@@ -14,7 +25,9 @@ export const usePageContextData = <
   const data = useAppSelector((state) => state[stateKey]);
   const [loading, setLoading] = useState(false);
   const [shouldRefresh, setRefresh] = useState(false);
-  const [_params, setParams] = useState(initialParams);
+  const [_params, setParams] = useState(() =>
+    withStatusFromAddress(initialParams)
+  );
   const key = useParamStateKey(_params, data);
 
   const _getData = useCallback(() => {

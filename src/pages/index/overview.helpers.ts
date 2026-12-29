@@ -52,15 +52,11 @@ const monthsUntil = (last: moment.Moment, count: number) =>
 const percentChange = (now: number, before: number, words: string): Change =>
   before > 0 ? { percent: (now / before - 1) * 100, words } : null;
 
-/** This month against the one before. Nothing when there was none before. */
-export const monthChange = (trend: Trend, now: moment.Moment): Change => {
-  const before = now.clone().startOf("month").subtract(1, "month");
+/** The month before this one, to read beside a month still running. */
+export const lastMonth = (trend: Trend, now: moment.Moment) => {
+  const month = now.clone().startOf("month").subtract(1, "month");
 
-  return percentChange(
-    trend[now.format(KEY)] || 0,
-    trend[before.format(KEY)] || 0,
-    `on ${before.format("MMMM")}`
-  );
+  return { name: month.format("MMMM"), value: trend[month.format(KEY)] || 0 };
 };
 
 export const thisMonth = (trend: Trend, now: moment.Moment) =>
@@ -84,7 +80,6 @@ export const periodFigures = (
   const thisKey = now.format(KEY);
   const decemberOf = (year: number) => moment([year, 11, 1]);
   const year = now.year();
-  const monthNumber = now.month() + 1;
 
   const start =
     Object.keys(first)
@@ -102,33 +97,23 @@ export const periodFigures = (
   }[period]();
   const sum = total(trend, months);
 
-  // the same number of months on both sides, or the change says nothing
-  const change = {
-    thisYear: () =>
-      percentChange(
-        sum,
-        total(
-          trend,
-          monthsUntil(moment([year - 1, now.month(), 1]), monthNumber)
-        ),
-        monthNumber === 12
-          ? `on ${year - 1}`
-          : `on the same months of ${year - 1}`
-      ),
-    last12Months: () =>
-      percentChange(
-        sum,
-        total(trend, monthsUntil(now.clone().subtract(1, "year"), 12)),
-        "on the 12 months before"
-      ),
-    lastYear: () =>
-      percentChange(
-        sum,
-        total(trend, monthsUntil(decemberOf(year - 2), 12)),
-        `on ${year - 2}`
-      ),
-    allTime: () => null,
-  }[period]();
+  // Only months that have ended, and the same ones on both sides. A month
+  // that is still running would look like a fall.
+  const ended = months.filter((month) => month < thisKey);
+  const yearsBack = (count: number) =>
+    ended.map((month) =>
+      moment(month, KEY).subtract(count, "years").format(KEY)
+    );
+  const words = {
+    thisYear: `on ${year - 1}, up to the end of last month`,
+    last12Months: "on a year before, up to the end of last month",
+    lastYear: `on ${year - 2}`,
+    allTime: "",
+  }[period];
+  const change =
+    period === "allTime"
+      ? null
+      : percentChange(total(trend, ended), total(trend, yearsBack(1)), words);
 
   const oneYear = new Set(months.map((month) => month.slice(0, 4))).size === 1;
   const bars: Bar[] =

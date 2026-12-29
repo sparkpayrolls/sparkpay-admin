@@ -38,7 +38,7 @@ export type CountryActivity = {
   attention: {
     failedTransfers: { count: number; amount: number };
     pausedPayrolls: { count: number; company: string | null };
-    statutoryPayments: { count: number };
+    statutoryPayments: { count: number; failed: number };
   };
   topCompanies: Record<
     OverviewPeriod,

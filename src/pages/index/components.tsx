@@ -183,6 +183,14 @@ export const AttentionList = (props: {
   // the menu asks for this count. It is for every country together
   const hrRequests = useAppSelector((state) => state.hrRequestCount) || 0;
 
+  // a payment whose transfer failed still says processing
+  const statutoryLink = `/statutory-payments?${[
+    statutoryPayments.count > statutoryPayments.failed && "status=pending",
+    statutoryPayments.failed > 0 && "status=processing",
+  ]
+    .filter(Boolean)
+    .join("&")}`;
+
   if (
     !failedTransfers.count &&
     !pausedPayrolls.count &&
@@ -202,7 +210,7 @@ export const AttentionList = (props: {
         <AttentionItem
           icon="transfers"
           tone="error"
-          to="/payroll-employees"
+          to="/payroll-employees?status=failed"
           title={countOf(
             failedTransfers.count,
             "salary transfer failed",
@@ -216,7 +224,7 @@ export const AttentionList = (props: {
         <AttentionItem
           icon="paused"
           tone="warning"
-          to="/payrolls"
+          to="/payrolls?status=paused"
           title={countOf(
             pausedPayrolls.count,
             "payroll paused",
@@ -238,14 +246,17 @@ export const AttentionList = (props: {
       {statutoryPayments.count > 0 && (
         <AttentionItem
           icon="statutoryPayments"
-          to="/statutory-payments"
+          tone={statutoryPayments.failed ? "error" : undefined}
+          to={statutoryLink}
           title={countOf(
             statutoryPayments.count,
             "statutory payment",
             "statutory payments"
           )}
         >
-          Not paid yet
+          {statutoryPayments.failed
+            ? `Not paid yet, ${statutoryPayments.failed} failed`
+            : "Not paid yet"}
         </AttentionItem>
       )}
     </ul>
@@ -349,7 +360,11 @@ export const RecentPayrolls = (props: {
               <td>
                 <StatusWord status={payroll.status} />
               </td>
-              <td>{moment(payroll.payDate).format("MMMM D, YYYY")}</td>
+              <td>
+                {payroll.payDate
+                  ? moment(payroll.payDate).format("MMMM D, YYYY")
+                  : "-"}
+              </td>
             </tr>
           ))}
         </tbody>

@@ -58,7 +58,7 @@ const activity = {
   attention: {
     failedTransfers: { count: 2, amount: 350 },
     pausedPayrolls: { count: 1, company: "Acme" },
-    statutoryPayments: { count: 0 },
+    statutoryPayments: { count: 3, failed: 1 },
   },
   topCompanies: {
     thisYear: [{ id: "a", name: "Acme", employees: 8, amount: 1500 }],
@@ -150,14 +150,19 @@ it("shows today, and what needs an answer with the way there", async () => {
   expect(await screen.findByText("₦ 640")).toBeInTheDocument();
   expect(
     screen.getByRole("link", { name: /2 salary transfers failed.*₦ 350/ })
-  ).toHaveAttribute("href", "/payroll-employees");
+  ).toHaveAttribute("href", "/payroll-employees?status=failed");
   expect(
     screen.getByRole("link", { name: /1 payroll paused.*Acme/ })
-  ).toHaveAttribute("href", "/payrolls");
+  ).toHaveAttribute("href", "/payrolls?status=paused");
   expect(
     screen.getByRole("link", { name: /4 HR Suite requests/ })
   ).toHaveAttribute("href", "/hr-requests");
-  expect(screen.queryByText(/statutory payment/)).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: /3 statutory payments.*1 failed/ })
+  ).toHaveAttribute(
+    "href",
+    "/statutory-payments?status=pending&status=processing"
+  );
   expect(card("Recent payrolls").getByText("Cedar")).toBeInTheDocument();
 });
 

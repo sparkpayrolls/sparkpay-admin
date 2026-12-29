@@ -1,7 +1,7 @@
 import moment from "moment";
 import {
   axisSteps,
-  monthChange,
+  lastMonth,
   periodFigures,
   shortNumber,
   thisMonth,
@@ -32,10 +32,10 @@ describe("periodFigures", () => {
     ]);
     expect(bars.filter((bar) => bar.future)).toHaveLength(9);
     expect(total).toBe(450);
-    // three months against the same three, not against a whole year
+    // January and February against the same two: March is still running
     expect(change).toEqual({
       percent: 50,
-      words: "on the same months of 2025",
+      words: "on 2025, up to the end of last month",
     });
   });
 
@@ -49,7 +49,7 @@ describe("periodFigures", () => {
     expect(bars[0].label).toBe("Apr 2025");
     expect(bars[11].label).toBe("Mar 2026");
     expect(total).toBe(1200);
-    expect(change).toEqual({ percent: 100, words: "on the 12 months before" });
+    expect(change?.percent).toBe(100);
   });
 
   it("Last year is the whole of the year before", () => {
@@ -109,21 +109,24 @@ describe("periodFigures", () => {
   });
 });
 
+it("does not call a new year a fall before its first month has ended", () => {
+  const trend = months("2025-01", 12, 100);
+  const january = moment("2026-01-01");
+
+  expect(periodFigures(trend, "thisYear", january).change).toBeNull();
+});
+
 it("this month is not also last month when it is the only one", () => {
   expect(thisMonth({ "2026-03": 4 }, NOW)).toBe(4);
-  expect(monthChange({ "2026-03": 4 }, NOW)).toBeNull();
-  expect(monthChange({ "2026-02": 8, "2026-03": 4 }, NOW)).toEqual({
-    percent: -50,
-    words: "on February",
+  expect(lastMonth({ "2026-03": 4 }, NOW)).toEqual({
+    name: "February",
+    value: 0,
   });
 });
 
 it("reads last month on the 31st", () => {
-  const change = monthChange(
-    { "2026-02": 1, "2026-03": 2 },
-    moment("2026-03-31")
-  );
-  expect(change).toEqual({ percent: 100, words: "on February" });
+  const trend = { "2026-02": 1, "2026-03": 2 };
+  expect(lastMonth(trend, moment("2026-03-31")).value).toBe(1);
 });
 
 it.each([

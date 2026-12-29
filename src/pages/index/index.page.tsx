@@ -24,8 +24,8 @@ import {
 } from "./components";
 import { Activity, useIndexPageContext } from "./hooks";
 import {
+  lastMonth,
   lastYearLine,
-  monthChange,
   periodFigures,
   PERIODS,
   thisMonth,
@@ -71,6 +71,7 @@ const CountryOverview = (props: { point: CountryData; activity: Activity }) => {
     activity && activity !== "failed"
       ? activity.find(({ countryId }) => countryId === point.country.id)
       : undefined;
+  const before = lastMonth(point.revenue.amountTrend, now);
   const wait = <CardWait failed={activity !== null} />;
 
   return (
@@ -162,9 +163,9 @@ const CountryOverview = (props: { point: CountryData; activity: Activity }) => {
                 <p className="overview__total overview__total--small">
                   {money(symbol, thisMonth(point.revenue.amountTrend, now))}
                 </p>
-                <ChangeWords
-                  change={monthChange(point.revenue.amountTrend, now)}
-                />
+                <span className="overview__small">
+                  {money(symbol, before.value)} in {before.name}
+                </span>
               </div>
               <span className="overview__badge">
                 <SparkIcon name="revenue" />
@@ -175,6 +176,7 @@ const CountryOverview = (props: { point: CountryData; activity: Activity }) => {
 
           <section className="overview__card" aria-label="Today">
             <h2>Today</h2>
+            <p className="overview__small">Payrolls with a pay date today</p>
             {mine ? <TodayList symbol={symbol} today={mine.today} /> : wait}
           </section>
         </div>
