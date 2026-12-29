@@ -7,6 +7,7 @@ import "./tailwind.css";
 import logo from "./assets/svgs/logo.svg";
 import { useAppContext } from "./hooks";
 import { FreshPerAddress } from "./hoc/fresh-per-address.hoc/fresh-per-address.hoc";
+import AnalyticsPage from "./pages/analytics.page/analytics.page";
 import CompaniesPage from "./pages/companies.page/companies.page";
 import IndexPage from "./pages/index/index.page";
 import LoginPage from "./pages/login.page/login.page";
@@ -53,7 +54,15 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/transfers" element={<TransfersPage />} />
             <Route path="/users" element={<UsersPage />} />
-            <Route path="/companies" element={<CompaniesPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route
+              path="/companies"
+              element={
+                <FreshPerAddress>
+                  <CompaniesPage />
+                </FreshPerAddress>
+              }
+            />
             <Route
               path="/companies/:companyId/features"
               element={<CompanyFeaturesPage />}

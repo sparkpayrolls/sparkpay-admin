@@ -39,6 +39,14 @@ export const SideBar = () => {
           </NavLink>
 
           <NavLink
+            to="/analytics"
+            className={({ isActive: current }) => Util.classNames({ current })}
+          >
+            <SparkIcon name="analytics" />
+            <Typography component="span">Analytics</Typography>
+          </NavLink>
+
+          <NavLink
             to="/payrolls"
             className={({ isActive: current }) => Util.classNames({ current })}
           >

@@ -13,7 +13,14 @@ export type Bar = {
   running: boolean;
   /** Still to come this year: a name under the chart and nothing to read. */
   future?: boolean;
+  /** Pieces that add up to `value`, from the bottom, for a stacked bar. */
+  parts?: { label: string; value: number; color: string }[];
+  /** More lines for the note. */
+  notes?: { label: string; value: string }[];
 };
+
+/** The Overview's periods, and one more for Analytics. */
+export type Period = OverviewPeriod | "last6Months";
 
 export type Change = { percent: number; words: string } | null;
 
@@ -73,9 +80,11 @@ export const lastYearLine = (trend: Trend, now: moment.Moment) =>
  */
 export const periodFigures = (
   trend: Trend,
-  period: OverviewPeriod,
+  period: Period,
   now: moment.Moment,
-  first: Trend = trend
+  first: Trend = trend,
+  /** For counts that cannot be added up, such as companies in a month. */
+  monthsOnly = false
 ) => {
   const thisKey = now.format(KEY);
   const decemberOf = (year: number) => moment([year, 11, 1]);
@@ -88,6 +97,7 @@ export const periodFigures = (
   const months = {
     thisYear: () => monthsUntil(decemberOf(year), 12),
     last12Months: () => monthsUntil(now, 12),
+    last6Months: () => monthsUntil(now, 6),
     lastYear: () => monthsUntil(decemberOf(year - 1), 12),
     allTime: () =>
       monthsUntil(
@@ -107,6 +117,7 @@ export const periodFigures = (
   const words = {
     thisYear: `on ${year - 1}, up to the end of last month`,
     last12Months: "on a year before, up to the end of last month",
+    last6Months: "on a year before, up to the end of last month",
     lastYear: `on ${year - 2}`,
     allTime: "",
   }[period];
@@ -117,7 +128,7 @@ export const periodFigures = (
 
   const oneYear = new Set(months.map((month) => month.slice(0, 4))).size === 1;
   const bars: Bar[] =
-    months.length > MOST_MONTH_BARS
+    months.length > MOST_MONTH_BARS && !monthsOnly
       ? quarters(trend, months, thisKey)
       : months.map((month) => ({
           label: moment(month, KEY).format(oneYear ? "MMM" : "MMM YYYY"),
@@ -127,7 +138,7 @@ export const periodFigures = (
           future: month > thisKey,
         }));
 
-  return { bars, total: sum, change };
+  return { bars, total: sum, change, months };
 };
 
 const quarters = (trend: Trend, months: string[], thisKey: string): Bar[] => {

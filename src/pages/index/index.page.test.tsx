@@ -54,6 +54,7 @@ const ghana = {
 };
 const activity = {
   countryId: "ng",
+  customers: { active: 4, paidThisMonth: 52 },
   today: { amount: 640, completed: 3, processing: 1, failedTransfers: 2 },
   attention: {
     failedTransfers: { count: 2, amount: 350 },
@@ -164,6 +165,21 @@ it("shows today, and what needs an answer with the way there", async () => {
     "/statutory-payments?status=pending&status=processing"
   );
   expect(card("Recent payrolls").getByText("Cedar")).toBeInTheDocument();
+});
+
+it("shows who is really paid, with everyone signed up beside it", async () => {
+  show();
+
+  expect(
+    await screen.findByRole("link", {
+      name: /^4\s*Active companies.*\+2 this month.*12 signed up/,
+    })
+  ).toHaveAttribute("href", "/analytics?country=ng");
+  expect(
+    screen.getByRole("link", {
+      name: /^52\s*Employees paid in.*\+21 this month.*1,400 on the books/,
+    })
+  ).toHaveAttribute("href", "/analytics?country=ng");
 });
 
 it("says so when a country has no company", async () => {

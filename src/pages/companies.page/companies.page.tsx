@@ -29,6 +29,7 @@ function _CompaniesPage() {
     title,
     loading,
     deleteCompany,
+    setTestAccount,
   } = useCompaniesPageContext();
   const navigate = useNavigate();
 
@@ -44,6 +45,9 @@ function _CompaniesPage() {
               className="white-space-nowrap text-clip-200"
             >
               {item.name}
+              {item.isTestAccount && (
+                <Chip size="small" label="Test" sx={{ ml: 1 }} />
+              )}
             </Typography>
           ),
         },
@@ -126,6 +130,14 @@ function _CompaniesPage() {
             navigate(`/companies/${item.id}/hr-plan`, {
               state: { companyName: item.name },
             });
+          },
+        },
+        {
+          label: item.isTestAccount
+            ? "Not a test account"
+            : "Mark as test account",
+          onClick() {
+            setTestAccount(item.id, !item.isTestAccount);
           },
         },
         {

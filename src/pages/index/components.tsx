@@ -87,19 +87,25 @@ export const SmallLine = ({ values }: { values: number[] }) => {
 export const NumberCard = (props: {
   icon: SparkIconName;
   label: string;
-  count: number;
+  /** undefined while it loads, or when it did not. */
+  count?: number;
   added: number;
+  /** A second small line, such as the total. */
+  also?: string;
   to?: string;
 }) => {
-  const { icon, label, count, added, to } = props;
+  const { icon, label, count, added, also, to } = props;
   const content = (
     <>
       <div>
-        <strong>{count.toLocaleString("en")}</strong>
+        <strong>
+          {count === undefined ? "–" : count.toLocaleString("en")}
+        </strong>
         {label}
         <small>
           <b>+{added.toLocaleString("en")}</b> this month
         </small>
+        {also && <small>{also}</small>}
       </div>
       <span className="overview__badge">
         <SparkIcon name={icon} />

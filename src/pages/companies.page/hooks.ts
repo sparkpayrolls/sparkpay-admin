@@ -43,6 +43,17 @@ export const useCompaniesPageContext = () => {
       });
   };
 
+  const setTestAccount = (company: string, isTestAccount: boolean) => {
+    setLoading(true);
+    $api.company
+      .setTestAccount(company, isTestAccount)
+      .then(() => refresh())
+      .catch((error) => notifyError(error, "Test account mark not changed"))
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
   const { data, meta } = users[key] || {};
   const count = meta?.total || 0;
   const title = `${Util.formatMoneyNumber(count, 0)} Companies`;
@@ -70,6 +81,7 @@ export const useCompaniesPageContext = () => {
     rowsPerPage,
     page,
     deleteCompany,
+    setTestAccount,
     onPageChange,
     onRowsPerPageChange,
     refresh,
