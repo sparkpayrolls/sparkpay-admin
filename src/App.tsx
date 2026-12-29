@@ -6,6 +6,7 @@ import "./App.css";
 import "./tailwind.css";
 import logo from "./assets/svgs/logo.svg";
 import { useAppContext } from "./hooks";
+import { FreshPerAddress } from "./hoc/fresh-per-address.hoc/fresh-per-address.hoc";
 import CompaniesPage from "./pages/companies.page/companies.page";
 import IndexPage from "./pages/index/index.page";
 import LoginPage from "./pages/login.page/login.page";
@@ -71,13 +72,28 @@ function App() {
             <Route path="/hr-bills" element={<HrBillsPage />} />
             <Route
               path="/payroll-employees"
-              element={<PayrollTransfersPage />}
+              element={
+                <FreshPerAddress>
+                  <PayrollTransfersPage />
+                </FreshPerAddress>
+              }
             />
-            <Route path="/payrolls" element={<PayrollsPage />} />
+            <Route
+              path="/payrolls"
+              element={
+                <FreshPerAddress>
+                  <PayrollsPage />
+                </FreshPerAddress>
+              }
+            />
             <Route path="/invites" element={<SignupInvitePage />} />
             <Route
               path="/statutory-payments"
-              element={<StatutoryPaymentsPage />}
+              element={
+                <FreshPerAddress>
+                  <StatutoryPaymentsPage />
+                </FreshPerAddress>
+              }
             />
             <Route path="/demo-bookings" element={<DemoBookingsPage />} />
             <Route path="/hr-requests" element={<HrRequestsPage />} />

@@ -19,6 +19,7 @@ export const usePayrollTransfersPageContext = () => {
     shouldRefresh,
     key,
     params,
+    unfilteredParams,
     setParams,
     setLoading,
     refresh,
@@ -76,6 +77,7 @@ export const usePayrollTransfersPageContext = () => {
       helpers.setSubmitting(false);
     },
     initialValues: params,
+    resetValues: unfilteredParams,
   });
   const transformDateValue = (value: moment.Moment | null) => value?.toDate();
   const { data, meta } = payrollEmployees[key] || {};

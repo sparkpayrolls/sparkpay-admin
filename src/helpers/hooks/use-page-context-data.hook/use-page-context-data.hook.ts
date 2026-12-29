@@ -79,6 +79,8 @@ export const usePageContextData = <
     rowsPerPage: (_params.limit || 10) as number,
     search: (_params.search || "") as string,
     params: _params,
+    /** Without the address's filter: what a filter form resets to. */
+    unfilteredParams: initialParams,
     setParams,
     onPageChange,
     onRowsPerPageChange,
