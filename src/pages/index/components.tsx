@@ -103,7 +103,7 @@ export const NumberCard = (props: {
         </strong>
         {label}
         <small>
-          <b>+{added.toLocaleString("en")}</b> this month
+          <b>+{added.toLocaleString("en")}</b> {also && "added "}this month
         </small>
         {also && <small>{also}</small>}
       </div>

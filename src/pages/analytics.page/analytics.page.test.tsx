@@ -6,7 +6,13 @@ import {
   CompanyAnalytics,
   CompanyMonth,
 } from "../../helpers/api/modules/dashboard/types";
-import { chartsOf, spreadsheet, stayed } from "./analytics.helpers";
+import {
+  chartsOf,
+  monthlyValue,
+  monthTotals,
+  spreadsheet,
+  stayed,
+} from "./analytics.helpers";
 import { AnalyticsView } from "./analytics.page";
 
 jest.mock("../../helpers/api/api", () => ({
@@ -165,6 +171,33 @@ it("tells a new customer from one that came back", () => {
     left: 1,
     cameBack: 1,
     joined: 1,
+  });
+});
+
+it("does not let an HR bill alone lift the averages", () => {
+  const bill = (monthsBack: number) =>
+    row(monthsBack, 0, {
+      amount: 0,
+      payrollFee: 0,
+      transferFee: 0,
+      hrFee: 20_000,
+      kept: 20_000,
+    });
+  const billed = company("Billed", "dormant", [
+    row(3, 0, { kept: 0 }),
+    bill(2),
+    bill(1),
+  ]);
+  const paying = company("Paying", "active", [row(1, 10)]);
+
+  // the first month has a fee, so it counts too
+  expect(Math.round(monthlyValue(billed))).toBe(13_333);
+  expect(monthTotals([billed, paying], back(1).format("YYYY-MM"))).toEqual({
+    companies: 1,
+    people: 10,
+    amount: 1_000_000,
+    kept: 4500,
+    keptFromAll: 24_500,
   });
 });
 

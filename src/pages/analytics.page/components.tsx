@@ -279,6 +279,7 @@ export const FinancialPlan = (props: {
   const people = everyone
     ? sum(signedUp.map(({ employees }) => employees))
     : totals.people;
+  const kept = everyone ? totals.keptFromAll : totals.kept;
   const each = (value: number, of: number, show: (n: number) => string) =>
     of ? show(value / of) : "–";
   const rows = [
@@ -291,14 +292,8 @@ export const FinancialPlan = (props: {
       people.toLocaleString("en"),
     ],
     ["Employees in each company", each(people, count, (n) => n.toFixed(1))],
-    [
-      "Kept from each company",
-      each(totals.kept, count, (n) => money(symbol, n)),
-    ],
-    [
-      "Kept for each employee",
-      each(totals.kept, people, (n) => money(symbol, n)),
-    ],
+    ["Kept from each company", each(kept, count, (n) => money(symbol, n))],
+    ["Kept for each employee", each(kept, people, (n) => money(symbol, n))],
     [
       "Share of volume kept",
       each(totals.kept, totals.amount, (n) => `${(n * 100).toFixed(3)}%`),

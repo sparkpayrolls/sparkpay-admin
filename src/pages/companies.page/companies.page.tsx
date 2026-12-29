@@ -40,15 +40,15 @@ function _CompaniesPage() {
       cells: [
         {
           label: (
-            <Typography
-              title={item.name}
-              className="white-space-nowrap text-clip-200"
-            >
-              {item.name}
-              {item.isTestAccount && (
-                <Chip size="small" label="Test" sx={{ ml: 1 }} />
-              )}
-            </Typography>
+            <>
+              <Typography
+                title={item.name}
+                className="white-space-nowrap text-clip-200"
+              >
+                {item.name}
+              </Typography>
+              {item.isTestAccount && <Chip size="small" label="Test account" />}
+            </>
           ),
         },
         { label: item.country.name },

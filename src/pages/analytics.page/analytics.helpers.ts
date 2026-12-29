@@ -72,9 +72,11 @@ export const stayed = (companies: CompanyAnalytics[], month: string) => {
   };
 };
 
-/** What a company brings in, over the months it ran a payroll. */
+/** What a company brings in, over the months it paid anyone or paid a fee. */
 export const monthlyValue = ({ months }: CompanyAnalytics) => {
-  const paying = months.filter(({ people }) => people > 0).length;
+  const paying = months.filter(
+    (row) => row.people > 0 || feesOf(row) > 0
+  ).length;
 
   return paying ? sum(months.map(({ kept }) => kept)) / paying : 0;
 };
@@ -101,17 +103,17 @@ export const inGroup = (
 export const lastFullMonth = (now: moment.Moment) =>
   now.clone().startOf("month").subtract(1, "month");
 
+/** Only companies that paid someone: an HR bill alone would lift the averages. */
 export const monthTotals = (companies: CompanyAnalytics[], month: string) => {
-  const rows = companies.flatMap(({ months }) =>
-    months.filter((row) => row.month === month)
-  );
-  const payers = companies.filter((company) => paidIn(company, month));
+  const rows = companies.flatMap((company) => paidIn(company, month) || []);
 
   return {
-    companies: payers.length,
+    companies: rows.length,
     people: sum(rows.map(({ people }) => people)),
     amount: sum(rows.map(({ amount }) => amount)),
     kept: sum(rows.map(({ kept }) => kept)),
+    /** With companies that only had a fee. */
+    keptFromAll: trendOf(companies, ({ kept }) => kept)[month] || 0,
   };
 };
 

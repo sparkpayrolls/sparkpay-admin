@@ -162,7 +162,7 @@ const CountryFigures = ({ country }: { country: CountryAnalytics }) => {
             }
             wholeOnly
           />
-          {from && to && (
+          {from !== to && (
             <p className="overview__small" style={{ marginTop: 12 }}>
               From {from.value.toLocaleString("en")} in {from.name} to{" "}
               {to.value.toLocaleString("en")} in {to.name}
@@ -387,6 +387,8 @@ export const AnalyticsView = () => {
               <p>Figures show here after the first company joins.</p>
             </div>
           )
+        ) : data ? (
+          <p>No countries yet.</p>
         ) : (
           <CardWait failed={failed} />
         )}
