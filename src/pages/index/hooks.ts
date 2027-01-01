@@ -1,43 +1,46 @@
 import { useState, useCallback, useEffect, useRef } from "react";
+import { $api } from "../../helpers/api/api";
+import { CountryActivity } from "../../helpers/api/modules/dashboard/types";
 import { useAppDispatch, useAppSelector } from "../../state/hooks";
 import { getDashboardData } from "../../state/reducers/dashboard/dashboard.reducer";
 import { useIndexPageContextParam } from "./types";
+
+/** null while it loads, "failed" when it did not. */
+export type Activity = CountryActivity[] | "failed" | null;
 
 export const useIndexPageContext = (param: useIndexPageContextParam) => {
   const { getDataRetrievalErrorHandler } = param;
   const dispatch = useAppDispatch();
   const data = useAppSelector((state) => state.dashboard);
   const [loading, setLoading] = useState(false);
+  const [activity, setActivity] = useState<Activity>(null);
   const { current: _getDataRetrievalErrorHandler } = useRef(
     getDataRetrievalErrorHandler
   );
 
-  const getData = useCallback(() => {
+  const getActivity = useCallback(
+    () =>
+      $api.dashboard
+        .getActivity()
+        .then((answer) =>
+          setActivity(Array.isArray(answer) ? answer : "failed")
+        )
+        .catch(() => setActivity("failed")),
+    []
+  );
+
+  // the monthly figures and today's load apart, so one can fail alone
+  const refresh = useCallback(() => {
     setLoading(true);
-    getDashboardData(dispatch)
-      .catch(_getDataRetrievalErrorHandler(getData))
-      .finally(() => setLoading(false));
-  }, [_getDataRetrievalErrorHandler, dispatch]);
+    Promise.all([
+      getDashboardData(dispatch).catch(_getDataRetrievalErrorHandler(refresh)),
+      getActivity(),
+    ]).finally(() => setLoading(false));
+  }, [_getDataRetrievalErrorHandler, dispatch, getActivity]);
 
   useEffect(() => {
-    getData();
-  }, [getData]);
+    refresh();
+  }, [refresh]);
 
-  const getTrendDatesAndAmounts = (trend: Record<string, number>) => {
-    const trendDates = [] as string[];
-    const trendAmounts = [] as number[];
-    Object.entries(trend)
-      .sort(([dateA], [dateB]) => (dateA > dateB ? 1 : -1))
-      .forEach(([date, amount]) => {
-        trendDates.push(date);
-        trendAmounts.push(amount);
-      });
-
-    const [currentAmount] = trendAmounts.slice(-1);
-    const [previousAmount] = trendAmounts.slice(-2);
-
-    return { trendDates, trendAmounts, currentAmount, previousAmount };
-  };
-
-  return { data, loading, getTrendDatesAndAmounts };
+  return { activity, data, loading, refresh };
 };

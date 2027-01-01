@@ -8,7 +8,6 @@ export const ModalLayout = (props: IModalLayout) => {
   const modal = useModal();
   const closeModal = () => {
     modal.hide();
-    setTimeout(modal.remove.bind(modal), 200);
   };
 
   return (
@@ -16,6 +15,9 @@ export const ModalLayout = (props: IModalLayout) => {
       open={modal.visible}
       onClose={closeModal}
       anchor="right"
+      // Hiding alone keeps what was typed, so an amount entered for one
+      // company would still be there for the next one.
+      SlideProps={{ onExited: () => modal.remove() }}
       className={Util.classNames(`modal-layout`, props.className)}
     >
       <div className="modal-layout__content">
@@ -25,7 +27,7 @@ export const ModalLayout = (props: IModalLayout) => {
             className="modal-layout__close-btn"
             aria-label="Close"
             type="button"
-            onClick={modal.hide}
+            onClick={closeModal}
           >
             <CloseIcon className="table__icon" />
           </button>

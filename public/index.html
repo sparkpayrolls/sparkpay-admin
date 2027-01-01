@@ -7,12 +7,6 @@
     <meta name="theme-color" content="#000000" />
     <meta name="description" content="SparkPay Admin website" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
@@ -27,6 +21,34 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
+    <script>
+      // The theme, before anything is drawn, so a dark page never flashes white.
+      // Same key and choices as src/theme/theme.tsx.
+      (function () {
+        var choice = null;
+        try {
+          choice = localStorage.getItem("sparkpay-admin-theme");
+        } catch (e) {}
+        if (choice !== "light" && choice !== "dark") {
+          choice =
+            window.matchMedia &&
+            matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        document.documentElement.setAttribute("data-theme", choice);
+      })();
+    </script>
+    <style>
+      /* The page color before the styles load: surface in src/tokens.css */
+      html {
+        background: #ffffff;
+      }
+      html[data-theme="dark"] {
+        background: #101522;
+        color-scheme: dark;
+      }
+    </style>
     <title>SparkPay Admin</title>
   </head>
   <body>

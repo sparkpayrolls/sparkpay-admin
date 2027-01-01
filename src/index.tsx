@@ -1,28 +1,26 @@
-import { ThemeProvider } from "@emotion/react";
-import { createTheme } from "@mui/material";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 import { persistStore } from "redux-persist";
 import { PersistGate } from "redux-persist/integration/react";
 import App from "./App";
-import { themeOptions } from "./helpers/theme-options";
+import "./tokens.css";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
 import { store } from "./state/store";
+import { AppThemeProvider } from "./theme/theme";
 
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement
 );
-const theme = createTheme(themeOptions);
 
 root.render(
   <React.StrictMode>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistStore(store)}>
-        <ThemeProvider theme={theme}>
+        <AppThemeProvider>
           <App />
-        </ThemeProvider>
+        </AppThemeProvider>
       </PersistGate>
     </Provider>
   </React.StrictMode>

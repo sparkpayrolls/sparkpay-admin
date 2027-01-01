@@ -1,5 +1,5 @@
 import CloseIcon from "@mui/icons-material/Close";
-import { Alert, Collapse, IconButton } from "@mui/material";
+import { Alert, AlertTitle, Collapse, IconButton } from "@mui/material";
 import { FormErrorProps } from "./types";
 
 export const FormError = (props: FormErrorProps) => {
@@ -20,7 +20,12 @@ export const FormError = (props: FormErrorProps) => {
         }
         severity="error"
       >
-        {error}
+        {error && (
+          <>
+            <AlertTitle>{error.title}</AlertTitle>
+            {error.message}
+          </>
+        )}
       </Alert>
     </Collapse>
   );

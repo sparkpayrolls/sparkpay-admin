@@ -7,7 +7,7 @@ import { FlexBox } from "../../components/flexbox/flexbox.component";
 import { FormError } from "../../components/form-error.component/form-error.component";
 import { AppTextField } from "../../components/text-field.component/text-field.component";
 import { $api } from "../../helpers/api/api";
-import { HttpError } from "../../helpers/api/modules/base/http.error";
+import { describeError, Failure } from "../../helpers/errors/notify-error";
 import { ModalLayout } from "../../layouts/modal.layout/modal.layout";
 
 const validation = Yup.object().shape({
@@ -18,10 +18,10 @@ const validation = Yup.object().shape({
 
 type ConfirmDemoBookingModalProps = { id: string; reference: string };
 
-export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalProps>(
-  ({ id, reference }) => {
+export const ConfirmDemoBookingModal =
+  NiceModal.create<ConfirmDemoBookingModalProps>(({ id, reference }) => {
     const modal = useModal();
-    const [error, setError] = useState("");
+    const [error, setError] = useState<Failure | null>(null);
 
     return (
       <ModalLayout title={`Confirm booking ${reference}`}>
@@ -30,16 +30,13 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
             initialValues={{ meetingLink: "" }}
             validationSchema={validation}
             onSubmit={async (values, helpers) => {
-              setError("");
+              setError(null);
               try {
                 await $api.demoBooking.confirm(id, values.meetingLink);
                 modal.resolve(true);
                 modal.hide();
               } catch (e) {
-                setError(
-                  (e as HttpError)?.message ||
-                    "Could not confirm the booking. Please try again."
-                );
+                setError(describeError(e, "Booking not confirmed"));
               } finally {
                 helpers.setSubmitting(false);
               }
@@ -56,9 +53,9 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
             }) => (
               <form onSubmit={handleSubmit}>
                 <FlexBox.Column gap={4}>
-                  <FormError error={error} onClick={() => setError("")} />
+                  <FormError error={error} onClick={() => setError(null)} />
 
-                  <p style={{ margin: 0, fontSize: 14, color: "#5a6478" }}>
+                  <p style={{ margin: 0, fontSize: 14, color: "var(--text)" }}>
                     Paste the Google Meet (or other) link. The prospect will get
                     a confirmation email with this link and a calendar invite.
                   </p>
@@ -74,7 +71,11 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
                     helperText={touched.meetingLink && errors.meetingLink}
                   />
 
-                  <AppButton type="submit" disabled={isSubmitting}>
+                  <AppButton
+                    type="submit"
+                    variant="contained"
+                    disabled={isSubmitting}
+                  >
                     {isSubmitting ? "Confirming…" : "Confirm & send invite"}
                   </AppButton>
                 </FlexBox.Column>
@@ -84,5 +85,4 @@ export const ConfirmDemoBookingModal = NiceModal.create<ConfirmDemoBookingModalP
         )}
       </ModalLayout>
     );
-  }
-);
+  });

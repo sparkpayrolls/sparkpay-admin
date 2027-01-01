@@ -1,4 +1,5 @@
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 import {
   GetCompaniesQueryParams,
   GetCompaniesResponse,
@@ -36,6 +37,18 @@ export const useCompaniesPageContext = () => {
     $api.company
       .deleteCompanies(Array.isArray(company) ? company : [company])
       .then(() => refresh())
+      .catch((error) => notifyError(error, "Company not deleted"))
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  const setTestAccount = (company: string, isTestAccount: boolean) => {
+    setLoading(true);
+    $api.company
+      .setTestAccount(company, isTestAccount)
+      .then(() => refresh())
+      .catch((error) => notifyError(error, "Test account mark not changed"))
       .finally(() => {
         setLoading(false);
       });
@@ -68,6 +81,7 @@ export const useCompaniesPageContext = () => {
     rowsPerPage,
     page,
     deleteCompany,
+    setTestAccount,
     onPageChange,
     onRowsPerPageChange,
     refresh,

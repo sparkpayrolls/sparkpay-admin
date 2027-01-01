@@ -1,6 +1,7 @@
 import moment from "moment";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 import {
   GetPayrollEmployeeQuery,
   PayrollEmployee,
@@ -18,6 +19,7 @@ export const usePayrollTransfersPageContext = () => {
     shouldRefresh,
     key,
     params,
+    unfilteredParams,
     setParams,
     setLoading,
     refresh,
@@ -48,6 +50,7 @@ export const usePayrollTransfersPageContext = () => {
       .retryFailedTransfers(
         Array.isArray(employeeId) ? employeeId : [employeeId]
       )
+      .catch((error) => notifyError(error, "Transfer not retried"))
       .finally(() => {
         setLoading(false);
       });
@@ -74,6 +77,7 @@ export const usePayrollTransfersPageContext = () => {
       helpers.setSubmitting(false);
     },
     initialValues: params,
+    resetValues: unfilteredParams,
   });
   const transformDateValue = (value: moment.Moment | null) => value?.toDate();
   const { data, meta } = payrollEmployees[key] || {};
@@ -91,7 +95,7 @@ export const usePayrollTransfersPageContext = () => {
                 item.netSalary
               )}`,
             },
-            { label: item.payoutStatus },
+            { label: item.payoutStatus, isStatus: true },
             { label: item.transfer },
             { label: item.remark },
             { label: moment(item.createdAt).format("MMMM DD, YYYY") },

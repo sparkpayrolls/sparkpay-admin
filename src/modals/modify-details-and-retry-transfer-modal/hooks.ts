@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import debounce from "lodash.debounce";
 import { FormikHelpers, FormikProps } from "formik";
 import { $api } from "../../helpers/api/api";
+import { describeError, notifyError } from "../../helpers/errors/notify-error";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { useModal } from "@ebay/nice-modal-react";
 
@@ -32,11 +33,13 @@ export const useModifyDetailsAndRetryTransfer = (
   payload: ModifyDetailsAndRetryTransferModalProps
 ) => {
   const [accountName, setAccountName] = useState<string>("");
+  const [accountError, setAccountError] = useState<string>("");
   const modal = useModal();
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const getAccountName = useCallback(
     debounce((props?: FormikProps<typeof initialValues>) => {
+      setAccountError("");
       if (
         !props ||
         (payload.transfer.accountNumber === props?.values?.accountNumber &&
@@ -55,7 +58,7 @@ export const useModifyDetailsAndRetryTransfer = (
             setAccountName(res.data.accountName);
           })
           .catch((err) => {
-            setAccountName("invalid account details");
+            setAccountError(describeError(err, "").message);
           });
       }
     }, 1000),
@@ -90,8 +93,7 @@ export const useModifyDetailsAndRetryTransfer = (
     if (
       initialValues.accountNumber === values.accountNumber ||
       initialValues.bank === values.bank ||
-      !accountName ||
-      accountName === "invalid account details"
+      !accountName
     ) {
       helpers.setSubmitting(false);
       return;
@@ -124,15 +126,7 @@ export const useModifyDetailsAndRetryTransfer = (
         setTimeout(modal.remove.bind(modal), 200);
       })
       .catch((err) => {
-        snackbar({
-          open: true,
-          message: `Error updating transfer details and retrying - ${err.message}`,
-
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "center",
-          },
-        });
+        notifyError(err, "Transfer not retried");
       })
       .finally(() => {
         helpers.setSubmitting(false);
@@ -148,6 +142,7 @@ export const useModifyDetailsAndRetryTransfer = (
     banks: payload.banks,
     initialValues,
     accountName,
+    accountError,
     getAccountName,
     handleChangeWrapper,
     handleSubmit,

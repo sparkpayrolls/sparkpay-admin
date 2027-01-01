@@ -3,6 +3,24 @@ import { useParamStateKey } from "../../../hooks";
 import { useAppDispatch, useAppSelector } from "../../../state/hooks";
 import { UsePageContextDataParams } from "./types";
 
+/**
+ * "/payrolls?status=paused" opens the list already filtered, and
+ * "/companies?search=Acme" already searched.
+ */
+const withFilterFromAddress = <P extends Record<string, unknown>>(
+  params: P
+) => {
+  const address = new URLSearchParams(window.location.search);
+  const status = address.getAll("status");
+  const search = address.get("search");
+
+  return {
+    ...params,
+    ...(status.length && Array.isArray(params.status) ? { status } : {}),
+    ...(search ? { search } : {}),
+  };
+};
+
 export const usePageContextData = <
   K,
   P extends Record<string, unknown> = Record<string, unknown>
@@ -14,7 +32,9 @@ export const usePageContextData = <
   const data = useAppSelector((state) => state[stateKey]);
   const [loading, setLoading] = useState(false);
   const [shouldRefresh, setRefresh] = useState(false);
-  const [_params, setParams] = useState(initialParams);
+  const [_params, setParams] = useState(() =>
+    withFilterFromAddress(initialParams)
+  );
   const key = useParamStateKey(_params, data);
 
   const _getData = useCallback(() => {
@@ -66,6 +86,8 @@ export const usePageContextData = <
     rowsPerPage: (_params.limit || 10) as number,
     search: (_params.search || "") as string,
     params: _params,
+    /** Without the address's filter: what a filter form resets to. */
+    unfilteredParams: initialParams,
     setParams,
     onPageChange,
     onRowsPerPageChange,

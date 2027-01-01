@@ -8,8 +8,8 @@ import {
 export const useFormContext = <T extends Record<string, unknown>>(
   params: UseFormContextParams<T>
 ) => {
-  const { initialValues, onSubmit } = params;
-  const _initialValues = useRef(initialValues);
+  const { initialValues, onSubmit, resetValues = initialValues } = params;
+  const _resetValues = useRef(resetValues);
   const [values, setValues] = useState(initialValues);
   const [isSubmitting, setSubmitting] = useState(false);
 
@@ -38,7 +38,7 @@ export const useFormContext = <T extends Record<string, unknown>>(
     };
   };
   const reset = () => {
-    setValues(_initialValues.current);
+    setValues(_resetValues.current);
   };
 
   return {

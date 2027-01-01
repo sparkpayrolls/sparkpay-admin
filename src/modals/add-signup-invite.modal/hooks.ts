@@ -1,11 +1,12 @@
 import { NiceModalHandler } from "@ebay/nice-modal-react";
 import { FormikHelpers } from "formik";
 import { $api } from "../../helpers/api/api";
+import { describeError, Failure } from "../../helpers/errors/notify-error";
 import { useState } from "react";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 
 export const useAddSignupInviteModal = (modal: NiceModalHandler) => {
-  const [error, setErrorr] = useState("");
+  const [error, setError] = useState<Failure | null>(null);
   const initialValues = {
     firstName: "",
     lastName: "",
@@ -17,6 +18,7 @@ export const useAddSignupInviteModal = (modal: NiceModalHandler) => {
     helpers: FormikHelpers<typeof initialValues>
   ) => {
     helpers.setSubmitting(true);
+    setError(null);
 
     $api.adminAuth
       .createSignupInviteToken(values)
@@ -32,11 +34,14 @@ export const useAddSignupInviteModal = (modal: NiceModalHandler) => {
         setTimeout(modal.hide.bind(modal), 5);
       })
       .catch((error) => {
-        if (error.status === 422) {
+        const known = Object.keys(error.errors || {}).filter(
+          (field) => field in initialValues
+        );
+        if (error.status === 422 && known.length) {
           return helpers.setErrors(error.errors);
         }
 
-        setErrorr(error.message);
+        setError(describeError(error, "Invite not created"));
       })
       .finally(() => {
         helpers.setSubmitting(false);
@@ -48,7 +53,7 @@ export const useAddSignupInviteModal = (modal: NiceModalHandler) => {
     initialValues,
     error,
     clearError() {
-      setErrorr("");
+      setError(null);
     },
   };
 };

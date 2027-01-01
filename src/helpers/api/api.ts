@@ -18,6 +18,10 @@ import { StatutoryPaymentsModule } from "./modules/statutory-payments/statutory-
 import { FilesModule } from "./modules/files";
 import { CompanyWalletModule } from "./modules/company-wallet/company-wallet.module";
 import { DemoBookingModule } from "./modules/demo-booking/demo-booking.module";
+import { HrSuiteRequestsModule } from "./modules/hr-suite-requests/hr-suite-requests.module";
+import { CompanyFeaturesModule } from "./modules/company-features/company-features.module";
+import { HrChargesModule } from "./modules/hr-charges/hr-charges.module";
+import { HrPlansModule } from "./modules/hr-plans/hr-plans.module";
 
 let authToken: string;
 let authDetails: AuthDetails;
@@ -106,4 +110,8 @@ export class $api {
   static files = new FilesModule($api.$axios);
   static companyWallet = new CompanyWalletModule($api.$axios);
   static demoBooking = new DemoBookingModule($api.$axios);
+  static hrSuiteRequests = new HrSuiteRequestsModule($api.$axios);
+  static companyFeatures = new CompanyFeaturesModule($api.$axios);
+  static hrPlans = new HrPlansModule($api.$axios);
+  static hrCharges = new HrChargesModule($api.$axios);
 }

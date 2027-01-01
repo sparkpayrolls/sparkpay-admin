@@ -12,6 +12,7 @@ import {
   TableRow,
 } from "@mui/material";
 import { IF } from "../if.component/if.component";
+import { StatusWord } from "../status-word.component/status-word.component";
 import { SearchField } from "../search-field.component";
 import { AppTable } from "../table.component/table.component";
 import { TableMoreCellOption } from "../table.component/types";
@@ -133,7 +134,11 @@ export const DataTable = (props: DataTableProps) => {
                             scope="row"
                             align={align}
                           >
-                            {label}
+                            {(cell as any)?.isStatus ? (
+                              <StatusWord status={label} />
+                            ) : (
+                              label
+                            )}
                           </TableCell>
                         );
                       })}
@@ -164,14 +169,14 @@ export const DataTable = (props: DataTableProps) => {
       </IF>
       <Snackbar
         open={shouldRefresh}
-        message="Error loading data"
+        message="This list did not load. Check your connection and try again."
         anchorOrigin={{
           vertical: "bottom",
           horizontal: "right",
         }}
         action={
           <Button color="secondary" size="small" onClick={refresh}>
-            Refresh
+            Try again
           </Button>
         }
       />

@@ -19,12 +19,12 @@ export const AppTable = (props: PropsWithChildren<{}>) => {
 };
 
 AppTable.Toolbar = (props: PropsWithChildren<{}>) => {
-  return <Toolbar>{props.children}</Toolbar>;
+  return <Toolbar className="table__toolbar">{props.children}</Toolbar>;
 };
 
 AppTable.Title = (props: PropsWithChildren<{}>) => {
   return (
-    <Typography variant="h6" component="h1">
+    <Typography variant="h3" component="h1">
       {props.children}
     </Typography>
   );
@@ -65,7 +65,7 @@ const TableMoreCell = (props: TableMoreCellProps) => {
 
   return (
     <TableCell padding="none" align="left">
-      <IconButton onClick={handleClick}>
+      <IconButton onClick={handleClick} aria-label="Row actions">
         <MoreVertIcon className="table__icon" />
       </IconButton>
       <Popover
@@ -89,7 +89,6 @@ const TableMoreCell = (props: TableMoreCellProps) => {
                   }
                 }}
                 className="table__popover-item"
-                href={`#${option.label}`}
                 key={option.label}
               >
                 {option.label}

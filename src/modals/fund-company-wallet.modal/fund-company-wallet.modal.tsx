@@ -2,27 +2,31 @@ import NiceModal from "@ebay/nice-modal-react";
 import { ModalLayout } from "../../layouts/modal.layout/modal.layout";
 import { FundCompanyWalletModalProps } from "./types";
 import { AppButton } from "../../components/button.component/button.component";
+import { FormError } from "../../components/form-error.component/form-error.component";
 import { AppTextField } from "../../components/text-field.component/text-field.component";
 import { FlexBox } from "../../components/flexbox/flexbox.component";
 import { Box, Typography, Paper, Divider, Alert } from "@mui/material";
 import { useState } from "react";
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { $api } from "../../helpers/api/api";
+import { describeError, Failure } from "../../helpers/errors/notify-error";
 
 export const FundCompanyWalletModal = NiceModal.create(
   (props: FundCompanyWalletModalProps) => {
     const [amount, setAmount] = useState<string>("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [failure, setFailure] = useState<Failure | null>(null);
 
     const handleSubmit = async (modal: any) => {
       if (!amount || parseFloat(amount) <= 0) {
-        setError("Please enter a valid amount greater than 0");
+        setError("Enter an amount greater than 0.");
         return;
       }
 
       setIsSubmitting(true);
       setError(null);
+      setFailure(null);
 
       try {
         await $api.companyWallet.fundCompanyWallet({
@@ -45,7 +49,7 @@ export const FundCompanyWalletModal = NiceModal.create(
         setTimeout(modal.hide.bind(modal), 5);
         setTimeout(modal.remove.bind(modal), 200);
       } catch (error) {
-        setError("Failed to fund wallet. Please try again.");
+        setFailure(describeError(error, "Wallet not funded"));
       } finally {
         setIsSubmitting(false);
       }
@@ -57,6 +61,7 @@ export const FundCompanyWalletModal = NiceModal.create(
       if (/^\d*\.?\d*$/.test(value) || value === "") {
         setAmount(value);
         setError(null);
+        setFailure(null);
       }
     };
 
@@ -65,7 +70,7 @@ export const FundCompanyWalletModal = NiceModal.create(
         {(modal) => (
           <Box sx={{ p: 3, minHeight: "60vh" }}>
             {/* Company Information */}
-            <Paper sx={{ p: 3, mb: 3, bgcolor: "grey.50" }}>
+            <Paper sx={{ p: 3, mb: 3, bgcolor: "var(--card-muted)" }}>
               <Typography variant="h6" gutterBottom>
                 Company Details
               </Typography>
@@ -99,6 +104,10 @@ export const FundCompanyWalletModal = NiceModal.create(
                 sx={{ mb: 3 }}
                 disabled={isSubmitting}
               />
+
+              <Box sx={{ mb: failure ? 3 : 0 }}>
+                <FormError error={failure} onClick={() => setFailure(null)} />
+              </Box>
 
               {error && (
                 <Alert severity="error" sx={{ mb: 3 }}>

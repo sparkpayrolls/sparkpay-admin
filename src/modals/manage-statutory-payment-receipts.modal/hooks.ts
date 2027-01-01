@@ -8,6 +8,7 @@ import {
 import { snackbar } from "../../state/reducers/snackbar/snackbar.reducer";
 import { StatutoryPayment } from "../../helpers/api/modules/statutory-payments";
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 
 // Mock receipts data - in real app, this would come from API
 const generateMockReceipts = (
@@ -22,10 +23,18 @@ const generateMockReceipts = (
   );
 };
 
+export const RECEIPT_FILES = [".pdf", ".jpg", ".jpeg", ".png"];
+
+export const receiptName = (receipt: Receipt) =>
+  receipt.file?.name ||
+  receipt.url.split(/[?#]/)[0].split("/").pop() ||
+  "Receipt";
+
 const readFileAsBase64 = (file: File) => {
-  return new Promise<string>((resolve) => {
+  return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(file);
   });
 };
@@ -53,7 +62,7 @@ export const useManageStatutoryPaymentReceipts = (
     setReceipts((prev) => prev.filter((receipt) => receipt.url !== receiptUrl));
     snackbar({
       open: true,
-      message: "Receipt deleted successfully",
+      message: "Receipt removed. Press Save Changes to keep this.",
       anchorOrigin: {
         vertical: "bottom",
         horizontal: "center",
@@ -65,13 +74,13 @@ export const useManageStatutoryPaymentReceipts = (
     window.open(receipt.url, "_blank");
   }, []);
 
-  const handleFileUpload = useCallback((files: FileList | null) => {
-    if (!files || files.length === 0) return;
+  const handleFileUpload = useCallback((files: File[]) => {
+    if (files.length === 0) return;
 
-    setUploadState((prev) => ({ ...prev, isUploading: true, error: null }));
+    setUploadState((prev) => ({ ...prev, isUploading: true }));
 
     // Simulate file upload process
-    const uploadPromises = Array.from(files).map((file, index) => {
+    const uploadPromises = files.map((file, index) => {
       return new Promise<Receipt>((resolve) => {
         const progress = (index + 1) * (100 / files.length);
         setUploadState((prev) => ({ ...prev, uploadProgress: progress }));
@@ -98,7 +107,7 @@ export const useManageStatutoryPaymentReceipts = (
         }));
         snackbar({
           open: true,
-          message: `${files.length} receipt(s) uploaded successfully`,
+          message: `${files.length} receipt(s) added. Press Save Changes to keep them.`,
           anchorOrigin: {
             vertical: "bottom",
             horizontal: "center",
@@ -109,32 +118,20 @@ export const useManageStatutoryPaymentReceipts = (
         setUploadState((prev) => ({
           ...prev,
           isUploading: false,
-          error: error.message,
+          error: "We could not read this file. Try again, or use another one.",
         }));
-        snackbar({
-          open: true,
-          message: `Upload failed: ${error.message}`,
-          anchorOrigin: {
-            vertical: "bottom",
-            horizontal: "center",
-          },
-        });
+        notifyError(error, "Receipts not added");
       });
   }, []);
 
-  const handleDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleRefused = useCallback((names: string[]) => {
+    setUploadState((prev) => ({
+      ...prev,
+      error: names.length
+        ? `${names.join(", ")} cannot be used. Choose a PDF, JPG or PNG file.`
+        : null,
+    }));
   }, []);
-
-  const handleDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      handleFileUpload(e.dataTransfer.files);
-    },
-    [handleFileUpload]
-  );
 
   const handleSaveChanges = useCallback(async () => {
     if (isSaving) return;
@@ -160,7 +157,8 @@ export const useManageStatutoryPaymentReceipts = (
           };
         }, Promise.resolve({} as Record<string, string>));
 
-      $api.statutoryPayments.updateStatutoryPayment(
+      // waits for the answer, so it never says "updated" when it was refused
+      await $api.statutoryPayments.updateStatutoryPayment(
         payload.statutoryPayment.id,
         {
           status: isCompleted ? "completed" : "processing",
@@ -184,14 +182,7 @@ export const useManageStatutoryPaymentReceipts = (
       setTimeout(modal.hide.bind(modal), 5);
       setTimeout(modal.remove.bind(modal), 200);
     } catch (error) {
-      snackbar({
-        open: true,
-        message: `Failed to update receipts: ${error}`,
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
-        },
-      });
+      notifyError(error, "Receipts not saved");
     } finally {
       setIsSaving(false);
     }
@@ -211,8 +202,7 @@ export const useManageStatutoryPaymentReceipts = (
     deleteReceipt,
     openReceipt,
     handleFileUpload,
-    handleDragOver,
-    handleDrop,
+    handleRefused,
     handleSaveChanges,
     formatFileSize,
     isCompleted,

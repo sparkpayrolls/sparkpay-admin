@@ -21,6 +21,8 @@ export type GetCompaniesResponse = Pick<
   payrollBurden: number;
   /** true when any fee is set for this company instead of the default */
   customFees?: boolean;
+  /** SparkPay's own testing: left out of Overview and Analytics */
+  isTestAccount?: boolean;
   owner: {
     id: string;
     company: string;

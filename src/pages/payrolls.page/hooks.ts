@@ -7,6 +7,7 @@ import { getPayrolls } from "../../state/reducers/payrolls/payroll.reducer";
 import { Company, Country, Payroll } from "../../types";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 
 export const usePayrollsPageContext = () => {
   const initialParams = {
@@ -22,6 +23,7 @@ export const usePayrollsPageContext = () => {
     shouldRefresh,
     key,
     params,
+    unfilteredParams,
     setParams,
     setLoading,
     refresh,
@@ -46,6 +48,7 @@ export const usePayrollsPageContext = () => {
       helpers.setSubmitting(false);
     },
     initialValues: params,
+    resetValues: unfilteredParams,
   });
 
   const { data, meta } = payrollEmployees[key] || {};
@@ -54,6 +57,7 @@ export const usePayrollsPageContext = () => {
     setLoading(true);
     $api.payroll
       .runPayroll(Array.isArray(payroll) ? payroll : [payroll])
+      .catch((error) => notifyError(error, "Payroll not run"))
       .finally(() => {
         setLoading(false);
       });
@@ -64,6 +68,7 @@ export const usePayrollsPageContext = () => {
     $api.payroll
       .deletePayroll(Array.isArray(payroll) ? payroll : [payroll])
       .then(() => refresh())
+      .catch((error) => notifyError(error, "Payroll not deleted"))
       .finally(() => {
         setLoading(false);
       });
@@ -74,6 +79,7 @@ export const usePayrollsPageContext = () => {
     $api.payroll
       .resumePayroll(Array.isArray(payroll) ? payroll : [payroll])
       .then(() => refresh())
+      .catch((error) => notifyError(error, "Payroll not resumed"))
       .finally(() => {
         setLoading(false);
       });
@@ -132,7 +138,7 @@ export const usePayrollsPageContext = () => {
             Util.currencyFormatMoneyNumber(currencySymbol, item.fee),
             Util.currencyFormatMoneyNumber(currencySymbol, wallet?.balance),
             Util.formatMoneyNumber(item.size, 0),
-            item.status,
+            { label: item.status, isStatus: true },
             moment(item.createdAt).format("MMMM DD, YYYY"),
             moment(item.payDate).format("MMMM DD, YYYY"),
           ],

@@ -1,6 +1,7 @@
 import moment from "moment";
 import { TableMoreCellOption } from "../../components/table.component/types";
 import { $api } from "../../helpers/api/api";
+import { notifyError } from "../../helpers/errors/notify-error";
 import {
   GetTransfersQuery,
   Transfer,
@@ -52,14 +53,21 @@ export const useTrannsferPageContext = () => {
   const banks = useAppSelector((state) => state.banks);
 
   useEffect(() => {
-    getBanks(dispatch, { all: true });
+    getBanks(dispatch, { all: true }).catch((error) =>
+      notifyError(error, "Banks not loaded")
+    );
   }, [dispatch]);
 
   const retryFailedTransfer = async (employeeId?: string) => {
     setLoading(true);
-    if (employeeId) await $api.payment.retryFailedTransfers([employeeId]);
-    else await $api.payment.retryFailedTransfers();
-    setLoading(false);
+    try {
+      if (employeeId) await $api.payment.retryFailedTransfers([employeeId]);
+      else await $api.payment.retryFailedTransfers();
+    } catch (error) {
+      notifyError(error, "Transfer not retried");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const getTransferOptions = (transfer: Transfer) => {
@@ -137,7 +145,7 @@ export const useTrannsferPageContext = () => {
         item.bank?.name,
         { label: `${amount}` },
         { label: item.reference },
-        { label: item.status },
+        { label: item.status, isStatus: true },
         { label: item.remark },
         { label: moment(item.createdAt).format("MMMM DD, YYYY") },
       ],

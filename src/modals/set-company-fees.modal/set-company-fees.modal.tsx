@@ -18,6 +18,7 @@ import { FlexBox } from "../../components/flexbox/flexbox.component";
 import { AppTextField } from "../../components/text-field.component/text-field.component";
 import { $api } from "../../helpers/api/api";
 import { HttpError } from "../../helpers/api/modules/base/http.error";
+import { describeError } from "../../helpers/errors/notify-error";
 import {
   CompanyFeeChange,
   CompanyFees,
@@ -42,31 +43,8 @@ import {
 } from "./fees";
 import { SetCompanyFeesModalProps } from "./types";
 
-const LOAD_FAILED =
-  "We could not load the fees. Check your connection and try again.";
-const SAVE_FAILED =
-  "Something went wrong on our side. Try again in a few minutes.";
 const CONFLICT =
   "Someone else changed these fees after you opened this form. The new amounts are shown below. Check them and save again if you still need to.";
-const NO_ACCESS = "You do not have access to do this.";
-
-/** Safe wording for a failed save; never shows a raw server message. */
-const saveErrorMessage = (error: unknown) => {
-  if (error instanceof HttpError) {
-    if (error.status === 0) {
-      return "We could not reach SparkPay. Check your connection and try again.";
-    }
-    if (error.status === 401 || error.status === 403) {
-      return NO_ACCESS;
-    }
-    if (error.status === 404) {
-      return "We could not find this organization. It may have been deleted.";
-    }
-  }
-
-  return SAVE_FAILED;
-};
-
 export const SetCompanyFeesModal = NiceModal.create(
   (props: SetCompanyFeesModalProps) => {
     const [fees, setFees] = useState<CompanyFees | null>(null);
@@ -98,11 +76,7 @@ export const SetCompanyFeesModal = NiceModal.create(
 
         return data;
       } catch (error) {
-        setLoadError(
-          error instanceof HttpError && [401, 403].includes(error.status)
-            ? NO_ACCESS
-            : LOAD_FAILED
-        );
+        setLoadError(describeError(error, "Fees not loaded").message);
 
         return null;
       }
@@ -126,7 +100,9 @@ export const SetCompanyFeesModal = NiceModal.create(
       if (value !== null && !/^\d*\.?\d{0,2}$/.test(value)) {
         return;
       }
-      setInputs((current) => (current ? { ...current, [key]: value } : current));
+      setInputs((current) =>
+        current ? { ...current, [key]: value } : current
+      );
       setFieldErrors((current) => ({ ...current, [key]: undefined }));
       setFormError(null);
       setReviewing(false);
@@ -200,7 +176,8 @@ export const SetCompanyFeesModal = NiceModal.create(
             );
           }
         } else {
-          setFormError(saveErrorMessage(error));
+          const { title, message } = describeError(error, "Fees not saved");
+          setFormError(`${title}. ${message}`);
         }
       } finally {
         setIsSubmitting(false);
@@ -269,7 +246,9 @@ export const SetCompanyFeesModal = NiceModal.create(
                           label={`${FEE_LABELS[key]} (₦)`}
                           type="text"
                           inputMode="decimal"
-                          value={isDefault ? `${fee.defaultAmount}` : inputs[key]}
+                          value={
+                            isDefault ? `${fee.defaultAmount}` : inputs[key]
+                          }
                           onChange={(e) => setInput(key, e.target.value)}
                           error={!!fieldErrors[key]}
                           helperText={
@@ -328,7 +307,7 @@ export const SetCompanyFeesModal = NiceModal.create(
                 )}
 
                 {reviewing && (
-                  <Paper sx={{ p: 3, mb: 3, bgcolor: "grey.50" }}>
+                  <Paper sx={{ p: 3, mb: 3, bgcolor: "var(--card-muted)" }}>
                     <Typography variant="subtitle1" gutterBottom>
                       Check before saving
                     </Typography>
@@ -342,8 +321,8 @@ export const SetCompanyFeesModal = NiceModal.create(
                             .map((change) => FEE_LABELS[change.key])
                             .join(" and ")}{" "}
                           {largeChanges.length > 1 ? "are" : "is"} more than{" "}
-                          {LARGE_FEE_MULTIPLIER} times the default. Check for
-                          an extra zero.
+                          {LARGE_FEE_MULTIPLIER} times the default. Check for an
+                          extra zero.
                         </Alert>
                         <FormControlLabel
                           control={
@@ -399,8 +378,8 @@ export const SetCompanyFeesModal = NiceModal.create(
                 </Typography>
                 {history.length === 0 && (
                   <Typography variant="body2" color="text.secondary">
-                    No changes yet. This organization has always used the
-                    fees shown above.
+                    No changes yet. This organization has always used the fees
+                    shown above.
                   </Typography>
                 )}
                 {history.map((change) => {
@@ -409,17 +388,24 @@ export const SetCompanyFeesModal = NiceModal.create(
                     : "A SparkPay admin";
 
                   return (
-                    <Paper key={change.id} variant="outlined" sx={{ p: 2, mb: 2 }}>
+                    <Paper
+                      key={change.id}
+                      variant="outlined"
+                      sx={{ p: 2, mb: 2 }}
+                    >
                       <Typography variant="body2" color="text.secondary">
                         {who} on{" "}
-                        {moment(change.createdAt).format("MMMM DD, YYYY, h:mm a")}
+                        {moment(change.createdAt).format(
+                          "MMMM DD, YYYY, h:mm a"
+                        )}
                       </Typography>
                       {FEE_KEYS.filter(
                         (key) => change.before[key] !== change.after[key]
                       ).map((key) => (
                         <Typography key={key} variant="body2">
-                          {FEE_LABELS[key]}: {describeStored(change.before, key)}{" "}
-                          to {describeStored(change.after, key)}
+                          {FEE_LABELS[key]}:{" "}
+                          {describeStored(change.before, key)} to{" "}
+                          {describeStored(change.after, key)}
                         </Typography>
                       ))}
                       <Typography variant="body2" sx={{ mt: 1 }}>
