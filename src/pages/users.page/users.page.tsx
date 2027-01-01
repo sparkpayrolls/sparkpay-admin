@@ -45,7 +45,7 @@ function _UsersPage() {
           ),
         },
         { label: item.email },
-        { label: item.country.name },
+        { label: item.country?.name || "-" },
         {
           label: (
             <Tooltip
@@ -54,7 +54,7 @@ function _UsersPage() {
                   {item.companies.map((company) => (
                     <Chip
                       key={company.id}
-                      label={company.company.name}
+                      label={company.company?.name || "Unknown company"}
                       color="secondary"
                     />
                   ))}
